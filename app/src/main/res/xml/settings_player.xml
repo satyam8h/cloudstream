@@ -63,6 +63,19 @@
             android:title="@string/source_priority"
             app:key="@string/player_source_priority_key"/>
         <SwitchPreference
+            android:icon="@drawable/ic_baseline_check_24"
+            android:summary="@string/smart_links_des"
+            android:title="@string/smart_links"
+            app:defaultValue="true"
+            app:key="@string/smart_links_key" />
+        <SwitchPreference
+            android:dependency="@string/smart_links_key"
+            android:icon="@drawable/ic_baseline_speed_24"
+            android:summary="@string/smart_links_autoplay_des"
+            android:title="@string/smart_links_autoplay"
+            app:defaultValue="true"
+            app:key="@string/smart_links_autoplay_key" />
+        <SwitchPreference
             android:icon="@drawable/ic_baseline_picture_in_picture_alt_24"
             android:summary="@string/picture_in_picture_des"
             android:title="@string/picture_in_picture"

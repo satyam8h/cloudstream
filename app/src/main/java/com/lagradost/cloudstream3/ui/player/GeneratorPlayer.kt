@@ -1149,10 +1149,13 @@ class GeneratorPlayer : FullScreenPlayer() {
                         val sourcesArrayAdapter =
                             ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
 
+                        val verified = viewModel.state.verifiedLinks
                         sourcesArrayAdapter.addAll(filteredLinks.map { displayLink ->
                             val (link, uri) = displayLink.link
                             val name = link?.name ?: uri?.name ?: "NULL"
-                            "$name ${Qualities.getStringByInt(link?.quality)}"
+                            // Smart links: mark links that passed the background check
+                            val checkMark = if (verified.containsKey(displayLink.link)) " ✓" else ""
+                            "$name ${Qualities.getStringByInt(link?.quality)}$checkMark"
                         })
 
                         providerList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -2445,6 +2448,10 @@ class GeneratorPlayer : FullScreenPlayer() {
                 settingsManager.getBoolean(ctx.getString(R.string.show_media_info_key), false)
             limitTitle = settingsManager.getInt(ctx.getString(R.string.prefer_title_limit_key), 0)
             updateForcedEncoding(ctx)
+            viewModel.smartLinks =
+                settingsManager.getBoolean(ctx.getString(R.string.smart_links_key), true)
+            smartAutoPlay = viewModel.smartLinks &&
+                    settingsManager.getBoolean(ctx.getString(R.string.smart_links_autoplay_key), true)
             viewModel.filterSubByLang =
                 settingsManager.getBoolean(getString(R.string.filter_sub_lang_key), false)
             if (viewModel.filterSubByLang) {
@@ -2572,12 +2579,35 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
             }
 
+            // Smart links: start the best working link a moment after the first one passes,
+            // instead of waiting for every extension to finish
+            if (smartAutoPlay && smartAutoPlayInstance != instance && !isPlayerActive.get() &&
+                viewModel.state.verifiedLinks.isNotEmpty()
+            ) {
+                smartAutoPlayInstance = instance
+                smartAutoPlayJob?.cancel()
+                smartAutoPlayJob = viewLifecycleOwner.lifecycleScope.launch {
+                    delay(SMART_AUTOPLAY_GRACE_MS)
+                    if (instance == viewModel.state.instance && !isPlayerActive.get()) {
+                        safe { startPlayer() }
+                    }
+                }
+            }
+
             if (turnVisible && wasGone) {
                 binding.overlayLoadingSkipButton.requestFocus()
             }
         }
     }
+
+    /** Smart links: play the best working link without waiting for all extensions */
+    private var smartAutoPlay = true
+    private var smartAutoPlayInstance: Int? = null
+    private var smartAutoPlayJob: Job? = null
 }
+
+/** Smart links: how long to wait after the first working link for better ones to arrive */
+private const val SMART_AUTOPLAY_GRACE_MS = 2_000L
 
 @Suppress("DEPRECATION")
 inline fun <reified T : Serializable> Bundle.getSafeSerializable(key: String): T? =

@@ -20,14 +20,19 @@ import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.videoskip.SkipAPI
 import com.lagradost.cloudstream3.utils.videoskip.VideoSkipStamp
 import kotlinx.collections.immutable.PersistentList
+import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentSet
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.annotations.Contract
 import java.util.concurrent.ConcurrentHashMap
 
@@ -56,6 +61,10 @@ data class VideoState(
     val subtitles: PersistentSet<SubtitleData> = persistentSetOf(),
     val links: PersistentSet<VideoLink> = persistentSetOf(),
     val erroredLinks: PersistentSet<VideoLink> = persistentSetOf(),
+    /** Smart links: links that failed the background check. Always hidden. */
+    val deadLinks: PersistentSet<VideoLink> = persistentSetOf(),
+    /** Smart links: links that passed the background check, with how many ms they took. */
+    val verifiedLinks: PersistentMap<VideoLink, Long> = persistentMapOf(),
     val stamps: PersistentList<VideoSkipStamp> = persistentListOf(),
     val loading: Resource<Unit> = Resource.Loading(),
     val generatorState: GeneratorState? = null,
@@ -85,7 +94,8 @@ data class VideoState(
     ): DisplayLink {
         val priority = getLinkPriority(qualityProfile, this.first)
         val shouldHideLink =
-            (hideNegativeSources && priority < 0) || (hideErrorSources && hasLinkErrored(this))
+            (hideNegativeSources && priority < 0) || (hideErrorSources && hasLinkErrored(this)) ||
+                    deadLinks.contains(this)
         val displayLink = DisplayLink(this, !shouldHideLink, priority)
 
         return displayLink
@@ -109,10 +119,11 @@ data class VideoState(
         return links.map { link ->
             // negative because we want to sort highest quality first
             link.toDisplayLink(qualityProfile, hideNegativeSources, hideErrorSources)
-        }.sortedBy {
-            // negative because we want to sort highest quality first
-            -it.priority
-        }.also { value -> sortedLinks[qualityProfile] = value }
+        }.sortedWith(
+            // highest priority first, then links that passed the check, fastest first
+            compareByDescending<DisplayLink> { it.priority }
+                .thenBy { verifiedLinks[it.link] ?: Long.MAX_VALUE }
+        ).also { value -> sortedLinks[qualityProfile] = value }
     }
 
     @Contract(pure = true)
@@ -157,6 +168,23 @@ data class VideoState(
     @Contract(pure = true)
     fun set(items: Collection<VideoSkipStamp>): VideoState = copy(stamps = items.toPersistentList())
 
+    /** Smart links: adds a link together with the result of its background check */
+    @Contract(pure = true)
+    fun addChecked(item: VideoLink, result: LinkProbe.ProbeResult): VideoState =
+        when (result.status) {
+            LinkProbe.ProbeStatus.OK -> copy(
+                links = links.add(item),
+                verifiedLinks = verifiedLinks.put(item, result.latencyMs)
+            )
+
+            LinkProbe.ProbeStatus.DEAD -> copy(
+                links = links.add(item),
+                deadLinks = deadLinks.add(item)
+            )
+
+            LinkProbe.ProbeStatus.UNKNOWN -> copy(links = links.add(item))
+        }
+
     @Contract(pure = true)
     fun addError(item: VideoLink): VideoState = copy(erroredLinks = erroredLinks.add(item))
 
@@ -172,6 +200,9 @@ data class VideoLive<T>(
 class PlayerGeneratorViewModel : ViewModel() {
     companion object {
         const val TAG = "PlayViewGen"
+
+        /** After the extensions finish, how long to wait for links that are still being tested */
+        const val SMART_LINKS_FINAL_WAIT_MS = 20_000L
     }
 
     @Volatile
@@ -228,7 +259,10 @@ class PlayerGeneratorViewModel : ViewModel() {
          * We do this by "Referential equality" https://kotlinlang.org/docs/equality.html#referential-equality
          * to avoid comparing the entire set or list as "Persistent" classes will hold the same reference if they are unchanged.
          * */
-        if (state.links !== oldState.links)
+        if (state.links !== oldState.links ||
+            state.verifiedLinks !== oldState.verifiedLinks ||
+            state.deadLinks !== oldState.deadLinks
+        )
             _currentLinks.postValue(VideoLive(state.links, state.instance))
         if (state.stamps !== oldState.stamps)
             _currentStamps.postValue(VideoLive(state.stamps, state.instance))
@@ -365,6 +399,10 @@ class PlayerGeneratorViewModel : ViewModel() {
         }
     }
 
+    /** Smart links: test every link in the background and hide the dead ones */
+    @Volatile
+    var smartLinks = true
+
     var langFilterList = listOf<String>()
     var filterSubByLang = false
 
@@ -406,17 +444,47 @@ class PlayerGeneratorViewModel : ViewModel() {
             )
         }
 
+        val loadInstance = state.instance
+        val useSmartLinks = smartLinks
+
         currentJob = viewModelScope.launchSafe {
+            val jobScope = this
+            // Links that are being tested in the background
+            val checking = ConcurrentHashMap<VideoLink, Job>()
+
             // Load more data
             val loadingState = safeApiCall {
                 generator?.generateLinks(
                     sourceTypes = sourceTypes,
                     clearCache = forceClearCache,
                     callback = { link ->
-                        if (isActive)
+                        val extractorLink = link.first
+                        if (!isActive) {
+                            // Cancelled, ignore
+                        } else if (useSmartLinks && extractorLink != null && LinkProbe.canProbe(extractorLink)) {
+                            // Only show the link once we know if it works
+                            checking[link] = jobScope.launch(Dispatchers.IO) {
+                                try {
+                                    val result = LinkProbe.probe(extractorLink)
+                                    if (isActive) modifyState {
+                                        if (instance != loadInstance) this
+                                        else addChecked(link, result)
+                                    }
+                                } catch (e: kotlinx.coroutines.CancellationException) {
+                                    throw e
+                                } catch (t: Throwable) {
+                                    logError(t)
+                                    // Never lose a link because the checker broke
+                                    modifyState {
+                                        if (instance != loadInstance) this else add(link)
+                                    }
+                                }
+                            }
+                        } else {
                             modifyState {
                                 add(link)
                             }
+                        }
                     },
                     isCasting = false,
                     offset = index,
@@ -427,6 +495,24 @@ class PlayerGeneratorViewModel : ViewModel() {
                             }
                     })
                 Unit
+            }
+
+            if (!isActive) {
+                return@launchSafe
+            }
+
+            // Smart links: give the last checks a moment to finish, then show any link that is
+            // still being tested as untested rather than hiding it
+            if (checking.isNotEmpty()) {
+                withTimeoutOrNull(SMART_LINKS_FINAL_WAIT_MS) {
+                    checking.values.toList().joinAll()
+                }
+                val unfinished = checking.filterValues { !it.isCompleted }.keys
+                if (unfinished.isNotEmpty() && isActive) {
+                    modifyState {
+                        if (instance != loadInstance) this else add(unfinished)
+                    }
+                }
             }
 
             if (!isActive) {

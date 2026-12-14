@@ -830,5 +830,9 @@
     <string name="player_is_live">Live</string>
     <string name="installed_plugins">Installed plugins</string>
     <string name="tunneled_playback">Tunneled playback</string>
+    <string name="smart_links">Smart links</string>
+    <string name="smart_links_des">Test every link in the background and hide the ones that don\'t work</string>
+    <string name="smart_links_autoplay">Play the first working link</string>
+    <string name="smart_links_autoplay_des">Start playing as soon as a working link is found, without waiting for every extension</string>
     <string name="tunneled_playback_desc">Tunneled playback may improve stuttering on 4k videos, but may also cause playback issues on unsupported devices</string>
 </resources>
