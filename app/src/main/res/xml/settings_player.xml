@@ -76,6 +76,12 @@
             app:defaultValue="true"
             app:key="@string/smart_links_autoplay_key" />
         <SwitchPreference
+            android:icon="@drawable/ic_baseline_playlist_play_24"
+            android:summary="@string/smart_links_other_sources_des"
+            android:title="@string/smart_links_other_sources"
+            app:defaultValue="true"
+            app:key="@string/smart_links_other_sources_key" />
+        <SwitchPreference
             android:icon="@drawable/ic_baseline_picture_in_picture_alt_24"
             android:summary="@string/picture_in_picture_des"
             android:title="@string/picture_in_picture"

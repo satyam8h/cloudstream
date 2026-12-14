@@ -159,6 +159,7 @@
 
     <string name="smart_links_key">smart_links_key</string>
     <string name="smart_links_autoplay_key">smart_links_autoplay_key</string>
+    <string name="smart_links_other_sources_key">smart_links_other_sources_key</string>
     <plurals name="episodes">
         <item quantity="one">@string/episode</item>
         <item quantity="other">@string/episodes</item>

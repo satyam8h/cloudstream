@@ -104,6 +104,7 @@ import com.lagradost.cloudstream3.ui.subtitles.SUBTITLE_AUTO_SELECT_KEY
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment.Companion.getAutoSelectLanguageTagIETF
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragmentDialog2
+import com.lagradost.cloudstream3.utils.AppContextUtils.filterProviderByPreferredMedia
 import com.lagradost.cloudstream3.utils.AppContextUtils.getShortSeasonText
 import com.lagradost.cloudstream3.utils.AppContextUtils.html
 import com.lagradost.cloudstream3.utils.AppContextUtils.sortSubs
@@ -2452,6 +2453,14 @@ class GeneratorPlayer : FullScreenPlayer() {
                 settingsManager.getBoolean(ctx.getString(R.string.smart_links_key), true)
             smartAutoPlay = viewModel.smartLinks &&
                     settingsManager.getBoolean(ctx.getString(R.string.smart_links_autoplay_key), true)
+            // Smart links: also look in the user's other extensions (same languages and media types)
+            OtherSourceFinder.enabledApis =
+                if (settingsManager.getBoolean(ctx.getString(R.string.smart_links_other_sources_key), true)) {
+                    safe { ctx.filterProviderByPreferredMedia(hasHomePageIsRequired = false).map { it.name } }
+                        ?: emptyList()
+                } else {
+                    emptyList()
+                }
             viewModel.filterSubByLang =
                 settingsManager.getBoolean(getString(R.string.filter_sub_lang_key), false)
             if (viewModel.filterSubByLang) {

@@ -9,6 +9,11 @@ import com.lagradost.cloudstream3.ui.result.ResultEpisode
 import com.lagradost.cloudstream3.utils.AppContextUtils.html
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
+import com.lagradost.cloudstream3.SubtitleFile
+import com.lagradost.cloudstream3.mvvm.logError
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -27,6 +32,13 @@ class RepoLinkGenerator(
 ) : VideoGenerator<ResultEpisode>(episodes) {
     companion object {
         const val TAG = "RepoLink"
+
+        /** Smart links: once this extension is done and found links, how much longer to wait
+         * for the other extensions */
+        private const val OTHER_SOURCES_EXTRA_WAIT_MS = 8_000L
+
+        /** Smart links: if this extension found nothing, how long to wait for the others */
+        private const val OTHER_SOURCES_MAX_WAIT_MS = 45_000L
         val cache: HashMap<Pair<String, Int>, Cache> =
             hashMapOf()
     }
@@ -104,16 +116,13 @@ class RepoLinkGenerator(
             }
         }
 
-        val result = APIRepository(
-            getApiFromNameNull(current.apiName) ?: throw Exception("This provider does not exist")
-        ).loadLinks(
-            current.data,
-            isCasting = isCasting,
-            subtitleCallback = { file ->
+        val foundLinks = AtomicInteger(0)
+
+        val onSubtitle: (SubtitleFile) -> Unit = onSubtitle@{ file ->
                 Log.d(TAG, "Loaded SubtitleFile: $file")
                 val correctFile = PlayerSubtitleHelper.getSubtitleData(file)
                 if (correctFile.url.isBlank() || !currentSubsUrls.add(correctFile.url)) {
-                    return@loadLinks
+                    return@onSubtitle
                 }
 
                 // this part makes sure that all names are unique for UX
@@ -131,25 +140,60 @@ class RepoLinkGenerator(
                         currentCache.lastCachedTimestamp = unixTime
                     }
                 }
-            },
-            callback = { link ->
+            }
+
+        val onLink: (ExtractorLink) -> Unit = onLink@{ link ->
                 Log.d(TAG, "Loaded ExtractorLink: $link")
                 if (link.url.isBlank() || !currentLinksUrls.add(link.url)) {
-                    return@loadLinks
+                    return@onLink
                 }
 
                 synchronized(currentCache) {
                     if (currentCache.linkCache.add(link)) {
+                        foundLinks.incrementAndGet()
                         if (sourceTypes.contains(link.type)) {
                             callback(Pair(link, null))
                         }
 
-                        currentCache.linkCache.add(link)
                         currentCache.lastCachedTimestamp = unixTime
                     }
                 }
             }
-        )
+
+        val api = getApiFromNameNull(current.apiName) ?: throw Exception("This provider does not exist")
+        val result = coroutineScope {
+            // Smart links: look for the same title in the user's other extensions at the same time
+            val others = page?.let { loadedPage ->
+                if (OtherSourceFinder.enabledApis.isEmpty()) null
+                else launch {
+                    try {
+                        OtherSourceFinder.loadOtherLinks(
+                            loadedPage, current, isCasting, onSubtitle, onLink
+                        )
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        // Other extensions must never break the main one
+                        logError(t)
+                    }
+                }
+            }
+
+            val primary = APIRepository(api).loadLinks(
+                current.data,
+                isCasting = isCasting,
+                subtitleCallback = onSubtitle,
+                callback = onLink,
+            )
+
+            if (others != null && others.isActive) {
+                // Do not keep the user waiting long when this extension already gave links
+                val wait = if (foundLinks.get() > 0) OTHER_SOURCES_EXTRA_WAIT_MS else OTHER_SOURCES_MAX_WAIT_MS
+                withTimeoutOrNull(wait) { others.join() }
+                others.cancel()
+            }
+            primary || foundLinks.get() > 0
+        }
 
         synchronized(currentCache) {
             currentCache.saturated = currentCache.linkCache.isNotEmpty()

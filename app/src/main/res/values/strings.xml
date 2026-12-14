@@ -834,5 +834,7 @@
     <string name="smart_links_des">Test every link in the background and hide the ones that don\'t work</string>
     <string name="smart_links_autoplay">Play the first working link</string>
     <string name="smart_links_autoplay_des">Start playing as soon as a working link is found, without waiting for every extension</string>
+    <string name="smart_links_other_sources">Search all my extensions</string>
+    <string name="smart_links_other_sources_des">Also find the same movie or episode in your other extensions, so you don\'t have to switch by hand</string>
     <string name="tunneled_playback_desc">Tunneled playback may improve stuttering on 4k videos, but may also cause playback issues on unsupported devices</string>
 </resources>
