@@ -65,6 +65,12 @@ object SandboxManager {
     private const val TAG = "SandboxManager"
     private const val CONNECT_TIMEOUT_MS = 15_000L
 
+    /** Largest answer the app accepts from the sandbox */
+    private const val MAX_RESULT_BYTES = 16 * 1024 * 1024
+
+    /** Most video links and subtitles one call may hand over */
+    private const val MAX_ITEMS_PER_CALL = 1000
+
     @Volatile
     private var sandbox: ISandbox? = null
     private var connection: ServiceConnection? = null
@@ -147,6 +153,18 @@ object SandboxManager {
         }
     }
 
+    private fun readLimited(input: java.io.InputStream): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) break
+            out.write(buffer, 0, n)
+            if (out.size() > MAX_RESULT_BYTES) throw IOException("Extension answer too large")
+        }
+        return out.toByteArray()
+    }
+
     private fun send(s: ISandbox, path: String, file: File): SandboxProtocol.LoadPluginResult {
         val json = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
             s.loadPlugin(path, pfd)
@@ -176,9 +194,11 @@ object SandboxManager {
     ): SandboxProtocol.CallResult = withContext(Dispatchers.IO) {
         val s = connect()
         val callId = UUID.randomUUID().toString()
+        val items = java.util.concurrent.atomic.AtomicInteger(0)
         val callback = if (linkHandler == null && subtitleHandler == null) null else object : ISandboxCallback.Stub() {
             override fun onLink(json: String?) {
                 if (json == null || linkHandler == null) return
+                if (items.incrementAndGet() > MAX_ITEMS_PER_CALL) return
                 try {
                     val link = SandboxProtocol.readUntrusted<SandboxProtocol.LinkMessage>(json).link
                     // Wiped because it pointed at the phone or home network
@@ -194,6 +214,7 @@ object SandboxManager {
 
             override fun onSubtitle(json: String?) {
                 if (json == null || subtitleHandler == null) return
+                if (items.incrementAndGet() > MAX_ITEMS_PER_CALL) return
                 try {
                     val message = SandboxProtocol.readUntrusted<SandboxProtocol.SubtitleMessage>(json)
                     if (message.url.isBlank()) {
@@ -217,7 +238,7 @@ object SandboxManager {
             cont.invokeOnCancellation { safe { s.cancel(callId) } }
             reader.execute {
                 try {
-                    val bytes = ParcelFileDescriptor.AutoCloseInputStream(pipe).use { it.readBytes() }
+                    val bytes = ParcelFileDescriptor.AutoCloseInputStream(pipe).use { readLimited(it) }
                     if (cont.isActive) cont.resume(bytes.toString(Charsets.UTF_8))
                 } catch (t: Throwable) {
                     if (cont.isActive) cont.resumeWithException(t)
@@ -225,7 +246,7 @@ object SandboxManager {
             }
         }
         if (text.isEmpty()) throw IOException("Extension sandbox stopped during the call")
-        val result = SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(text)
+        val result = SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(text, ownerApi = apiName)
         result.error?.let { throw ErrorLoadingException(it) }
         result
     }
@@ -246,6 +267,10 @@ class SandboxedAPI(info: SandboxProtocol.ApiInfo) : MainAPI() {
     /** The name inside the sandbox, which stays the same even if the app renames the provider */
     private val remoteName = info.name
 
+    private companion object {
+        const val MAX_TIMEOUT_MS = 120_000L
+    }
+
     override var name = info.name
     override var mainUrl = info.mainUrl
     override var lang = info.lang
@@ -262,11 +287,12 @@ class SandboxedAPI(info: SandboxProtocol.ApiInfo) : MainAPI() {
     override var sequentialMainPage = info.sequentialMainPage
     override var sequentialMainPageDelay = info.sequentialMainPageDelay
     override var sequentialMainPageScrollDelay = info.sequentialMainPageScrollDelay
-    override val loadLinksTimeoutMs = info.loadLinksTimeoutMs
-    override val getMainPageTimeoutMs = info.getMainPageTimeoutMs
-    override val searchTimeoutMs = info.searchTimeoutMs
-    override val quickSearchTimeoutMs = info.quickSearchTimeoutMs
-    override val loadTimeoutMs = info.loadTimeoutMs
+    // Time limits are the extension's choice, but never more than 2 minutes
+    override val loadLinksTimeoutMs = info.loadLinksTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
+    override val getMainPageTimeoutMs = info.getMainPageTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
+    override val searchTimeoutMs = info.searchTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
+    override val quickSearchTimeoutMs = info.quickSearchTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
+    override val loadTimeoutMs = info.loadTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
 
     private suspend fun call(
         method: String,

@@ -12,9 +12,12 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 import java.net.InetAddress
+import java.net.Proxy
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.concurrent.Executors
+import java.util.concurrent.Semaphore
+import java.util.concurrent.TimeUnit
 
 /**
  * App side. The sandbox's only way to the internet.
@@ -32,11 +35,19 @@ class SandboxNetwork : INetwork.Stub() {
 
         private val methodsWithBody = setOf("POST", "PUT", "PATCH", "PROPPATCH", "REPORT")
 
+        /** At most this many requests wait for an answer at once, so the app keeps message threads free */
+        private const val MAX_PARALLEL = 8
+
+        /** One request, body included, may take at most this long */
+        private const val CALL_TIMEOUT_SECONDS = 90L
+
         fun isLocalNetwork(address: InetAddress): Boolean = LocalNetworkGuard.isLocalNetwork(address)
         fun isBlockedHost(host: String): Boolean = LocalNetworkGuard.isBlockedHost(host)
     }
 
-    private val bodyCopier = Executors.newCachedThreadPool()
+    private val slots = Semaphore(MAX_PARALLEL)
+    private val bodyCopier = Executors.newFixedThreadPool(32)
+    private val watchdog = Executors.newSingleThreadScheduledExecutor()
 
     private val client: OkHttpClient by lazy {
         val base = app.baseClient
@@ -45,6 +56,9 @@ class SandboxNetwork : INetwork.Stub() {
             // No shared cookies or cached pages: an extension only sees what it asked for itself
             .cookieJar(CookieJar.NO_COOKIES)
             .cache(null)
+            // A phone or Wi-Fi proxy would look names up itself, past the home-network check
+            .proxy(Proxy.NO_PROXY)
+            .callTimeout(CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             // DNS answers that point into the local network are dropped
             .dns(LocalNetworkGuard.dns(baseDns))
             // Every hop, redirects included, is checked again before any data is sent
@@ -59,6 +73,8 @@ class SandboxNetwork : INetwork.Stub() {
     }
 
     override fun execute(request: Bundle, meta: Bundle): ParcelFileDescriptor? {
+        // Too many requests at once: refuse instead of tying up the app
+        if (!slots.tryAcquire(2, TimeUnit.SECONDS)) return fail(meta, "Too many requests at once", "timeout")
         return try {
             doExecute(request, meta)
         } catch (e: SocketTimeoutException) {
@@ -67,6 +83,8 @@ class SandboxNetwork : INetwork.Stub() {
             fail(meta, e.message ?: "unknown host", "host")
         } catch (t: Throwable) {
             fail(meta, "${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            slots.release()
         }
     }
 
@@ -120,6 +138,14 @@ class SandboxNetwork : INetwork.Stub() {
         }
 
         val (read, write) = ParcelFileDescriptor.createPipe()
+        // If the sandbox stops reading, the pipe is closed after the time limit so nothing hangs
+        val stop = watchdog.schedule({
+            try {
+                write.close()
+            } catch (_: Throwable) {
+            }
+            response.close()
+        }, CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         bodyCopier.execute {
             try {
                 ParcelFileDescriptor.AutoCloseOutputStream(write).use { out ->
@@ -128,6 +154,7 @@ class SandboxNetwork : INetwork.Stub() {
             } catch (e: IOException) {
                 // The sandbox stopped reading, that is fine
             } finally {
+                stop.cancel(false)
                 response.close()
             }
         }

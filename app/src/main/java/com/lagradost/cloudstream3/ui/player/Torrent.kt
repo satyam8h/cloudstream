@@ -208,6 +208,8 @@ object Torrent {
             return false
         }
         TORRENT_SERVER_URL = "http://127.0.0.1:$port"
+        // The sandbox's home-network guard lets the app reach only this one local server
+        com.lagradost.cloudstream3.sandbox.LocalNetworkGuard.allowedLoopbackPort = port
         TorrServer.addTrackers(trackers.joinToString(separator = ",\n"))
         return echo()
     }

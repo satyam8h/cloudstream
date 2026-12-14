@@ -10,6 +10,7 @@ import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import java.io.IOException
 import java.net.InetAddress
+import java.net.NetworkInterface
 import java.net.Proxy
 import java.net.UnknownHostException
 
@@ -62,12 +63,60 @@ object LocalNetworkGuard {
             val mapped = zeroPrefix && b[10] == 0xff.toByte() && b[11] == 0xff.toByte()
             val compat = zeroPrefix && b[10] == 0.toByte() && b[11] == 0.toByte()
             if (mapped || compat) return isLocalNetwork(InetAddress.getByAddress(b.copyOfRange(12, 16)))
-            // NAT64 (64:ff9b::/96) wraps an IPv4 address too
+            // NAT64 (64:ff9b::/96 and the local-use 64:ff9b:1::/48) wraps an IPv4 address too
             if (first == 0x00 && second == 0x64 && b[2] == 0xff.toByte() && b[3] == 0x9b.toByte()) {
+                if (b[4] == 0.toByte() && b[5] == 1.toByte()) return true
                 return isLocalNetwork(InetAddress.getByAddress(b.copyOfRange(12, 16)))
             }
+            // 6to4 (2002::/16) carries an IPv4 address in bytes 2..5
+            if (first == 0x20 && second == 0x02) {
+                return isLocalNetwork(InetAddress.getByAddress(b.copyOfRange(2, 6)))
+            }
         }
-        return false
+        return isOnOwnNetwork(address)
+    }
+
+    @Volatile
+    private var ownPrefixes: List<Pair<ByteArray, Int>> = emptyList()
+
+    @Volatile
+    private var ownPrefixesAt = 0L
+
+    /**
+     * True when the address is on the same network as this phone. With IPv6, home devices often
+     * have public addresses, so the private ranges above aren't enough to cover them.
+     */
+    private fun isOnOwnNetwork(address: InetAddress): Boolean {
+        val now = System.currentTimeMillis()
+        if (now - ownPrefixesAt > 30_000L) {
+            ownPrefixes = try {
+                NetworkInterface.getNetworkInterfaces()?.toList().orEmpty().flatMap { nif ->
+                    nif.interfaceAddresses.mapNotNull { ia ->
+                        val a = ia.address ?: return@mapNotNull null
+                        a.address to ia.networkPrefixLength.toInt()
+                    }
+                }
+            } catch (t: Throwable) {
+                emptyList()
+            }
+            ownPrefixesAt = now
+        }
+        val target = address.address
+        return ownPrefixes.any { (bytes, length) ->
+            bytes.size == target.size && length in 1..(bytes.size * 8) && samePrefix(bytes, target, length)
+        }
+    }
+
+    private fun samePrefix(a: ByteArray, b: ByteArray, bits: Int): Boolean {
+        var left = bits
+        var i = 0
+        while (left > 0) {
+            val mask = if (left >= 8) 0xff else (0xff shl (8 - left)) and 0xff
+            if ((a[i].toInt() and mask) != (b[i].toInt() and mask)) return false
+            left -= 8
+            i++
+        }
+        return true
     }
 
     fun isBlockedHost(host: String): Boolean {
@@ -179,5 +228,29 @@ object LocalNetworkGuard {
      * network are refused; numeric addresses (the app's own torrent server) still work.
      */
     fun guardAppClient(client: OkHttpClient): OkHttpClient =
-        client.newBuilder().dns(dns(client.dns)).build()
+        client.newBuilder()
+            .dns(dns(client.dns))
+            .addNetworkInterceptor(appInterceptor)
+            .build()
+
+    /** Port of the app's own torrent server on this phone, the one local address the app needs */
+    @Volatile
+    var allowedLoopbackPort: Int = -1
+
+    private fun isOwnTorrentServer(host: String, port: Int): Boolean =
+        allowedLoopbackPort > 0 && port == allowedLoopbackPort && host == "127.0.0.1"
+
+    /** Same as networkInterceptor, except the app's own torrent server is allowed */
+    private val appInterceptor = Interceptor { chain ->
+        val url = chain.request().url
+        if (!isOwnTorrentServer(url.host, url.port)) {
+            if (isBlockedHost(url.host)) throw IOException("Blocked local address ${url.host}")
+            val route = chain.connection()?.route()
+            val address = route?.socketAddress?.address
+            if (route?.proxy?.type() == Proxy.Type.DIRECT && address != null && isLocalNetwork(address)) {
+                throw IOException("Blocked local address ${url.host}")
+            }
+        }
+        chain.proceed(chain.request())
+    }
 }

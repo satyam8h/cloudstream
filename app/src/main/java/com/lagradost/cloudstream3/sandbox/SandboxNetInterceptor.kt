@@ -21,6 +21,8 @@ import java.net.UnknownHostException
  * hands every request to the app and turns the app's answer back into a normal response.
  */
 class SandboxNetInterceptor(private val network: () -> INetwork?) : Interceptor {
+    private val queue = java.util.concurrent.Semaphore(6, true)
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val net = network() ?: throw IOException("Sandbox has no network")
@@ -49,10 +51,14 @@ class SandboxNetInterceptor(private val network: () -> INetwork?) : Interceptor 
         }
 
         val meta = Bundle()
+        // The app answers at most 8 requests at a time; wait our turn here instead of failing
+        queue.acquire()
         val pipe: ParcelFileDescriptor? = try {
             net.execute(bundle, meta)
         } catch (e: RemoteException) {
             throw IOException("App network bridge failed", e)
+        } finally {
+            queue.release()
         }
 
         meta.getString(SandboxProtocol.NET_ERROR)?.let { message ->

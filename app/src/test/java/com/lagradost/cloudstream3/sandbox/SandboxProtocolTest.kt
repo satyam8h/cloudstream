@@ -204,4 +204,41 @@ class SandboxProtocolTest {
         assertEquals("https://example.com/film", item.url)
         assertTrue(item.posterUrl.isNullOrEmpty())
     }
+
+    @Test
+    fun appInternalTypesAreRefused() {
+        // Real app types, but not ones an extension may create
+        val names = listOf(
+            "com.lagradost.cloudstream3.utils.DataStoreHelper\$ResumeWatchingResult",
+            "com.lagradost.cloudstream3.syncproviders.SyncAPI\$LibraryItem",
+        )
+        for (name in names) {
+            val evil = """{"searchList":[{"@sbx":"$name","name":"x","url":"y","apiName":"z"}]}"""
+            val failed = try {
+                SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(evil)
+                false
+            } catch (e: Exception) {
+                true
+            }
+            assertTrue(name, failed)
+        }
+    }
+
+    @Test
+    fun resultsCantClaimAnotherProvider() {
+        val result = SandboxProtocol.CallResult(searchList = listOf(
+            api.newMovieSearchResponse("Film", "https://example.com/film", TvType.Movie)
+        ))
+        val json = SandboxProtocol.write(result).replace("TestProvider", "SomeOtherProvider")
+        val back = SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(json, ownerApi = "TestProvider")
+        assertEquals("TestProvider", back.searchList!!.single().apiName)
+    }
+
+    @Test
+    fun wrappedIpv4AddressesAreChecked() {
+        assertTrue(LocalNetworkGuard.isBlockedHost("2002:c0a8:0101::1")) // 6to4 of 192.168.1.1
+        assertTrue(LocalNetworkGuard.isBlockedHost("64:ff9b::c0a8:101")) // NAT64 of 192.168.1.1
+        assertTrue(LocalNetworkGuard.isBlockedHost("::127.0.0.1"))
+        assertTrue(!LocalNetworkGuard.isBlockedHost("2606:4700:4700::1111"))
+    }
 }

@@ -53,15 +53,36 @@ object SandboxProtocol {
     /** Largest request body an extension may send (form posts, json), 4 MB */
     const val MAX_REQUEST_BODY = 4 * 1024 * 1024
 
+    val ALLOWED_TYPES: Set<String> = setOf(
+        "com.lagradost.cloudstream3.AnimeSearchResponse",
+        "com.lagradost.cloudstream3.TorrentSearchResponse",
+        "com.lagradost.cloudstream3.MovieSearchResponse",
+        "com.lagradost.cloudstream3.LiveSearchResponse",
+        "com.lagradost.cloudstream3.TvSeriesSearchResponse",
+        "com.lagradost.cloudstream3.TorrentLoadResponse",
+        "com.lagradost.cloudstream3.AnimeLoadResponse",
+        "com.lagradost.cloudstream3.LiveStreamLoadResponse",
+        "com.lagradost.cloudstream3.MovieLoadResponse",
+        "com.lagradost.cloudstream3.TvSeriesLoadResponse",
+        "com.lagradost.cloudstream3.utils.ExtractorLink",
+        "com.lagradost.cloudstream3.utils.ExtractorLinkPlayList",
+        "com.lagradost.cloudstream3.utils.DrmExtractorLink",
+    )
+
     @JsonTypeInfo(use = JsonTypeInfo.Id.CLASS, include = JsonTypeInfo.As.PROPERTY, property = "@sbx")
     interface PolyMixin
 
     val mapper: JsonMapper = JsonMapper.builder()
         .addModule(kotlinModule())
-        // Only our own data classes may be created from a type name in the JSON
+        // Only the exact result types an extension normally returns may be created from a type
+        // name in the JSON. App-internal types (resume-watching cards, library items...) can't.
         .polymorphicTypeValidator(
             BasicPolymorphicTypeValidator.builder()
-                .allowIfSubType("com.lagradost.cloudstream3.")
+                .allowIfSubType(
+                    java.util.regex.Pattern.compile(
+                        ALLOWED_TYPES.joinToString("|") { java.util.regex.Pattern.quote(it) }
+                    )
+                )
                 .build()
         )
         .addMixIn(SearchResponse::class.java, PolyMixin::class.java)
@@ -78,10 +99,19 @@ object SandboxProtocol {
      * Reads a message that came from the sandbox. Any address in it that points at this phone or
      * the home network, or is a file, content or intent address, is wiped first.
      */
-    inline fun <reified T> readUntrusted(json: String): T {
+    inline fun <reified T> readUntrusted(json: String, ownerApi: String? = null): T {
         val tree = mapper.readTree(json)
         LocalNetworkGuard.sanitize(tree)
+        // Results always belong to the extension that made them, whatever they claim
+        if (ownerApi != null) setOwner(tree, ownerApi)
         return mapper.readerFor(jacksonTypeRef<T>()).readValue(tree)
+    }
+
+    fun setOwner(node: com.fasterxml.jackson.databind.JsonNode, owner: String) {
+        if (node is com.fasterxml.jackson.databind.node.ObjectNode) {
+            if (node.has("apiName")) node.put("apiName", owner)
+        }
+        node.forEach { setOwner(it, owner) }
     }
 
     /** What the app needs to know about an extension to show it, without running its code */

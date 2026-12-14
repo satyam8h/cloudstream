@@ -703,8 +703,25 @@ object PluginManager {
                 Log.e(TAG, "Failed to load plugin ${file.name}: No manifest found")
                 return false
             }
+            // A manifest is a few hundred bytes; a huge one is an attempt to crash the app
+            val limit = 64 * 1024
+            if (entry.size > limit) {
+                Log.e(TAG, "Failed to load plugin ${file.name}: manifest too large")
+                return false
+            }
             zip.getInputStream(entry).use { stream ->
-                parseJson<BasePlugin.Manifest>(stream.readBytes().toString(Charsets.UTF_8))
+                val bytes = ByteArray(limit + 1)
+                var total = 0
+                while (total <= limit) {
+                    val n = stream.read(bytes, total, bytes.size - total)
+                    if (n < 0) break
+                    total += n
+                }
+                if (total > limit) {
+                    Log.e(TAG, "Failed to load plugin ${file.name}: manifest too large")
+                    return false
+                }
+                parseJson<BasePlugin.Manifest>(String(bytes, 0, total, Charsets.UTF_8))
             }
         }
         val name = manifest.name ?: file.nameWithoutExtension
@@ -733,6 +750,14 @@ object PluginManager {
             urlPlugins[data.url ?: filePath] = stub
         }
         result.apis.forEach { info ->
+            // An extension may not pose as a provider that is already installed
+            val taken = synchronized(APIHolder.allProviders) {
+                APIHolder.allProviders.any { it.name == info.name }
+            }
+            if (taken) {
+                Log.e(TAG, "Sandboxed $name tried to add provider ${info.name}, which already exists")
+                return@forEach
+            }
             val api = SandboxedAPI(info)
             api.sourcePlugin = filePath
             APIHolder.allProviders.add(api)

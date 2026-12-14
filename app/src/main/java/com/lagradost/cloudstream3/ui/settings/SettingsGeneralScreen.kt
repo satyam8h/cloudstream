@@ -44,6 +44,8 @@ import com.mihon.presentation.settings.Preference
 import com.mihon.presentation.settings.SearchableSettings
 import com.mihon.presentation.settings.collectAsState
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
+import com.lagradost.cloudstream3.sandbox.SandboxManager
 import kotlinx.collections.immutable.toPersistentMap
 
 object SettingsGeneralScreen : SearchableSettings {
@@ -115,7 +117,7 @@ object SettingsGeneralScreen : SearchableSettings {
         }.sortedBy { fromTagToLanguageName(it) ?: it }
 
         return persistentListOf(
-            Preference.PreferenceGroup(title = stringResource(R.string.extension_language), preferenceItems = persistentListOf(
+            Preference.PreferenceGroup(title = stringResource(R.string.extension_language), preferenceItems = listOfNotNull<Preference.PreferenceItem<out Any?, out Any?>>(
                 Preference.PreferenceItem.ListPreference(
                     preference = settings.general.locale,
                     entries = appLanguages.associate { (name, code) -> (code to (name to code).nameNextToFlagEmoji()) },
@@ -160,13 +162,14 @@ object SettingsGeneralScreen : SearchableSettings {
                         icon = painterResource(R.drawable.outline_18_up_rating_24),
                         preference = settings.provider.enableNsfwOnProviders
                     ),
-                    Preference.PreferenceItem.SwitchPreference(
+                    // The sandbox needs Android 8 or newer; on older phones the switch would do nothing
+                    if (SandboxManager.isSupported()) Preference.PreferenceItem.SwitchPreference(
                         title = stringResource(R.string.sandbox_extensions),
                         subtitle = stringResource(R.string.sandbox_extensions_des),
                         icon = painterResource(R.drawable.ic_baseline_extension_24),
                         preference = settings.provider.sandboxExtensions
-                    ),
-            )),
+                    ) else null,
+            ).toPersistentList()),
 
             Preference.PreferenceGroup(
                 title = stringResource(R.string.title_downloads),
