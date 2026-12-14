@@ -281,6 +281,13 @@
             android:name=".ui.ControllerActivity"
             android:exported="false" />
 
+        <!-- Extension sandbox: isolated process with no permissions and no access to app data -->
+        <service
+            android:name=".sandbox.SandboxService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":ext_sandbox" />
+
         <service
             android:name=".services.PackageInstallerService"
             android:foregroundServiceType="dataSync"

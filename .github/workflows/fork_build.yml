@@ -3,7 +3,7 @@ name: Fork Build
 # Builds a test APK for this fork. Needs no signing secrets.
 on:
   push:
-    branches: [ master, smart-links, 'feature/**' ]
+    branches: [ master, smart-links, sandbox, 'feature/**' ]
     paths-ignore:
       - '*.md'
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
 
     - name: Build debug APK
       id: build
-      run: ./gradlew assemblePrereleaseDebug --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      run: ./gradlew assemblePrereleaseDebug testPrereleaseDebugUnitTest --tests "com.lagradost.cloudstream3.sandbox.*" --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
 
     - name: Upload APK
       if: success()
@@ -55,6 +55,8 @@ jobs:
           echo "branch: ${{ github.ref_name }}"
           echo "---- errors ----"
           grep -E "^e: |error:|FAILURE|What went wrong" -A3 build.log | head -200 || true
+          echo "---- test failures ----"
+          find app/build/test-results -name "*.xml" -exec grep -h -A8 "<failure" {} + 2>/dev/null | head -150 || true
           echo "---- tail ----"
           tail -60 build.log || true
         } > /tmp/build-summary.txt

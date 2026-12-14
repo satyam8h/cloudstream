@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3
 
+import com.lagradost.cloudstream3.sandbox.SandboxProcess
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -71,6 +72,8 @@ class CloudStreamApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // The extension sandbox has no access to app files or settings, skip normal start-up
+        if (SandboxProcess.isSandbox) return
         // If we want to initialize Coil as early as possible, maybe when
         // loading an image or GIF in a splash screen activity.
         // buildImageLoader(applicationContext)

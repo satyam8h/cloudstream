@@ -43,6 +43,9 @@ import com.lagradost.cloudstream3.mvvm.debugPrint
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.plugins.RepositoryManager.ONLINE_PLUGINS_FOLDER
+import com.lagradost.cloudstream3.sandbox.SandboxManager
+import com.lagradost.cloudstream3.sandbox.SandboxedAPI
+import com.lagradost.cloudstream3.sandbox.SandboxedPlugin
 import com.lagradost.cloudstream3.plugins.RepositoryManager.PREBUILT_REPOSITORIES
 import com.lagradost.cloudstream3.plugins.RepositoryManager.downloadPluginToFile
 import com.lagradost.cloudstream3.plugins.RepositoryManager.getRepoPlugins
@@ -608,6 +611,11 @@ object PluginManager {
                 logError(t)
             }
 
+            // Sandbox: the extension's code runs in a locked process, never in the app
+            if (SandboxManager.isEnabled(context)) {
+                return loadPluginSandboxed(context, file, data).also { currentlyLoading = null }
+            }
+
             val loader = PathClassLoader(filePath, context.classLoader)
             var manifest: BasePlugin.Manifest
             loader.getResourceAsStream("manifest.json").use { stream ->
@@ -684,6 +692,54 @@ object PluginManager {
             currentlyLoading = null
             false
         }
+    }
+
+    /** Loads an extension into the sandbox and registers stand-ins for its providers. */
+    private suspend fun loadPluginSandboxed(context: Context, file: File, data: PluginData): Boolean {
+        val filePath = file.absolutePath
+        // Only the manifest is read here, as plain data. No extension code runs in the app.
+        val manifest = java.util.zip.ZipFile(file).use { zip ->
+            val entry = zip.getEntry("manifest.json") ?: run {
+                Log.e(TAG, "Failed to load plugin ${file.name}: No manifest found")
+                return false
+            }
+            zip.getInputStream(entry).use { stream ->
+                parseJson<BasePlugin.Manifest>(stream.readBytes().toString(Charsets.UTF_8))
+            }
+        }
+        val name = manifest.name ?: file.nameWithoutExtension
+        setPluginData(data.copy(version = manifest.version ?: PLUGIN_VERSION_NOT_SET))
+
+        if (plugins.containsKey(filePath)) {
+            Log.i(TAG, "Plugin with name $name already exists")
+            return true
+        }
+
+        val result = SandboxManager.loadPlugin(file)
+        result.error?.let { error ->
+            Log.e(TAG, "Sandbox could not load $name: $error")
+            showToast(
+                context.getString(R.string.sandbox_load_fail).format(name, error),
+                Toast.LENGTH_LONG
+            )
+            return false
+        }
+
+        val stub = SandboxedPlugin().apply { filename = filePath }
+        synchronized(plugins) {
+            plugins[filePath] = stub
+        }
+        synchronized(urlPlugins) {
+            urlPlugins[data.url ?: filePath] = stub
+        }
+        result.apis.forEach { info ->
+            val api = SandboxedAPI(info)
+            api.sourcePlugin = filePath
+            APIHolder.allProviders.add(api)
+            APIHolder.addPluginMapping(api)
+        }
+        Log.i(TAG, "Loaded ${data.internalName} in the sandbox with ${result.apis.size} providers")
+        return true
     }
 
     fun unloadPlugin(absolutePath: String) {

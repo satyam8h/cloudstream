@@ -830,6 +830,9 @@
     <string name="player_is_live">Live</string>
     <string name="installed_plugins">Installed plugins</string>
     <string name="tunneled_playback">Tunneled playback</string>
+    <string name="sandbox_extensions">Extension sandbox (experimental)</string>
+    <string name="sandbox_extensions_des">Run extensions in a locked process with no access to your files, settings or home network. Some extensions won\'t work. Restart the app after changing.</string>
+    <string name="sandbox_load_fail">%1$s can\'t run in the sandbox: %2$s</string>
     <string name="smart_links">Smart links</string>
     <string name="smart_links_des">Test every link in the background and hide the ones that don\'t work</string>
     <string name="smart_links_autoplay">Play the first working link</string>
