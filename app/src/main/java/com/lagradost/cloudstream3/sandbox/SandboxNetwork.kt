@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.lagradost.cloudstream3.app
+import okhttp3.CookieJar
 import okhttp3.Dns
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
@@ -25,6 +26,7 @@ import java.util.concurrent.Executors
  * - Only http and https.
  * - Nothing on your home network or this phone (router, other devices, local servers), checked
  *   for the first request, every redirect and every DNS answer.
+ * - No shared cookies or cache, so an extension can't ride on the user's logins.
  * - The extension never sees the connection itself, only the response.
  */
 class SandboxNetwork : INetwork.Stub() {
@@ -79,6 +81,9 @@ class SandboxNetwork : INetwork.Stub() {
         val base = app.baseClient
         val baseDns = base.dns
         base.newBuilder()
+            // No shared cookies or cached pages: an extension only sees what it asked for itself
+            .cookieJar(CookieJar.NO_COOKIES)
+            .cache(null)
             // DNS answers that point into the local network are dropped
             .dns(object : Dns {
                 override fun lookup(hostname: String): List<InetAddress> {
