@@ -116,6 +116,27 @@ object SettingsPlayerScreen : SearchableSettings {
                         }),
 
                     Preference.PreferenceItem.SwitchPreference(
+                        preference = settings.player.smartLinks,
+                        title = stringResource(R.string.smart_links),
+                        subtitle = stringResource(R.string.smart_links_des),
+                        icon = painterResource(R.drawable.ic_baseline_check_24),
+                    ),
+
+                    Preference.PreferenceItem.SwitchPreference(
+                        preference = settings.player.smartLinksAutoplay,
+                        title = stringResource(R.string.smart_links_autoplay),
+                        subtitle = stringResource(R.string.smart_links_autoplay_des),
+                        icon = painterResource(R.drawable.ic_baseline_speed_24),
+                    ),
+
+                    Preference.PreferenceItem.SwitchPreference(
+                        preference = settings.player.smartLinksOtherSources,
+                        title = stringResource(R.string.smart_links_other_sources),
+                        subtitle = stringResource(R.string.smart_links_other_sources_des),
+                        icon = painterResource(R.drawable.ic_baseline_playlist_play_24),
+                    ),
+
+                    Preference.PreferenceItem.SwitchPreference(
                         preference = settings.player.pipEnabled,
                         title = stringResource(R.string.picture_in_picture),
                         subtitle = stringResource(R.string.picture_in_picture_des),
