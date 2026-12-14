@@ -87,6 +87,7 @@ import com.lagradost.cloudstream3.USER_AGENT
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.mvvm.debugAssert
 import com.lagradost.cloudstream3.mvvm.logError
+import com.lagradost.cloudstream3.sandbox.SandboxManager
 import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.ui.player.CustomDecoder.Companion.fixSubtitleAlignment
 import com.lagradost.cloudstream3.ui.player.live.LiveHelper
@@ -2011,7 +2012,8 @@ class CS3IPlayer : IPlayer {
             val onlineSourceFactory =
                 createVideoSource(
                     link = link,
-                    engine = tryCreateEngine(context, simpleCacheSize),
+                    // Cronet does its own name lookups, which the sandbox's home-network guard can't check
+                    engine = if (SandboxManager.isEnabled(context)) null else tryCreateEngine(context, simpleCacheSize),
                     interceptor = interceptor
                 )
 

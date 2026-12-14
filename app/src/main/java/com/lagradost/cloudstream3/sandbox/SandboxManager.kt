@@ -151,7 +151,7 @@ object SandboxManager {
         val json = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
             s.loadPlugin(path, pfd)
         }
-        return SandboxProtocol.read(json)
+        return SandboxProtocol.readUntrusted(json)
     }
 
     /** Loads an extension file into the sandbox. Its code never runs in the app. */
@@ -180,7 +180,13 @@ object SandboxManager {
             override fun onLink(json: String?) {
                 if (json == null || linkHandler == null) return
                 try {
-                    linkHandler(SandboxProtocol.read<SandboxProtocol.LinkMessage>(json).link)
+                    val link = SandboxProtocol.readUntrusted<SandboxProtocol.LinkMessage>(json).link
+                    // Wiped because it pointed at the phone or home network
+                    if (link.url.isBlank()) {
+                        Log.w(TAG, "Dropped an unsafe link from $apiName")
+                        return
+                    }
+                    linkHandler(link)
                 } catch (t: Throwable) {
                     logError(t)
                 }
@@ -189,7 +195,11 @@ object SandboxManager {
             override fun onSubtitle(json: String?) {
                 if (json == null || subtitleHandler == null) return
                 try {
-                    val message = SandboxProtocol.read<SandboxProtocol.SubtitleMessage>(json)
+                    val message = SandboxProtocol.readUntrusted<SandboxProtocol.SubtitleMessage>(json)
+                    if (message.url.isBlank()) {
+                        Log.w(TAG, "Dropped an unsafe subtitle from $apiName")
+                        return
+                    }
                     val file = runBlocking {
                         newSubtitleFile(message.lang, message.url) { headers = message.headers }
                     }
@@ -215,7 +225,7 @@ object SandboxManager {
             }
         }
         if (text.isEmpty()) throw IOException("Extension sandbox stopped during the call")
-        val result = SandboxProtocol.read<SandboxProtocol.CallResult>(text)
+        val result = SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(text)
         result.error?.let { throw ErrorLoadingException(it) }
         result
     }

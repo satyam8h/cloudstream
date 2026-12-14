@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator
 import com.fasterxml.jackson.module.kotlin.kotlinModule
+import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.fasterxml.jackson.module.kotlin.readValue
 import com.lagradost.cloudstream3.HomePageResponse
 import com.lagradost.cloudstream3.LoadResponse
@@ -72,6 +73,16 @@ object SandboxProtocol {
 
     fun write(value: Any): String = mapper.writeValueAsString(value)
     inline fun <reified T> read(json: String): T = mapper.readValue(json)
+
+    /**
+     * Reads a message that came from the sandbox. Any address in it that points at this phone or
+     * the home network, or is a file, content or intent address, is wiped first.
+     */
+    inline fun <reified T> readUntrusted(json: String): T {
+        val tree = mapper.readTree(json)
+        LocalNetworkGuard.sanitize(tree)
+        return mapper.readerFor(jacksonTypeRef<T>()).readValue(tree)
+    }
 
     /** What the app needs to know about an extension to show it, without running its code */
     data class ApiInfo(

@@ -5,16 +5,13 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.lagradost.cloudstream3.app
 import okhttp3.CookieJar
-import okhttp3.Dns
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 import java.net.InetAddress
-import java.net.Proxy
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.concurrent.Executors
@@ -35,44 +32,8 @@ class SandboxNetwork : INetwork.Stub() {
 
         private val methodsWithBody = setOf("POST", "PUT", "PATCH", "PROPPATCH", "REPORT")
 
-        private val ipv4Literal = Regex("^\\d{1,3}(\\.\\d{1,3}){3}$")
-
-        fun isLocalNetwork(address: InetAddress): Boolean {
-            if (address.isAnyLocalAddress || address.isLoopbackAddress || address.isLinkLocalAddress ||
-                address.isSiteLocalAddress || address.isMulticastAddress
-            ) return true
-            val b = address.address
-            if (b.size == 4) {
-                val first = b[0].toInt() and 0xff
-                val second = b[1].toInt() and 0xff
-                if (first == 0) return true
-                if (first == 100 && second in 64..127) return true // carrier-grade NAT
-                if (first == 169 && second == 254) return true
-                if (first == 198 && (second == 18 || second == 19)) return true // benchmarking
-                if (first >= 224) return true
-            } else if (b.size == 16) {
-                val first = b[0].toInt() and 0xff
-                if ((first and 0xfe) == 0xfc) return true // unique local
-                val mapped = (0 until 10).all { b[it] == 0.toByte() } &&
-                        b[10] == 0xff.toByte() && b[11] == 0xff.toByte()
-                if (mapped) return isLocalNetwork(InetAddress.getByAddress(b.copyOfRange(12, 16)))
-            }
-            return false
-        }
-
-        fun isBlockedHost(host: String): Boolean {
-            val lower = host.lowercase().trimEnd('.')
-            if (lower == "localhost" || lower.endsWith(".localhost") || lower.endsWith(".local")) return true
-            // IP written directly in the address: check it without any lookup
-            if (ipv4Literal.matches(lower) || lower.contains(':')) {
-                return try {
-                    isLocalNetwork(InetAddress.getByName(lower))
-                } catch (e: Exception) {
-                    true
-                }
-            }
-            return false
-        }
+        fun isLocalNetwork(address: InetAddress): Boolean = LocalNetworkGuard.isLocalNetwork(address)
+        fun isBlockedHost(host: String): Boolean = LocalNetworkGuard.isBlockedHost(host)
     }
 
     private val bodyCopier = Executors.newCachedThreadPool()
@@ -85,25 +46,9 @@ class SandboxNetwork : INetwork.Stub() {
             .cookieJar(CookieJar.NO_COOKIES)
             .cache(null)
             // DNS answers that point into the local network are dropped
-            .dns(object : Dns {
-                override fun lookup(hostname: String): List<InetAddress> {
-                    val all = baseDns.lookup(hostname)
-                    val safe = all.filterNot { isLocalNetwork(it) }
-                    if (safe.isEmpty()) throw UnknownHostException("$hostname is on the local network")
-                    return safe
-                }
-            })
+            .dns(LocalNetworkGuard.dns(baseDns))
             // Every hop, redirects included, is checked again before any data is sent
-            .addNetworkInterceptor(Interceptor { chain ->
-                val url = chain.request().url
-                if (isBlockedHost(url.host)) throw IOException("Blocked local address ${url.host}")
-                val route = chain.connection()?.route()
-                val address = route?.socketAddress?.address
-                if (route?.proxy?.type() == Proxy.Type.DIRECT && address != null && isLocalNetwork(address)) {
-                    throw IOException("Blocked local address ${url.host}")
-                }
-                chain.proceed(chain.request())
-            })
+            .addNetworkInterceptor(LocalNetworkGuard.networkInterceptor)
             .build()
     }
 

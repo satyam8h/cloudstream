@@ -5,6 +5,8 @@ import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.USER_AGENT
 import com.lagradost.cloudstream3.mvvm.safe
+import com.lagradost.cloudstream3.sandbox.LocalNetworkGuard
+import com.lagradost.cloudstream3.sandbox.SandboxManager
 import com.lagradost.nicehttp.Requests
 import com.lagradost.nicehttp.ignoreAllSSLErrors
 import okhttp3.Cache
@@ -66,6 +68,11 @@ fun buildDefaultClient(context: Context, ignoreSSL: Boolean = false): OkHttpClie
         }
         // Needs to be build as otherwise the other builders will change this object
         .build()
+    // With the extension sandbox on, a web name that points into the home network is refused,
+    // so an extension can't use the player, downloads or posters to reach the router or devices
+    if (SandboxManager.isEnabled(context)) {
+        return LocalNetworkGuard.guardAppClient(baseClient)
+    }
     return baseClient
 }
 

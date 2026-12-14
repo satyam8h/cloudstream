@@ -145,4 +145,63 @@ class SandboxProtocolTest {
         assertTrue(!SandboxNetwork.isBlockedHost("example.com"))
         assertTrue(!SandboxNetwork.isBlockedHost("8.8.8.8"))
     }
+
+    @Test
+    fun blocksNumberTricksAndOddRanges() {
+        assertTrue(LocalNetworkGuard.isBlockedHost("2130706433"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("0x7f.1"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("0177.0.0.1"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("router.lan"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("[::ffff:192.168.0.1]"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("fe80::1"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("172.20.0.1"))
+        assertTrue(LocalNetworkGuard.isBlockedHost("100.64.0.1"))
+        assertTrue(!LocalNetworkGuard.isBlockedHost("cdn1.example.com"))
+        assertTrue(!LocalNetworkGuard.isBlockedHost("1.1.1.1"))
+    }
+
+    @Test
+    fun unsafeAddressesAreRecognised() {
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("http://192.168.1.1/reboot"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("HTTPS://localhost:8080/x"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("file:///data/data/com.lagradost.cloudstream3/shared_prefs/x.xml"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("content://com.android.contacts/contacts"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("intent://scan/#Intent;scheme=zxing;end"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("javascript:alert(1)"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("http:\\\\127.0.0.1\\x"))
+        assertTrue(LocalNetworkGuard.isUnsafeUrl("ws://10.0.0.2/socket"))
+        assertTrue(!LocalNetworkGuard.isUnsafeUrl("https://cdn.example.com/v.m3u8"))
+        assertTrue(!LocalNetworkGuard.isUnsafeUrl("magnet:?xt=urn:btih:abc"))
+        assertTrue(!LocalNetworkGuard.isUnsafeUrl("data:image/png;base64,AAAA"))
+        assertTrue(!LocalNetworkGuard.isUnsafeUrl("Episode 1: The start"))
+        assertTrue(!LocalNetworkGuard.isUnsafeUrl("{\"id\":5,\"url\":\"/watch/5\"}"))
+    }
+
+    @Test
+    fun unsafeLinksAreWiped() = runBlocking {
+        val link = newExtractorLink("Source", "Server 1", "http://192.168.0.1/admin", ExtractorLinkType.VIDEO) {
+            referer = "https://example.com/"
+        }
+        val json = SandboxProtocol.write(SandboxProtocol.LinkMessage(link))
+        val back = SandboxProtocol.readUntrusted<SandboxProtocol.LinkMessage>(json).link
+        assertEquals("", back.url)
+        assertEquals("https://example.com/", back.referer)
+
+        val sub = SandboxProtocol.write(SandboxProtocol.SubtitleMessage("en", "file:///sdcard/x.srt", null))
+        assertEquals("", SandboxProtocol.readUntrusted<SandboxProtocol.SubtitleMessage>(sub).url)
+    }
+
+    @Test
+    fun unsafePostersAreWipedButResultsKept() {
+        val result = SandboxProtocol.CallResult(searchList = listOf(
+            api.newMovieSearchResponse("Film", "https://example.com/film", TvType.Movie) {
+                posterUrl = "http://localhost/poster.jpg"
+            }
+        ))
+        val back = SandboxProtocol.readUntrusted<SandboxProtocol.CallResult>(SandboxProtocol.write(result))
+        val item = back.searchList!!.single()
+        assertEquals("Film", item.name)
+        assertEquals("https://example.com/film", item.url)
+        assertTrue(item.posterUrl.isNullOrEmpty())
+    }
 }
