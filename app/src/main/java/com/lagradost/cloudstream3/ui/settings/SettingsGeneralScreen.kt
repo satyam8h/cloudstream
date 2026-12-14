@@ -160,6 +160,12 @@ object SettingsGeneralScreen : SearchableSettings {
                         icon = painterResource(R.drawable.outline_18_up_rating_24),
                         preference = settings.provider.enableNsfwOnProviders
                     ),
+                    Preference.PreferenceItem.SwitchPreference(
+                        title = stringResource(R.string.sandbox_extensions),
+                        subtitle = stringResource(R.string.sandbox_extensions_des),
+                        icon = painterResource(R.drawable.ic_baseline_extension_24),
+                        preference = settings.provider.sandboxExtensions
+                    ),
             )),
 
             Preference.PreferenceGroup(

@@ -152,6 +152,9 @@ class ProviderPreferences(preferences: PreferenceStore) {
         "enable_nsfw_on_providers_key", false
     )
 
+    /** Run extensions in an isolated process (experimental) */
+    val sandboxExtensions = preferences.getBoolean("sandbox_extensions_key", false)
+
     val extensionLanguages = preferences.getStringSet(
         "provider_lang_key", setOf(AllLanguagesName)
     )
@@ -177,6 +180,11 @@ class PlayerPreferences(preferences: PreferenceStore) {
     val showResolution = preferences.getBoolean("show_resolution", true)
     val showMediaInfo = preferences.getBoolean("show_media_info", false)
     val pipEnabled = preferences.getBoolean("pip_enabled_key", true)
+
+    /** Smart links: test links in the background and hide dead ones */
+    val smartLinks = preferences.getBoolean("smart_links_key", true)
+    val smartLinksAutoplay = preferences.getBoolean("smart_links_autoplay_key", true)
+    val smartLinksOtherSources = preferences.getBoolean("smart_links_other_sources_key", true)
     val resizeEnabled = preferences.getBoolean("player_resize_enabled_key", true)
     val speedEnabled = preferences.getBoolean("playback_speed_enabled_key", false)
     val compressorEnabled = preferences.getBoolean("compressor_enabled_key", false)
