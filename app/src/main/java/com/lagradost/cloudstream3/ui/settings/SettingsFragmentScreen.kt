@@ -138,6 +138,16 @@ object SettingsFragmentScreen : Screen {
                 R.string.pref_category_cache
             )
         ),
+        SettingsNavigation(
+            title = R.string.synka_eq,
+            navigation = R.id.action_navigation_global_to_navigation_settings_synka_eq,
+            screen = null,
+            icon = R.drawable.synka_eq_24px,
+            subtitle = persistentListOf(
+                R.string.synka_eq_sound,
+                R.string.synka_eq_video
+            )
+        ),
         /*SettingsNavigation(
             title = R.string.category_providers,
             navigation = R.id.action_navigation_global_to_navigation_settings_providers,

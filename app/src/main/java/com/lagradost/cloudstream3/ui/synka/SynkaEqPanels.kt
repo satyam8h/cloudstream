@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -405,5 +406,56 @@ fun SynkaPlayerEqSheet(onClose: () -> Unit, modifier: Modifier = Modifier) {
         VideoSoundEqPanel(onClose = onClose, modifier = modifier, tabs = tabs)
     } else {
         VideoColorEqPanel(onClose = onClose, modifier = modifier, tabs = tabs)
+    }
+}
+
+/**
+ * Synka's EQ capsule from its bottom dock: [Display EQ | EQ]. In the merged app it sits at
+ * the top of the Synka EQ page in Settings and switches between the video grade and the sound EQ.
+ */
+@Composable
+fun SynkaEqCapsule(
+    displaySelected: Boolean,
+    onSelectDisplay: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .clip(RoundedCornerShape(50))
+            .background(PanelBg)
+            .border(1.dp, PanelHairline, RoundedCornerShape(50))
+            .padding(3.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        CapsuleHalf("Display EQ", displaySelected, { onSelectDisplay(true) }, Modifier.weight(1f))
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(20.dp)
+                .background(Color.Transparent)
+        )
+        CapsuleHalf("EQ", !displaySelected, { onSelectDisplay(false) }, Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun CapsuleHalf(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) Bronze else Color.Transparent)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            color = if (selected) Color(0xFF121212) else TextMain,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1
+        )
     }
 }
