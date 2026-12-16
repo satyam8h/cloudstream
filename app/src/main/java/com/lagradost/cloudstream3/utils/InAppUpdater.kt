@@ -189,7 +189,7 @@ object InAppUpdater {
     private suspend fun Activity.downloadUpdate(url: String): Boolean {
         try {
             Log.d(LOG_TAG, "Downloading update: $url")
-            val appUpdateName = "Lumora"
+            val appUpdateName = "Synka"
             val appUpdateSuffix = "apk"
 
             // Delete all old updates

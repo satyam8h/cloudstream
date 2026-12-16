@@ -37,7 +37,7 @@ import kotlinx.serialization.Serializable
  */
 @Suppress("Unused")
 object CloudStreamPackage : OpenInAppAction(
-    appName = txt("Lumora"),
+    appName = txt("Synka"),
     packageName = BuildConfig.APPLICATION_ID, //"com.lagradost.cloudstream3" or "com.lagradost.cloudstream3.prerelease"
     intentClass = "com.lagradost.cloudstream3.ui.player.DownloadedPlayerActivity"
 ) {
