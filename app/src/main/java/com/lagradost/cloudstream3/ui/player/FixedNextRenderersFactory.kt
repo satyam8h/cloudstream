@@ -25,6 +25,8 @@ open class CustomRenderersFactory(
     private val compressor: DynamicRangeCompressor? = null,
     private val videoDecoding : @ExtensionRendererMode Int,
     private val audioDecoding : @ExtensionRendererMode Int,
+    /** Synka's sound EQ (Svara). It passes audio through untouched while flat or switched off. */
+    private val synkaAudio: AudioProcessor? = null,
 ) : DefaultRenderersFactory(context) {
     override fun buildVideoRenderers(
         context: Context,
@@ -93,17 +95,20 @@ open class CustomRenderersFactory(
         enableFloatOutput: Boolean,
         enableAudioTrackPlaybackParams: Boolean
     ): AudioSink? {
-        val activeCompressor = compressor
-            ?: return super.buildAudioSink(
+        // Synka EQ first, then the compressor, so the compressor still catches loud peaks
+        val processors = listOfNotNull<AudioProcessor>(synkaAudio, compressor)
+        if (processors.isEmpty()) {
+            return super.buildAudioSink(
                 context,
                 enableFloatOutput,
                 enableAudioTrackPlaybackParams
             )
+        }
 
         return DefaultAudioSink.Builder(context)
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioOutputPlaybackParameters(enableAudioTrackPlaybackParams)
-            .setAudioProcessors(arrayOf<AudioProcessor>(activeCompressor))
+            .setAudioProcessors(processors.toTypedArray())
             .build()
     }
 

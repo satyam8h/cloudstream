@@ -30,6 +30,24 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.blue
 import androidx.core.graphics.green
 import androidx.core.graphics.red
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.lagradost.cloudstream3.ui.synka.SynkaFx
+import com.lagradost.cloudstream3.ui.synka.SynkaPlayerEqSheet
 import androidx.core.view.children
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
@@ -159,6 +177,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             }
         }
     protected var selectCompressorDialog: Dialog? = null
+    protected var selectSynkaEqDialog: Dialog? = null
         set(value) {
             val prevField = field
             field = value
@@ -175,6 +194,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
                 || selectSpeedDialog?.isShowing == true
                 || selectSubtitlesDialog?.isShowing == true
                 || selectCompressorDialog?.isShowing == true
+                || selectSynkaEqDialog?.isShowing == true
                 || isShowingEpisodeOverlay
 
     private fun scheduleMetadataVisibility() {
@@ -232,6 +252,8 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
     }
 
     override fun onDestroyView() {
+        SynkaFx.unbindVideoView(playerView?.videoSurfaceView)
+        selectSynkaEqDialog?.dismiss()
         playerHostView?.releaseOverlayLayoutListener()
         playerBinding = null
         super.onDestroyView()
@@ -719,6 +741,50 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
     // <declare-styleable>), so it always flags a false-positive ResourceType error here —
     // this is the standard, expected suppression for this obtainStyledAttributes pattern.
     @SuppressLint("ResourceType")
+    /** Synka's sound EQ and video grade, live on the playing video. */
+    private fun showSynkaEqDialog() {
+        onPlayerInteraction()
+        val act = activity ?: return
+        SynkaFx.init(act)
+        val dialog = Dialog(act, android.R.style.Theme_Translucent_NoTitleBar)
+        val composeView = ComposeView(act).apply {
+            setViewTreeLifecycleOwner(this@FullScreenPlayer)
+            setViewTreeViewModelStoreOwner(this@FullScreenPlayer)
+            setViewTreeSavedStateRegistryOwner(this@FullScreenPlayer)
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+            setContent {
+                val outside = remember { MutableInteractionSource() }
+                val inside = remember { MutableInteractionSource() }
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clickable(interactionSource = outside, indication = null) { dialog.dismiss() }
+                ) {
+                    SynkaPlayerEqSheet(
+                        onClose = { dialog.dismiss() },
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(12.dp)
+                            .widthIn(max = 420.dp)
+                            .fillMaxHeight()
+                            .clickable(interactionSource = inside, indication = null) { }
+                    )
+                }
+            }
+        }
+        dialog.setContentView(composeView)
+        dialog.setOnDismissListener {
+            activity?.hideSystemUI()
+            selectSynkaEqDialog = null
+        }
+        selectSynkaEqDialog = dialog
+        dialog.show()
+        dialog.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        )
+    }
+
     private fun showCompressorDialog() {
         onPlayerInteraction()
         val act = activity ?: return
@@ -1536,6 +1602,12 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
                 showCompressorDialog()
             }
 
+            playerSynkaEqBtt.setOnClickListener {
+                onPlayerInteraction()
+                autoHide()
+                showSynkaEqDialog()
+            }
+
             playerSkipOp.setOnClickListener {
                 onPlayerInteraction()
                 autoHide()
@@ -1593,6 +1665,10 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             }
 
             exoProgress.registerPlayerView(playerView)
+
+            // Synka's video grade draws on the player's TextureView
+            SynkaFx.init(root.context)
+            SynkaFx.bindVideoView(playerView?.videoSurfaceView)
 
             @SuppressLint("ClickableViewAccessibility")
             exoProgress.setOnTouchListener { _, event ->

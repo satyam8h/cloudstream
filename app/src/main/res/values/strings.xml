@@ -45,6 +45,7 @@
     <string name="local_media_empty">No videos found on this device.</string>
     <string name="local_media_needs_sandbox">Local videos need the extension sandbox, so extensions can\'t read your files. Turn the sandbox on in extension settings and restart the app. Phones on Android 7 and older can\'t use it.</string>
     <string name="local_media_open_sandbox_setting">Open extension settings</string>
+    <string name="synka_eq">Synka EQ</string>
     <string name="title_music">Music</string>
     <string name="music_needs_sandbox">Music needs the extension sandbox, so extensions can\'t read your songs. Turn the sandbox on in extension settings and restart the app. Phones on Android 7 and older can\'t use it.</string>
     <string name="download_queue">Download queue</string>

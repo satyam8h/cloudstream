@@ -89,6 +89,7 @@ import com.lagradost.cloudstream3.mvvm.debugAssert
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.sandbox.SandboxManager
 import com.lagradost.cloudstream3.mvvm.safe
+import com.lagradost.cloudstream3.ui.synka.SynkaFx
 import com.lagradost.cloudstream3.ui.player.CustomDecoder.Companion.fixSubtitleAlignment
 import com.lagradost.cloudstream3.ui.player.live.LiveHelper
 import com.lagradost.cloudstream3.ui.player.live.PREFERRED_LIVE_OFFSET
@@ -1128,6 +1129,9 @@ class CS3IPlayer : IPlayer {
                         null
                     }
 
+                    // Synka's sound EQ, shared by the streaming and local players
+                    val synkaAudio = SynkaFx.newAudioProcessor(context)
+
                     val audioDecoding = when (settings.player.audioSoftwareDecoding.get()) {
                         SoftwareDecoding.Automatic -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON
                         SoftwareDecoding.Hardware -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF
@@ -1155,30 +1159,28 @@ class CS3IPlayer : IPlayer {
                                 context,
                                 compressor,
                                 audioDecoding = audioDecoding,
-                                videoDecoding = videoDecoding
+                                videoDecoding = videoDecoding,
+                                synkaAudio = synkaAudio
                             ).apply {
                                 setEnableDecoderFallback(true)
                             }
                         } else {
-                            val activeCompressor = compressor
-                            if (activeCompressor == null) {
-                                // no nextlib = EXTENSION_RENDERER_MODE_OFF, no compressor = fully default sink
-                                DefaultRenderersFactory(context)
-                            } else {
-                                object : DefaultRenderersFactory(context) {
-                                    @OptIn(UnstableApi::class)
-                                    override fun buildAudioSink(
-                                        ctx: Context,
-                                        enableFloatOutput: Boolean,
-                                        enableAudioTrackPlaybackParams: Boolean
-                                    ) = DefaultAudioSink.Builder(ctx)
-                                        .setEnableFloatOutput(enableFloatOutput)
-                                        .setEnableAudioOutputPlaybackParameters(
-                                            enableAudioTrackPlaybackParams
-                                        )
-                                        .setAudioProcessors(arrayOf<AudioProcessor>(activeCompressor))
-                                        .build()
-                                }
+                            // no nextlib = EXTENSION_RENDERER_MODE_OFF; Synka EQ first, then the compressor
+                            val processors =
+                                listOfNotNull<AudioProcessor>(synkaAudio, compressor).toTypedArray()
+                            object : DefaultRenderersFactory(context) {
+                                @OptIn(UnstableApi::class)
+                                override fun buildAudioSink(
+                                    ctx: Context,
+                                    enableFloatOutput: Boolean,
+                                    enableAudioTrackPlaybackParams: Boolean
+                                ) = DefaultAudioSink.Builder(ctx)
+                                    .setEnableFloatOutput(enableFloatOutput)
+                                    .setEnableAudioOutputPlaybackParameters(
+                                        enableAudioTrackPlaybackParams
+                                    )
+                                    .setAudioProcessors(processors)
+                                    .build()
                             }
                         }
 
