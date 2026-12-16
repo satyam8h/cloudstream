@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET" /> <!-- unless you only use cs3 as a player for downloaded stuff, you need this -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> <!-- Downloads -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" /> <!-- Local videos in the Files tab -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" /> <!-- Songs in the Music tab -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" /> <!-- Music keeps playing in the background -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Music keeps playing with the screen off -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- Downloads on low api devices -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" /> <!-- Plugin API -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /> <!-- Used for player vertical slide -->
@@ -288,6 +291,17 @@
             android:exported="false"
             android:isolatedProcess="true"
             android:process=":ext_sandbox" />
+
+        <!-- Synka lossless music playback. Exported so media controls can reach it, but the
+             session only accepts this app and trusted system controllers. -->
+        <service
+            android:name=".ui.music.MusicPlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
 
         <service
             android:name=".services.PackageInstallerService"

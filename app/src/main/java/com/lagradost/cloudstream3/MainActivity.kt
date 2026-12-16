@@ -512,6 +512,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             R.id.navigation_library,
             R.id.navigation_downloads,
             R.id.navigation_local_folders,
+            R.id.navigation_music,
             R.id.navigation_settings,
             R.id.navigation_download_child,
             R.id.navigation_download_queue,
@@ -789,6 +790,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_home,
                     R.id.navigation_search,
                     R.id.navigation_library,
+                    R.id.navigation_music,
                     R.id.navigation_settings,
                 )) {
                     fromView.findViewById<View?>(focusView)?.nextFocusRightId = targetView
@@ -1811,7 +1813,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 R.id.navigation_home,
                 R.id.navigation_search,
                 R.id.navigation_library,
-                R.id.navigation_downloads,
+                R.id.navigation_music,
                 R.id.navigation_settings
             )) {
                 val view = rail.findViewById<View?>(id) ?: continue

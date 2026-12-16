@@ -13,6 +13,10 @@
             android:icon="@drawable/folder_24px"
             android:title="@string/title_files" />
         <item
+            android:id="@+id/navigation_music"
+            android:icon="@drawable/library_music_24px"
+            android:title="@string/title_music" />
+        <item
             android:id="@+id/navigation_settings"
             android:icon="@drawable/settings_icon_selector"
             android:title="@string/title_settings" />
