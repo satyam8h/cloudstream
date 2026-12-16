@@ -31,12 +31,16 @@ object SynkaFx {
 
     private var prefs: SharedPreferences? = null
 
-    var isMasterEnabled by mutableStateOf(true)
-        private set
+    // Backing state; named apart from setMasterEnabled/setGradeOn to avoid a JVM setter clash
+    private var masterState by mutableStateOf(true)
+    private var gradeState by mutableStateOf(false)
+
+    val isMasterEnabled: Boolean
+        get() = masterState
 
     /** Video grade is off until the user turns it on or edits a colour, so video looks as before. */
-    var isGradeOn by mutableStateOf(false)
-        private set
+    val isGradeOn: Boolean
+        get() = gradeState
 
     var activeArka by mutableStateOf(ArkaParams())
         private set
@@ -60,8 +64,8 @@ object SynkaFx {
         val p = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = p
         try {
-            isMasterEnabled = p.getBoolean(KEY_MASTER, true)
-            isGradeOn = p.getBoolean(KEY_GRADE, false)
+            masterState = p.getBoolean(KEY_MASTER, true)
+            gradeState = p.getBoolean(KEY_GRADE, false)
             p.getString(KEY_ARKA, null)?.let { activeArka = ArkaParams.fromJson(JSONObject(it)) }
             p.getString(KEY_SVARA, null)?.let { activeSvara = SvaraParams.fromJson(JSONObject(it)) }
             activePresetId = p.getString(KEY_PRESET, SynkaBuiltInPresets.KORA.id)
@@ -86,7 +90,7 @@ object SynkaFx {
 
     fun setMasterEnabled(enabled: Boolean) {
         if (isMasterEnabled == enabled) return
-        isMasterEnabled = enabled
+        masterState = enabled
         pushAudio()
         applyGrade()
         save()
@@ -94,7 +98,7 @@ object SynkaFx {
 
     fun setGradeOn(on: Boolean) {
         if (isGradeOn == on) return
-        isGradeOn = on
+        gradeState = on
         applyGrade()
         save()
     }
@@ -102,7 +106,7 @@ object SynkaFx {
     fun updateArka(params: ArkaParams, clearPresetSelection: Boolean = true) {
         activeArka = params.normalized()
         if (clearPresetSelection) activePresetId = null
-        isGradeOn = true
+        gradeState = true
         applyGrade()
         save()
     }
@@ -120,7 +124,7 @@ object SynkaFx {
         when (preset.domain) {
             PresetDomain.DISPLAY -> {
                 activeArka = preset.arka.normalized()
-                isGradeOn = true
+                gradeState = true
             }
 
             PresetDomain.AUDIO -> activeSvara = preset.svara.normalized()
