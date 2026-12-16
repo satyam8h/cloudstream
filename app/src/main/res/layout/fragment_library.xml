@@ -41,16 +41,6 @@
                 android:src="@drawable/netflix_download"
                 app:tint="?attr/textColor" />
 
-            <ImageView
-                android:id="@+id/library_local_videos"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginStart="10dp"
-                android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@string/local_videos"
-                android:src="@drawable/ic_baseline_ondemand_video_24"
-                app:tint="?attr/textColor" />
 
             <ImageView
                 android:id="@+id/provider_selector"

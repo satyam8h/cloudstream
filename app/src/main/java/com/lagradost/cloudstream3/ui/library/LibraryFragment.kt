@@ -23,6 +23,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.viewpager2.widget.ViewPager2
 import com.lagradost.cloudstream3.APIHolder
 import com.lagradost.cloudstream3.APIHolder.allProviders
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.getKey
@@ -97,6 +99,30 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
 
     private var toggleRandomButton = false
 
+    /** The first page of the Files tab shows the phone's own videos, the rest the library lists */
+    private var showingLocal = true
+    private var localPage: LocalVideosPageAdapter? = null
+    private var libraryAdapter: ViewpagerAdapter? = null
+    private var pageCallbackBinding: FragmentLibraryBinding? = null
+    private var sortFabShown = true
+    private var libraryLoading = false
+    private var libraryEmptyNotice = false
+
+    /** Hides the library's sort, random and empty notice while the local videos page shows */
+    private fun updateLocalPageChrome(binding: FragmentLibraryBinding) {
+        localPage?.active = showingLocal
+        binding.sortFab.isVisible = sortFabShown && !showingLocal
+        binding.emptyListTextview.isVisible = libraryEmptyNotice && !showingLocal
+        binding.libraryLoadingOverlay.isVisible = libraryLoading && !showingLocal
+        updateRandomVisibility(binding)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Picks up a media permission or sandbox change made in system settings
+        localPage?.onResume()
+    }
+
     override fun pickLayout(): Int? =
         if (isLayout(PHONE)) R.layout.fragment_library else R.layout.fragment_library_tv
 
@@ -108,14 +134,14 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
     }
 
     private fun updateRandomVisibility(binding: FragmentLibraryBinding) {
-        if (!toggleRandomButton) {
+        if (!toggleRandomButton || showingLocal) {
             binding.libraryRandom.isGone = true
             binding.libraryRandomButtonTv.isGone = true
             return
         }
         val position = libraryViewModel.currentPage.value ?: 0
         val pages = (libraryViewModel.pages.value as? Resource.Success)?.value ?: return
-        val hasItems = pages[position].items.isNotEmpty()
+        val hasItems = pages.getOrNull(position)?.items?.isNotEmpty() == true
         val isPhone = isLayout(PHONE)
 
         binding.libraryRandom.isVisible = isPhone && hasItems
@@ -136,6 +162,10 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
         savedInstanceState: Bundle?
     ) {
         binding.sortFab.setOnClickListener(sortChangeClickListener)
+        sortFabShown = binding.sortFab.isVisible
+        savedInstanceState?.getInt(VIEWPAGER_ITEM_KEY, -1)?.let { saved ->
+            if (saved >= 0) showingLocal = saved == 0
+        }
         binding.librarySort.setOnClickListener(sortChangeClickListener)
 
         binding.libraryRoot.findViewById<TextView>(androidx.appcompat.R.id.search_src_text)
@@ -278,11 +308,6 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
             activity?.navigate(R.id.navigation_downloads)
         }
 
-        // Local videos from the device, in an MX Player style folder list
-        binding.libraryLocalVideos.setOnClickListener {
-            activity?.navigate(R.id.navigation_local_folders)
-        }
-
         binding.providerSelector.setOnClickListener {
             val syncName = libraryViewModel.currentSyncApi?.syncIdName ?: return@setOnClickListener
             activity?.showPluginSelectionDialog(syncName.name, syncName)
@@ -290,7 +315,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
 
         binding.viewpager.setPageTransformer(LibraryScrollTransformer())
 
-        binding.viewpager.adapter = ViewpagerAdapter(
+        val newLibraryAdapter = ViewpagerAdapter(
             { isScrollingDown: Boolean ->
                 if (isScrollingDown) {
                     binding.sortFab.shrink()
@@ -329,6 +354,12 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                 }
             }
         }
+        libraryAdapter = newLibraryAdapter
+        val newLocalPage = LocalVideosPageAdapter().also { it.active = showingLocal }
+        localPage = newLocalPage
+        // Page 0 is the phone's own videos, then Watching, Completed and the other lists
+        binding.viewpager.adapter = ConcatAdapter(newLocalPage, newLibraryAdapter)
+        pageCallbackBinding = null
 
         binding.apply {
             viewpager.offscreenPageLimit = 2
@@ -341,7 +372,8 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                 gridview.numColumns = root.context.getSpanCount()
                 gridview.adapter =
                     context?.let { LoadingPosterAdapter(it, 6 * 3) }
-                libraryLoadingOverlay.isVisible = true
+                libraryLoading = true
+                libraryLoadingOverlay.isVisible = !showingLocal
                 libraryLoadingShimmer.startShimmer()
                 emptyListTextview.isVisible = false
             }
@@ -350,6 +382,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
         val stopLoading = Runnable {
             binding.apply {
                 gridview.adapter = null
+                libraryLoading = false
                 libraryLoadingOverlay.isVisible = false
                 libraryLoadingShimmer.stopShimmer()
             }
@@ -365,7 +398,8 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     val showNotice = pages.all { it.items.isEmpty() }
 
                     binding.apply {
-                        emptyListTextview.isVisible = showNotice
+                        libraryEmptyNotice = showNotice
+                        emptyListTextview.isVisible = showNotice && !showingLocal
                         if (showNotice) {
                             if (libraryViewModel.availableApiNames.size > 1) {
                                 emptyListTextview.setText(R.string.empty_library_logged_in_message)
@@ -374,7 +408,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                             }
                         }
 
-                        (viewpager.adapter as? ViewpagerAdapter)?.submitList(pages.map {
+                        libraryAdapter?.submitList(pages.map {
                             it.copy(
                                 items = CopyOnWriteArrayList(it.items)
                             )
@@ -392,9 +426,21 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                         )*/
 
                         libraryViewModel.currentPage.value?.let { page ->
-                            binding.viewpager.setCurrentItem(page, false)
+                            binding.viewpager.setCurrentItem(if (showingLocal) 0 else page + 1, false)
                             binding.searchBar.setExpanded(true)
                         }
+
+                        if (pageCallbackBinding !== binding) {
+                            pageCallbackBinding = binding
+                            viewpager.registerOnPageChangeCallback(object :
+                                ViewPager2.OnPageChangeCallback() {
+                                override fun onPageSelected(position: Int) {
+                                    showingLocal = position == 0
+                                    updateLocalPageChrome(binding)
+                                }
+                            })
+                        }
+                        updateLocalPageChrome(binding)
 
                         // Set up random button click listener
                         if (toggleRandomButton) {
@@ -444,7 +490,11 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                             libraryTabLayout,
                             viewpager,
                         ) { tab, position ->
-                            tab.text = pages.getOrNull(position)?.title?.asStringNull(context)
+                            tab.text = if (position == 0) {
+                                context?.getString(R.string.local_tab)
+                            } else {
+                                pages.getOrNull(position - 1)?.title?.asStringNull(context)
+                            }
                             tab.view.tag = "tv_no_focus_tag"
                             tab.view.nextFocusDownId = R.id.search_result_root
 
@@ -463,7 +513,8 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                             TabLayout.OnTabSelectedListener {
                             override fun onTabSelected(tab: TabLayout.Tab?) {
                                 binding.libraryTabLayout.selectedTabPosition.let { page ->
-                                    libraryViewModel.switchPage(page)
+                                    // Page 0 is local videos, the library lists start at 1
+                                    if (page > 0) libraryViewModel.switchPage(page - 1)
                                 }
                             }
 

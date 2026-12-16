@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3
 
+import com.lagradost.cloudstream3.sandbox.SandboxManager
 import com.lagradost.cloudstream3.sandbox.SandboxProcess
 import android.app.Activity
 import android.app.Application
@@ -87,6 +88,9 @@ class CloudStreamApp : Application(), SingletonImageLoader.Factory {
         }
 
         AppDebug.isDebug = BuildConfig.DEBUG
+
+        // Start the extension sandbox now so the first extension doesn't wait for it
+        SandboxManager.prewarm(this)
     }
 
     override fun attachBaseContext(base: Context?) {

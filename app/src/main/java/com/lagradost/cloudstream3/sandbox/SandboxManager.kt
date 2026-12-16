@@ -27,6 +27,7 @@ import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.newSearchResponseList
 import com.lagradost.cloudstream3.newSubtitleFile
 import com.lagradost.cloudstream3.plugins.BasePlugin
+import com.lagradost.cloudstream3.utils.Coroutines.ioSafe
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -100,6 +101,24 @@ object SandboxManager {
      * and older, where the sandbox can't run). Local media features must check this.
      */
     fun keepsExtensionsFromLocalMedia(context: Context): Boolean = isEnabled(context)
+
+    /**
+     * Starts the sandbox process in the background as soon as the app opens, so its start-up
+     * runs alongside the app's own instead of after it. Without this the home page waited for
+     * a fresh process to start before the first extension could load.
+     */
+    fun prewarm(context: Context) {
+        val app = context.applicationContext
+        ioSafe {
+            if (!isEnabled(app)) return@ioSafe
+            try {
+                connect()
+            } catch (t: Throwable) {
+                // The first real call tries again and reports the problem
+                Log.w(TAG, "Early sandbox start failed: ${t.message}")
+            }
+        }
+    }
 
     private fun alive(s: ISandbox?): ISandbox? = s?.takeIf { it.asBinder().isBinderAlive }
 

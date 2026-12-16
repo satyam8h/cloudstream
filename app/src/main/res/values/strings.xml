@@ -35,6 +35,7 @@
     <string name="title_files">Files</string>
     <string name="local_folders">Folders</string>
     <string name="local_videos">Local videos</string>
+    <string name="local_tab">Local</string>
     <plurals name="local_video_count">
         <item quantity="one">%d video</item>
         <item quantity="other">%d videos</item>

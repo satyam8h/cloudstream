@@ -40,25 +40,11 @@
                 android:contentDescription="@string/title_downloads"
                 android:focusable="true"
                 android:nextFocusLeft="@id/navigation_library"
-                android:nextFocusRight="@id/library_local_videos"
+                android:nextFocusRight="@id/provider_selector"
                 android:src="@drawable/netflix_download"
                 android:tag="@string/tv_no_focus_tag"
                 app:tint="?attr/textColor" />
 
-            <ImageView
-                android:id="@+id/library_local_videos"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginStart="10dp"
-                android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@string/local_videos"
-                android:focusable="true"
-                android:nextFocusLeft="@id/library_downloads"
-                android:nextFocusRight="@id/provider_selector"
-                android:tag="@string/tv_no_focus_tag"
-                android:src="@drawable/ic_baseline_ondemand_video_24"
-                app:tint="?attr/textColor" />
 
             <ImageView
                 android:id="@+id/provider_selector"
@@ -69,7 +55,7 @@
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/change_providers_img_des"
                 android:focusable="true"
-                android:nextFocusLeft="@id/library_local_videos"
+                android:nextFocusLeft="@id/library_downloads"
                 android:nextFocusRight="@id/library_sort"
                 android:padding="2dp"
                 android:src="@drawable/ic_baseline_extension_24"
