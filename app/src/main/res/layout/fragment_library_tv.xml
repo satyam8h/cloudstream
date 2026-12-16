@@ -31,6 +31,21 @@
             app:layout_scrollFlags="scroll|enterAlways">
 
             <ImageView
+                android:id="@+id/library_downloads"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginStart="10dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:contentDescription="@string/title_downloads"
+                android:focusable="true"
+                android:nextFocusLeft="@id/navigation_library"
+                android:nextFocusRight="@id/provider_selector"
+                android:src="@drawable/netflix_download"
+                android:tag="@string/tv_no_focus_tag"
+                app:tint="?attr/textColor" />
+
+            <ImageView
                 android:id="@+id/provider_selector"
                 android:layout_width="25dp"
                 android:layout_height="25dp"
@@ -39,7 +54,7 @@
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/change_providers_img_des"
                 android:focusable="true"
-                android:nextFocusLeft="@id/navigation_library"
+                android:nextFocusLeft="@id/library_downloads"
                 android:nextFocusRight="@id/library_sort"
                 android:padding="2dp"
                 android:src="@drawable/ic_baseline_extension_24"

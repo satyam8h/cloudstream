@@ -10,12 +10,8 @@
             android:title="@string/title_search" />
         <item
             android:id="@+id/navigation_library"
-            android:icon="@drawable/library_icon_selector"
-            android:title="@string/library" />
-        <item
-            android:id="@+id/navigation_downloads"
-            android:icon="@drawable/netflix_download"
-            android:title="@string/title_downloads" />
+            android:icon="@drawable/folder_24px"
+            android:title="@string/title_files" />
         <item
             android:id="@+id/navigation_settings"
             android:icon="@drawable/settings_icon_selector"

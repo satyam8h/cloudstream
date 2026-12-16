@@ -584,8 +584,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_download_child,
                     R.id.navigation_download_queue
                 ) -> {
-                    navRailView.menu.findItem(R.id.navigation_downloads).isChecked = true
-                    navView.menu.findItem(R.id.navigation_downloads).isChecked = true
+                    // Downloads live inside the Files tab now
+                    navRailView.menu.findItem(R.id.navigation_library)?.isChecked = true
+                    navView.menu.findItem(R.id.navigation_library)?.isChecked = true
                 }
 
                 in listOf(
@@ -1653,10 +1654,11 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 libraryViewModel?.currentApiName?.observe(this@MainActivity) {
                     val syncAPI = libraryViewModel?.currentSyncApi
                     Log.i("SYNC_API", "${syncAPI?.name}, ${syncAPI?.idPrefix}")
+                    // The Files tab shows a folder, or the synced account's logo
                     val icon = if (syncAPI?.idPrefix == localListApi.idPrefix) {
-                        R.drawable.library_icon_selector
+                        R.drawable.folder_24px
                     } else {
-                        syncAPI?.icon ?: R.drawable.library_icon_selector
+                        syncAPI?.icon ?: R.drawable.folder_24px
                     }
 
                     binding?.apply {

@@ -53,6 +53,7 @@ import com.lagradost.cloudstream3.utils.DataStoreHelper.currentAccount
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showBottomDialog
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
 import com.lagradost.cloudstream3.utils.UIHelper.getSpanCount
+import com.lagradost.cloudstream3.utils.UIHelper.navigate
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.util.concurrent.CopyOnWriteArrayList
@@ -270,6 +271,11 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     savedData,
                 )
             }
+        }
+
+        // Downloads moved here from their own bottom tab
+        binding.libraryDownloads.setOnClickListener {
+            activity?.navigate(R.id.navigation_downloads)
         }
 
         binding.providerSelector.setOnClickListener {
