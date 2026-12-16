@@ -278,6 +278,11 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
             activity?.navigate(R.id.navigation_downloads)
         }
 
+        // Local videos from the device, in an MX Player style folder list
+        binding.libraryLocalVideos.setOnClickListener {
+            activity?.navigate(R.id.navigation_local_folders)
+        }
+
         binding.providerSelector.setOnClickListener {
             val syncName = libraryViewModel.currentSyncApi?.syncIdName ?: return@setOnClickListener
             activity?.showPluginSelectionDialog(syncName.name, syncName)

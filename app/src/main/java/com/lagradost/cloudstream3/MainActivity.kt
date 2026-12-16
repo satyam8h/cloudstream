@@ -511,6 +511,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             R.id.navigation_search,
             R.id.navigation_library,
             R.id.navigation_downloads,
+            R.id.navigation_local_folders,
             R.id.navigation_settings,
             R.id.navigation_download_child,
             R.id.navigation_download_queue,
@@ -582,9 +583,10 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 in listOf(
                     R.id.navigation_downloads,
                     R.id.navigation_download_child,
-                    R.id.navigation_download_queue
+                    R.id.navigation_download_queue,
+                    R.id.navigation_local_folders
                 ) -> {
-                    // Downloads live inside the Files tab now
+                    // Downloads and local videos live inside the Files tab now
                     navRailView.menu.findItem(R.id.navigation_library)?.isChecked = true
                     navView.menu.findItem(R.id.navigation_library)?.isChecked = true
                 }
