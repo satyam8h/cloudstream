@@ -83,11 +83,23 @@ object SandboxManager {
 
     fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
 
+    /**
+     * On by default: Synka reads the user's own music and videos, and Android gives that
+     * permission to the whole app. Only the sandbox keeps extension code away from those files.
+     * A user who switched it off before keeps their choice.
+     */
     fun isEnabled(context: Context): Boolean {
         if (!isSupported()) return false
         return PreferenceManager.getDefaultSharedPreferences(context)
-            .getBoolean(context.getString(R.string.sandbox_extensions_key), false)
+            .getBoolean(context.getString(R.string.sandbox_extensions_key), true)
     }
+
+    /**
+     * True when extension code can't read the phone's local media even if the app has the
+     * media permission. False when extensions run inside the app (sandbox off, or Android 7
+     * and older, where the sandbox can't run). Local media features must check this.
+     */
+    fun keepsExtensionsFromLocalMedia(context: Context): Boolean = isEnabled(context)
 
     private fun alive(s: ISandbox?): ISandbox? = s?.takeIf { it.asBinder().isBinderAlive }
 

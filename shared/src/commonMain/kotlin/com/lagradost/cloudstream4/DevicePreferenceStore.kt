@@ -153,7 +153,7 @@ class ProviderPreferences(preferences: PreferenceStore) {
     )
 
     /** Run extensions in an isolated process (experimental) */
-    val sandboxExtensions = preferences.getBoolean("sandbox_extensions_key", false)
+    val sandboxExtensions = preferences.getBoolean("sandbox_extensions_key", true)
 
     val extensionLanguages = preferences.getStringSet(
         "provider_lang_key", setOf(AllLanguagesName)

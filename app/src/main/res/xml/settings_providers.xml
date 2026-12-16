@@ -27,7 +27,7 @@
         android:key="@string/sandbox_extensions_key"
         android:summary="@string/sandbox_extensions_des"
         android:title="@string/sandbox_extensions"
-        app:defaultValue="false" />
+        app:defaultValue="true" />
 
     <Preference
         android:icon="@drawable/baseline_network_ping_24"
