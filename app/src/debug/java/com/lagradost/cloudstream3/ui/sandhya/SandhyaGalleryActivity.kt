@@ -80,8 +80,8 @@ private fun SandhyaGallery() {
             ) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Sandhya", color = c.text, style = SandhyaType.display)
-                        Text("\u0938\u0902\u0927\u094d\u092f\u093e", color = c.accent, style = SandhyaType.title)
+                        Text("Synka", color = c.text, style = SandhyaType.display)
+                        Text("\u092e\u094b\u0930 \u00b7 Mor", color = c.accent, style = SandhyaType.title)
                         Text(
                             "Phase 0 design gallery. Debug builds only.",
                             color = c.textQuiet,
@@ -127,20 +127,19 @@ private fun SandhyaGallery() {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         SectionTitle("Colour and contrast on the canvas")
-                        SwatchRow("Warm white, text", SynkaPalette.WarmWhite)
+                        SwatchRow("Chandan, text", SynkaPalette.Chandan)
                         SwatchRow("Soft silver, quiet text", SynkaPalette.SoftSilver)
-                        SwatchRow("Rose, accent", SynkaPalette.AuroraRose)
-                        SwatchRow("Gold, gradient start", SynkaPalette.AuroraGold)
-                        SwatchRow("Lilac, gradient end", SynkaPalette.AuroraLilac)
-                        val whiteOnCrimson = contrastRatio(SynkaPalette.WarmWhite, SynkaPalette.SindoorCrimson)
+                        SwatchRow("Mor (peacock teal), accent", SynkaPalette.Mor)
+                        SwatchRow("Mor light, current track", SynkaPalette.MorLight)
+                        val whiteOnCrimson = contrastRatio(SynkaPalette.Chandan, SynkaPalette.Danger)
                         SwatchRow(
-                            "Sindoor, destructive (white text on it: ${"%.1f".format(whiteOnCrimson)}:1, icons only)",
-                            SynkaPalette.SindoorCrimson,
+                            "Danger, delete only (text on it: ${"%.1f".format(whiteOnCrimson)}:1, icons only)",
+                            SynkaPalette.Danger,
                         )
                         Box(
                             Modifier
                                 .clip(SandhyaShapes.pill)
-                                .sandhyaDuskFill()
+                                .sandhyaAccentFill()
                                 .padding(horizontal = 28.dp, vertical = 14.dp),
                         ) {
                             Text("Play", color = c.canvas, style = SandhyaType.bodyStrong)
@@ -171,7 +170,7 @@ private fun SandhyaGallery() {
                                     .width(80.dp)
                                     .aspectRatio(SandhyaShapes.POSTER_RATIO)
                                     .clip(SandhyaShapes.poster)
-                                    .background(Brush.verticalGradient(listOf(SynkaPalette.AuroraRose, SynkaPalette.AuroraViolet))),
+                                    .background(Brush.verticalGradient(listOf(Color(0xFF2A5560), Color(0xFFC9875A)))),
                             )
                             Box(
                                 Modifier
@@ -234,7 +233,7 @@ private fun SandhyaGallery() {
                                     .offset(x = (progress * 220f).dp + 6.dp, y = 6.dp)
                                     .size(36.dp)
                                     .clip(SandhyaShapes.pill)
-                                    .sandhyaDuskFill(),
+                                    .sandhyaAccentFill(),
                             )
                         }
                     }

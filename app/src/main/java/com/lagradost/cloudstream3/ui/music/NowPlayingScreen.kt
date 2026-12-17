@@ -114,7 +114,7 @@ private fun NowPlayingScreen(
         modifier = Modifier
             .fillMaxSize()
             .offset { IntOffset(0, dragOffsetPx.roundToInt().coerceAtLeast(0)) }
-            .background(Color(0xFF0B0B10))
+            .background(Color(0xFF0D1014))
             // Swallow taps so nothing underneath receives them.
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -339,7 +339,7 @@ private fun Atmosphere(atmosphere: ImageBitmap?, seed: String) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Brush.verticalGradient(listOf(light.copy(alpha = 0.75f), dark, Color(0xFF0B0B10))))
+                    .background(Brush.verticalGradient(listOf(light.copy(alpha = 0.75f), dark, Color(0xFF0D1014))))
             )
         }
         Box(
@@ -588,7 +588,7 @@ private fun AudioDetailsPanel(onDismiss: () -> Unit) {
                     val selected = mode == outputMode
                     Text(
                         text = if (mode == AudioOutputMode.STUDIO_FLOAT_LOSSLESS) "32-bit Float" else "USB Bit-Perfect",
-                        color = if (selected) Color(0xFF0E0E14) else Color.White,
+                        color = if (selected) Color(0xFF0D1014) else Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier

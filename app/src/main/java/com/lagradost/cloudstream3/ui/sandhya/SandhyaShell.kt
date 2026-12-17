@@ -28,7 +28,7 @@ object SandhyaShell {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = 28 * dp
             setColor(spec.fill.toArgb())
-            setStroke(px(1), SynkaPalette.WarmWhite.copy(alpha = 0.14f).toArgb())
+            setStroke(px(1), SynkaPalette.Chandan.copy(alpha = 0.14f).toArgb())
         }
         bar.outlineProvider = ViewOutlineProvider.BACKGROUND
         bar.clipToOutline = true
@@ -38,11 +38,11 @@ object SandhyaShell {
         val other = intArrayOf()
         val tint = ColorStateList(
             arrayOf(checked, other),
-            intArrayOf(SynkaPalette.AuroraRose.toArgb(), SynkaPalette.SoftSilver.toArgb())
+            intArrayOf(SynkaPalette.Mor.toArgb(), SynkaPalette.SoftSilver.toArgb())
         )
         bar.itemIconTintList = tint
         bar.itemTextColor = tint
-        val rose: Color = SynkaPalette.AuroraRose
+        val rose: Color = SynkaPalette.Mor
         bar.itemActiveIndicatorColor = ColorStateList.valueOf(rose.copy(alpha = 0.18f).toArgb())
         bar.itemRippleColor = ColorStateList.valueOf(rose.copy(alpha = 0.12f).toArgb())
 

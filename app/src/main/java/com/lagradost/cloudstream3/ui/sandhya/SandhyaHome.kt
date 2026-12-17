@@ -266,7 +266,7 @@ private fun Hero(item: SearchResponse, onOpen: (SearchResponse) -> Unit) {
             Box(
                 Modifier
                     .clip(SandhyaShapes.pill)
-                    .sandhyaDuskFill()
+                    .sandhyaAccentFill()
                     .clickable { onOpen(item) }
                     .padding(horizontal = 28.dp, vertical = 12.dp),
             ) {

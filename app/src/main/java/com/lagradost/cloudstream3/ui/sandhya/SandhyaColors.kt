@@ -3,17 +3,15 @@ package com.lagradost.cloudstream3.ui.sandhya
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.lagradost.cloudstream3.ui.music.SynkaPalette
 
 /**
- * Sandhya ("dusk"): near-black canvas, warm white type, and one sky gradient taken from the
- * Synka Aurora logo. The raw colours live in [SynkaPalette] so Music and the new screens
- * share one source; this class gives them role names.
+ * The Synka "Mor" palette with role names. The raw colours live in [SynkaPalette] so Music and
+ * the new screens share one source.
  *
- * Contrast against [canvas] (WCAG, computed): text 18.0, textQuiet 8.3, accent 7.6,
- * destructive 4.8. White text ON destructive is only 3.7, so it carries icons, not small text.
+ * Contrast against [canvas] (WCAG, computed): text 15.5, textQuiet 8.2, accent 8.8,
+ * destructive 4.9. Text ON destructive is only 3.2, so it carries icons, not text.
  */
 @Immutable
 data class SandhyaColors(
@@ -27,7 +25,7 @@ data class SandhyaColors(
     val text: Color,
     /** Secondary text */
     val textQuiet: Color,
-    /** The one solid accent: selected tab, toggles, links */
+    /** The one accent (peacock teal): play, selected tab, toggles, links */
     val accent: Color,
     /** Destructive actions and master switches. Icons and large text only. */
     val destructive: Color,
@@ -35,26 +33,18 @@ data class SandhyaColors(
     val hairline: Color,
 ) {
     companion object {
-        val Dusk = SandhyaColors(
-            canvas = SynkaPalette.Void,
+        val Mor = SandhyaColors(
+            canvas = SynkaPalette.Raat,
             ink = SynkaPalette.Ink,
             sheet = SynkaPalette.SheetInk,
-            text = SynkaPalette.WarmWhite,
+            text = SynkaPalette.Chandan,
             textQuiet = SynkaPalette.SoftSilver,
-            accent = SynkaPalette.AuroraRose,
-            destructive = SynkaPalette.SindoorCrimson,
+            accent = SynkaPalette.Mor,
+            destructive = SynkaPalette.Danger,
             hairline = Color.White.copy(alpha = 0.10f),
         )
     }
 }
 
-/**
- * The dusk gradient (gold, rose, lilac). Used only for the play button, the played part of
- * the scrubber and the Now Playing ring. Nowhere else, or it stops meaning "play".
- */
-val SandhyaDusk: Brush = Brush.horizontalGradient(
-    listOf(SynkaPalette.AuroraGold, SynkaPalette.AuroraRoseLight, SynkaPalette.AuroraLilac)
-)
-
-/** Fills a shape with the dusk gradient. Put dark text (canvas colour) on top. */
-fun Modifier.sandhyaDuskFill(): Modifier = this.background(SandhyaDusk)
+/** Solid accent fill for the play button and selected pills. Put canvas-coloured text on it. */
+fun Modifier.sandhyaAccentFill(): Modifier = this.background(SynkaPalette.Mor)

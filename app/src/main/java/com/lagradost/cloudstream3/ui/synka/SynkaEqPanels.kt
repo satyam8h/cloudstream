@@ -42,11 +42,11 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private val PanelBg = Color(0xF2121214)
-private val PanelCard = Color(0xFF1C1C1E)
-private val PanelHairline = Color(0xFF2C2C2E)
-private val Bronze = Color(0xFFF2799B) // Aurora rose (matches the logo)
-private val TextMain = Color(0xFFEAEAEA)
-private val TextMuted = Color(0xFF9E9EA6)
+private val PanelCard = Color(0xFF1B2027)
+private val PanelHairline = Color(0xFF2A313A)
+private val Bronze = Color(0xFF3CC1C7) // Mor (peacock teal), the app accent
+private val TextMain = Color(0xFFEEE7DC)
+private val TextMuted = Color(0xFFA3ABB4)
 
 private fun bandColor(band: ColorBand): Color = when (band) {
     ColorBand.RED -> Color(0xFFE5484D)
@@ -105,7 +105,7 @@ private fun PanelChip(label: String, onClick: () -> Unit, filled: Boolean = fals
     val active = filled || selected
     Text(
         text = label,
-        color = if (active) Color(0xFF121212) else Bronze,
+        color = if (active) Color(0xFF0D1014) else Bronze,
         fontSize = 11.5.sp,
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,
@@ -268,7 +268,7 @@ fun VideoColorEqPanel(
             Switch(
                 checked = gradeOn,
                 onCheckedChange = { engine.setGradeOn(it) },
-                colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF121212), checkedTrackColor = Bronze)
+                colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF0D1014), checkedTrackColor = Bronze)
             )
         }
         MasterBypassNotice()
@@ -353,7 +353,7 @@ fun VideoSoundEqPanel(
             Switch(
                 checked = engine.isMasterEnabled,
                 onCheckedChange = { engine.setMasterEnabled(it) },
-                colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF121212), checkedTrackColor = Bronze)
+                colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF0D1014), checkedTrackColor = Bronze)
             )
         }
         MasterBypassNotice()
@@ -452,7 +452,7 @@ private fun CapsuleHalf(label: String, selected: Boolean, onClick: () -> Unit, m
     ) {
         Text(
             text = label,
-            color = if (selected) Color(0xFF121212) else TextMain,
+            color = if (selected) Color(0xFF0D1014) else TextMain,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1

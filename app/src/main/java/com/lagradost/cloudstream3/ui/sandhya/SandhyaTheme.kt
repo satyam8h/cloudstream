@@ -7,7 +7,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.preference.PreferenceManager
 
-val LocalSandhyaColors = staticCompositionLocalOf { SandhyaColors.Dusk }
+val LocalSandhyaColors = staticCompositionLocalOf { SandhyaColors.Mor }
 val LocalGlassSetting = staticCompositionLocalOf { GlassSetting.Frosted }
 val LocalGlassTier = staticCompositionLocalOf { SandhyaGlass.tierFor() }
 
@@ -25,7 +25,7 @@ fun SandhyaTheme(
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
-        LocalSandhyaColors provides SandhyaColors.Dusk,
+        LocalSandhyaColors provides SandhyaColors.Mor,
         LocalGlassSetting provides glassSetting,
         LocalGlassTier provides tier,
         content = content,

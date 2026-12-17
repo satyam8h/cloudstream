@@ -37,8 +37,8 @@ data class ArtworkTint(val color: Color, val mix: Float, val contrast: Float)
  */
 fun artworkTint(
     artwork: Color,
-    base: Color = SynkaPalette.Void,
-    text: Color = SynkaPalette.WarmWhite,
+    base: Color = SynkaPalette.Raat,
+    text: Color = SynkaPalette.Chandan,
     maxMix: Float = 0.25f,
     minContrast: Float = 4.5f,
 ): ArtworkTint {

@@ -15,22 +15,26 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.max
 
 /**
- * The Synka "Aurora glass" look, brought over from synka-studio for the Music tab.
- * Synka blurred the list behind its glass with the haze library; here the glass is a
- * translucent fill with a light top edge, so no new library is needed.
+ * The Synka "Mor" look (Dec 2026). The colours no longer come from the logo.
+ *
+ * Raat: a blue-tinted charcoal, not pure black, to avoid OLED smear and harsh contrast.
+ * Chandan: a sandalwood off-white for text, not pure white, which glares on dark screens.
+ * Mor: one peacock-teal accent. Teal is the colour that sits opposite skin tones, so it
+ * frames posters instead of fighting them, and the big streaming apps lead with red, blue
+ * or purple-pink, not teal.
+ * Danger is functional only (delete, master switches), never decoration.
+ *
+ * Contrast on Raat (WCAG): Chandan 15.5, SoftSilver 8.2, Mor 8.8. Raat text on Mor 8.8.
  */
 object SynkaPalette {
-    val SindoorCrimson = Color(0xFFE63946)
-    val Void = Color(0xFF07070B)
-    val Ink = Color(0xFF0E0E14)
-    val SheetInk = Color(0xFF15151D)
-    val WarmWhite = Color(0xFFF5F2EB)
-    val SoftSilver = Color(0xFFA7A5AE)
-    val AuroraGold = Color(0xFFFFD983)
-    val AuroraRose = Color(0xFFF2799B)
-    val AuroraRoseLight = Color(0xFFFFB8CA)
-    val AuroraViolet = Color(0xFF7B6CFF)
-    val AuroraLilac = Color(0xFFC3B6FF)
+    val Raat = Color(0xFF0D1014)
+    val Ink = Color(0xFF14181D)
+    val SheetInk = Color(0xFF1B2027)
+    val Chandan = Color(0xFFEEE7DC)
+    val SoftSilver = Color(0xFFA3ABB4)
+    val Mor = Color(0xFF3CC1C7)
+    val MorLight = Color(0xFF8FDCDF)
+    val Danger = Color(0xFFE5484D)
 }
 
 object SynkaGlass {
@@ -61,11 +65,11 @@ val LocalSynkaColors = staticCompositionLocalOf {
         background = SynkaPalette.Ink,
         surface = SynkaGlass.Fill,
         elevatedSurface = SynkaGlass.FillStrong,
-        primaryText = SynkaPalette.WarmWhite,
+        primaryText = SynkaPalette.Chandan,
         secondaryText = SynkaPalette.SoftSilver,
-        activeAccent = SynkaPalette.AuroraRose,
-        activeAccentStrong = SynkaPalette.AuroraRoseLight,
-        masterActiveSwitch = SynkaPalette.SindoorCrimson,
+        activeAccent = SynkaPalette.Mor,
+        activeAccentStrong = SynkaPalette.MorLight,
+        masterActiveSwitch = SynkaPalette.Danger,
         hairline = SynkaGlass.Hairline,
         sheet = SynkaPalette.SheetInk
     )
@@ -85,25 +89,20 @@ fun Modifier.synkaGlass(shape: Shape, strong: Boolean = false): Modifier {
         )
 }
 
-/** Accent fill for selected pills and primary buttons, in the Aurora logo's colours. */
-@Suppress("UNUSED_PARAMETER")
-fun Modifier.synkaAccentFill(colors: SynkaColors): Modifier = this.background(
-    Brush.horizontalGradient(
-        listOf(SynkaPalette.AuroraGold, SynkaPalette.AuroraRoseLight, SynkaPalette.AuroraLilac)
-    )
-)
+/** Solid accent fill for selected pills and primary buttons. Put Raat-coloured text on it. */
+fun Modifier.synkaAccentFill(colors: SynkaColors): Modifier = this.background(colors.activeAccent)
 
 /** Deep canvas with slow colour glows that the glass panels sit on. */
 @androidx.compose.runtime.Composable
 fun SynkaAmbientBackground(modifier: Modifier = Modifier) {
+    // Two faint lights, so the canvas has depth without colouring the screen
     val glows: List<Pair<Color, Offset>> = listOf(
-        Color(0xFFE9A84E).copy(alpha = 0.20f) to Offset(0.05f, 0.02f),
-        Color(0xFFE0607F).copy(alpha = 0.15f) to Offset(1.05f, 0.36f),
-        Color(0xFF5B4CD8).copy(alpha = 0.13f) to Offset(0.18f, 1.02f)
+        SynkaPalette.Mor.copy(alpha = 0.07f) to Offset(0.08f, 0.0f),
+        SynkaPalette.Chandan.copy(alpha = 0.035f) to Offset(0.95f, 1.0f)
     )
     Canvas(modifier = modifier) {
         drawRect(
-            Brush.verticalGradient(listOf(Color(0xFF0D0B10), SynkaPalette.Void, Color(0xFF09080C)))
+            Brush.verticalGradient(listOf(Color(0xFF10141A), SynkaPalette.Raat, Color(0xFF0B0E12)))
         )
         val radius = max(size.width, size.height) * 0.62f
         glows.forEach { (color, rel) ->
