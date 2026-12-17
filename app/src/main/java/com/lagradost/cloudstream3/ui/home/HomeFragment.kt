@@ -959,6 +959,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         homeViewModel.loadAndCancel(DataStoreHelper.currentHomePage, false)
         //loadHomePage(false)
 
+        // New UI switch (off by default): the Sandhya Home goes over the old one on phones
+        val sandhyaContext = context
+        if (sandhyaContext != null && isLayout(PHONE) &&
+            com.lagradost.cloudstream3.ui.sandhya.SandhyaFlags.isNewUiEnabled(sandhyaContext)
+        ) {
+            (binding.root as? ViewGroup)?.let { root ->
+                com.lagradost.cloudstream3.ui.sandhya.attachSandhyaHome(
+                    root = root,
+                    owner = viewLifecycleOwner,
+                    viewModel = homeViewModel,
+                    glassSetting = com.lagradost.cloudstream3.ui.sandhya.SandhyaFlags.glassSetting(sandhyaContext),
+                    onOpen = { card -> activity.loadSearchResult(card) },
+                    onRetry = { homeViewModel.loadAndCancel(DataStoreHelper.currentHomePage, true, true) },
+                )
+            }
+        }
+
         // nice profile pic on homepage
         //home_profile_picture_holder?.isVisible = false
         // just in case
