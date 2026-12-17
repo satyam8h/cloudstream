@@ -185,6 +185,10 @@ fun SandhyaHomeScreen(
             state.error?.let { message ->
                 item { ErrorChip(message, onRetry) }
             }
+            // Nothing to show yet: usually no source picked, or the picked one has no home page
+            if (!state.loading && state.error == null && state.rows.isEmpty()) {
+                item { EmptyHome(state.sourceName, onChangeSource) }
+            }
             itemsIndexed(state.rows) { _, row ->
                 val wide = row.isHorizontalImages
                 PosterRow(
@@ -383,4 +387,37 @@ private fun openDesignGallery(context: Context) {
         "com.lagradost.cloudstream3.ui.sandhya.SandhyaGalleryActivity"
     )
     runCatching { context.startActivity(intent) }
+}
+
+@Composable
+private fun EmptyHome(sourceName: String?, onChangeSource: () -> Unit) {
+    val c = Sandhya.colors
+    val spec = rememberGlass(GlassStrength.Solid)
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .sandhyaSurface(SandhyaShapes.card, spec)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("Pick a source to fill Home", color = c.text, style = SandhyaType.title)
+        Text(
+            if (sourceName.isNullOrBlank() || sourceName.equals("none", ignoreCase = true))
+                "Home shows posters from one of your installed extensions."
+            else
+                "$sourceName has no home page. Pick another source, or use Search.",
+            color = c.textQuiet,
+            style = SandhyaType.body,
+        )
+        Box(
+            Modifier
+                .clip(SandhyaShapes.pill)
+                .sandhyaAccentFill()
+                .clickable(onClick = onChangeSource)
+                .padding(horizontal = 22.dp, vertical = 12.dp),
+        ) {
+            Text("Choose source", color = c.canvas, style = SandhyaType.bodyStrong)
+        }
+    }
 }

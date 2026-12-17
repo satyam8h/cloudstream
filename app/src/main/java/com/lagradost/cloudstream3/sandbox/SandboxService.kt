@@ -91,8 +91,12 @@ class SandboxService : Service() {
         val manifest = file.manifest?.let {
             SandboxProtocol.mapper.readValue(it, BasePlugin.Manifest::class.java)
         } ?: return SandboxProtocol.LoadPluginResult(error = "No manifest")
+        // Extensions that ship their own resources use them for their settings screen, which
+        // can't be shown from the sandbox anyway. Their providers don't need them, so load the
+        // code without resources instead of refusing the whole extension. If the extension does
+        // need its resources while loading, the error below says so.
         if (manifest.requiresResources) {
-            return SandboxProtocol.LoadPluginResult(error = "Extensions with their own resources can't run in the sandbox yet")
+            Log.w(TAG, "${manifest.name} asks for its own resources; loading it without them")
         }
         val className = manifest.pluginClassName
             ?: return SandboxProtocol.LoadPluginResult(error = "No plugin class")
@@ -107,8 +111,15 @@ class SandboxService : Service() {
 
         val instance = loader.loadClass(className).getDeclaredConstructor().newInstance() as BasePlugin
         instance.filename = path
+        try {
+            if (instance is Plugin) instance.load(this) else instance.load()
+        } catch (t: Throwable) {
+            // Remove whatever it registered before failing, so no half-loaded provider stays
+            safe { unloadProvidersOf(path) }
+            val hint = if (manifest.requiresResources) " (it needs its own resources, which the sandbox can't give it yet)" else ""
+            return SandboxProtocol.LoadPluginResult(error = "${t.javaClass.simpleName}: ${t.message}$hint")
+        }
         loadedPlugins[path] = instance
-        if (instance is Plugin) instance.load(this) else instance.load()
 
         val apis = APIHolder.allProviders.filter { it.sourcePlugin == path }
             .map { SandboxProtocol.ApiInfo.from(it) }
@@ -119,6 +130,10 @@ class SandboxService : Service() {
     private fun unloadPlugin(path: String) {
         val plugin = loadedPlugins.remove(path) ?: return
         safe { plugin.beforeUnload() }
+        unloadProvidersOf(path)
+    }
+
+    private fun unloadProvidersOf(path: String) {
         APIHolder.apis.filter { it.sourcePlugin == path }.forEach { APIHolder.removePluginMapping(it) }
         APIHolder.allProviders.withLock { APIHolder.allProviders.removeAll { it.sourcePlugin == path } }
         extractorApis.withLock { extractorApis.removeAll { it.sourcePlugin == path } }
