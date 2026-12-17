@@ -41,6 +41,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.lagradost.cloudstream3.ui.music.SynkaAmbientBackground
 import com.lagradost.cloudstream3.ui.music.SynkaPalette
@@ -64,7 +65,9 @@ class SandhyaGalleryActivity : ComponentActivity() {
 
 @Composable
 private fun SandhyaGallery() {
-    var setting by remember { mutableStateOf(GlassSetting.Frosted) }
+    val context = LocalContext.current
+    var setting by remember { mutableStateOf(SandhyaFlags.glassSetting(context)) }
+    var newUi by remember { mutableStateOf(SandhyaFlags.isNewUiEnabled(context)) }
     SandhyaTheme(glassSetting = setting) {
         val c = Sandhya.colors
         val tier = LocalGlassTier.current
@@ -88,10 +91,27 @@ private fun SandhyaGallery() {
                 }
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SectionTitle("New Synka UI")
+                        Chip(if (newUi) "New UI: ON" else "New UI: OFF", selected = newUi) {
+                            newUi = !newUi
+                            SandhyaFlags.setNewUiEnabled(context, newUi)
+                        }
+                        Text(
+                            "Restart Synka after changing this. On: the bottom bar floats in the Sandhya look. Off: the app is exactly as before.",
+                            color = c.textQuiet,
+                            style = SandhyaType.caption,
+                        )
+                    }
+                }
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         SectionTitle("Glass")
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             GlassSetting.values().forEach { option ->
-                                Chip(option.name, selected = option == setting) { setting = option }
+                                Chip(option.name, selected = option == setting) {
+                                    setting = option
+                                    SandhyaFlags.setGlassSetting(context, option)
+                                }
                             }
                         }
                         Text(

@@ -1732,6 +1732,12 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             }
 
         }
+        // New UI switch (off by default): floating Sandhya bottom bar on phones
+        binding?.navView?.let { bar ->
+            if (isLayout(PHONE) && com.lagradost.cloudstream3.ui.sandhya.SandhyaShell.shouldSkin(bar)) {
+                com.lagradost.cloudstream3.ui.sandhya.SandhyaShell.skinBottomBar(bar)
+            }
+        }
 
         binding?.navRailView?.apply {
             if (isLayout(PHONE)) {
