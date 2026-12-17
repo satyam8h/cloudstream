@@ -2,17 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application>
-        <!-- Debug builds only: the Sandhya design gallery, with its own launcher icon -->
+        <!--
+            Debug builds only: the Sandhya design gallery. No launcher icon; it opens by
+            long-pressing the "Synka" title on the new Home.
+        -->
         <activity
             android:name="com.lagradost.cloudstream3.ui.sandhya.SandhyaGalleryActivity"
-            android:exported="true"
-            android:label="Synka Sandhya"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false"
+            android:label="Synka design gallery"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
     </application>
 
 </manifest>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Synka "Mor" palette (Dec 2026). Same values as SynkaPalette in SynkaMusicStyle.kt. -->
+    <color name="synka_raat">#0D1014</color>
+    <color name="synka_ink">#14181D</color>
+    <color name="synka_sheet">#1B2027</color>
+    <color name="synka_chandan">#EEE7DC</color>
+    <color name="synka_silver">#A3ABB4</color>
+    <color name="synka_mor">#3CC1C7</color>
+    <color name="synka_mor_deep">#1F6F73</color>
+
+    <!--
+        Applied to every old (XML) screen while the new UI is on, so Search, the title page,
+        Settings and Downloads share the new colours until each one is rebuilt.
+    -->
+    <style name="SynkaMorMode" parent="AmoledMode">
+        <item name="primaryGrayBackground">@color/synka_ink</item>
+        <item name="primaryBlackBackground">@color/synka_raat</item>
+        <item name="iconGrayBackground">@color/synka_sheet</item>
+        <item name="boxItemBackground">@color/synka_ink</item>
+        <item name="textColor">@color/synka_chandan</item>
+        <item name="grayTextColor">@color/synka_silver</item>
+        <item name="iconColor">@color/synka_chandan</item>
+        <item name="white">@color/synka_chandan</item>
+        <item name="black">@color/synka_raat</item>
+        <item name="colorOnPrimary">@color/synka_raat</item>
+        <item name="android:statusBarColor">@color/synka_raat</item>
+        <item name="android:navigationBarColor">@color/synka_raat</item>
+    </style>
+
+    <style name="OverlayPrimaryColorMor">
+        <item name="colorPrimary">@color/synka_mor</item>
+        <item name="android:colorPrimary">@color/synka_mor</item>
+        <item name="colorPrimaryDark">@color/synka_mor_deep</item>
+        <item name="colorAccent">@color/synka_mor</item>
+        <item name="colorOnPrimary">@color/synka_raat</item>
+        <item name="android:colorAccent">@color/synka_mor</item>
+    </style>
+
+    <!-- Loaded last, so the window and system bars are Raat everywhere -->
+    <style name="SynkaMorLoadedStyle">
+        <item name="android:navigationBarColor">@color/synka_raat</item>
+        <item name="android:windowBackground">@color/synka_raat</item>
+    </style>
+</resources>

@@ -397,16 +397,21 @@ object CommonActivity {
                 else -> R.style.OverlayPrimaryColorNormal
             }
 
-        act.theme.applyStyle(currentTheme, true)
-        act.theme.applyStyle(currentOverlayTheme, true)
-        appliedTheme = currentTheme
-        appliedColor = currentOverlayTheme
+        // New Synka UI: the Mor colours replace the chosen theme on every screen
+        val synkaMor = com.lagradost.cloudstream3.ui.sandhya.SandhyaFlags.isNewUiEnabled(act)
+        val themeToApply = if (synkaMor) R.style.SynkaMorMode else currentTheme
+        val overlayToApply = if (synkaMor) R.style.OverlayPrimaryColorMor else currentOverlayTheme
+        act.theme.applyStyle(themeToApply, true)
+        act.theme.applyStyle(overlayToApply, true)
+        appliedTheme = themeToApply
+        appliedColor = overlayToApply
         act.updateTv()
         if (isLayout(TV)) act.theme.applyStyle(R.style.AppThemeTvOverlay, true)
         act.theme.applyStyle(
             R.style.LoadedStyle,
             true
         ) // THEME IS SET BEFORE VIEW IS CREATED TO APPLY THE THEME TO THE MAIN VIEW
+        if (synkaMor) act.theme.applyStyle(R.style.SynkaMorLoadedStyle, true)
     }
 
     /** because we want closes find, aka when multiple have the same id, we go to parent

@@ -972,6 +972,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     glassSetting = com.lagradost.cloudstream3.ui.sandhya.SandhyaFlags.glassSetting(sandhyaContext),
                     onOpen = { card -> activity.loadSearchResult(card) },
                     onRetry = { homeViewModel.loadAndCancel(DataStoreHelper.currentHomePage, true, true) },
+                    onChangeSource = { apiChangeClickListener.onClick(root) },
                 )
             }
         }

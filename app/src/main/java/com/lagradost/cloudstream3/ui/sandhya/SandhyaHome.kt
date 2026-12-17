@@ -1,12 +1,17 @@
 package com.lagradost.cloudstream3.ui.sandhya
 
+import android.content.Context
+import android.content.Intent
 import android.view.ViewGroup
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -46,6 +52,7 @@ class SandhyaHomeState {
     var rows by mutableStateOf<List<HomePageList>>(emptyList())
     var loading by mutableStateOf(true)
     var error by mutableStateOf<String?>(null)
+    var sourceName by mutableStateOf<String?>(null)
 }
 
 /**
@@ -60,8 +67,11 @@ fun attachSandhyaHome(
     glassSetting: GlassSetting,
     onOpen: (SearchResponse) -> Unit,
     onRetry: () -> Unit,
+    onChangeSource: () -> Unit,
 ) {
     val state = SandhyaHomeState()
+
+    viewModel.apiName.observe(owner) { state.sourceName = it }
 
     viewModel.resumeWatching.observe(owner) { state.resume = it ?: emptyList() }
     viewModel.page.observe(owner) { resource ->
@@ -80,11 +90,21 @@ fun attachSandhyaHome(
     }
 
     val view = ComposeView(root.context).apply {
+        // Taps on empty space must not fall through to the old Home underneath
+        isClickable = true
+        importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES
         setContent {
             SandhyaTheme(glassSetting = glassSetting) {
-                SandhyaHomeScreen(state, onOpen, onRetry)
+                SandhyaHomeScreen(state, onOpen, onRetry, onChangeSource, onOpenGallery = {
+                    openDesignGallery(root.context)
+                })
             }
         }
+    }
+    // Hide the old Home from screen readers, so only the new one is announced
+    for (i in 0 until root.childCount) {
+        root.getChildAt(i).importantForAccessibility =
+            android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
     }
     root.addView(
         view,
@@ -92,11 +112,14 @@ fun attachSandhyaHome(
     )
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SandhyaHomeScreen(
     state: SandhyaHomeState,
     onOpen: (SearchResponse) -> Unit,
     onRetry: () -> Unit,
+    onChangeSource: () -> Unit,
+    onOpenGallery: () -> Unit,
 ) {
     val c = Sandhya.colors
     val hero = state.rows.firstOrNull()?.list?.firstOrNull { !it.posterUrl.isNullOrBlank() }
@@ -105,16 +128,42 @@ fun SandhyaHomeScreen(
         SynkaAmbientBackground(Modifier.fillMaxSize())
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             item {
-                Text(
-                    "Synka",
-                    color = c.text,
-                    style = SandhyaType.display,
-                    modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
-                )
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Synka",
+                        color = c.text,
+                        style = SandhyaType.display,
+                        modifier = Modifier
+                            .weight(1f)
+                            .combinedClickable(onClick = {}, onLongClick = onOpenGallery),
+                    )
+                    // The old Home's "change source" button, as a quiet pill
+                    Row(
+                        Modifier
+                            .clip(SandhyaShapes.pill)
+                            .background(c.ink)
+                            .clickable(onClick = onChangeSource)
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            state.sourceName ?: "Source",
+                            color = c.text,
+                            style = SandhyaType.caption,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.widthIn(max = 140.dp),
+                        )
+                        Text("  \u25BE", color = c.accent, style = SandhyaType.caption)
+                    }
+                }
             }
 
             // 1. Continue Watching comes first
@@ -321,4 +370,17 @@ private fun ErrorChip(message: String, onRetry: () -> Unit) {
         Spacer(Modifier.height(4.dp))
         Text(message, color = c.textQuiet, style = SandhyaType.caption, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/**
+ * Opens the debug-only design gallery. Release builds do not contain it, so nothing happens
+ * there. Kept so the old UI can still be switched back on while the redesign is in progress.
+ */
+private fun openDesignGallery(context: Context) {
+    if (!com.lagradost.cloudstream3.BuildConfig.DEBUG) return
+    val intent = Intent().setClassName(
+        context.packageName,
+        "com.lagradost.cloudstream3.ui.sandhya.SandhyaGalleryActivity"
+    )
+    runCatching { context.startActivity(intent) }
 }
