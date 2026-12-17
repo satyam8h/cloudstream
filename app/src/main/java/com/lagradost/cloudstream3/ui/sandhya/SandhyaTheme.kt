@@ -33,9 +33,9 @@ fun SandhyaTheme(
 }
 
 /**
- * The switch for the new UI, and the user's Glass setting. The new UI stays off by default
- * until it matches the old one (Phase 5), so the old screens keep working until then.
- * There is no settings screen for these yet; Phase 1 adds the entry.
+ * The switch for the new UI, and the user's Glass setting. The new UI is ON by default
+ * (Satyam's call, 17 Dec 2026). The only way back to the old UI is the hidden switch in the
+ * debug-only Sandhya gallery; release builds have no entry for it.
  */
 object SandhyaFlags {
     private const val KEY_NEW_UI = "synka_new_ui_enabled"
@@ -45,7 +45,7 @@ object SandhyaFlags {
         PreferenceManager.getDefaultSharedPreferences(context)
 
     fun isNewUiEnabled(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_NEW_UI, false)
+        prefs(context).getBoolean(KEY_NEW_UI, true)
 
     fun setNewUiEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_NEW_UI, enabled).apply()
