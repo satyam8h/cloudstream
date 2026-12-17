@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only: the Sandhya design gallery, with its own launcher icon -->
+        <activity
+            android:name="com.lagradost.cloudstream3.ui.sandhya.SandhyaGalleryActivity"
+            android:exported="true"
+            android:label="Synka Sandhya"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
