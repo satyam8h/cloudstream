@@ -3,6 +3,7 @@ package com.lagradost.cloudstream3.sandbox;
 import android.os.ParcelFileDescriptor;
 import com.lagradost.cloudstream3.sandbox.INetwork;
 import com.lagradost.cloudstream3.sandbox.ISandboxCallback;
+import com.lagradost.cloudstream3.sandbox.ISandboxHost;
 
 /** Talks to the isolated extension process. Only the app itself can bind to it. */
 interface ISandbox {
@@ -18,4 +19,7 @@ interface ISandbox {
     ParcelFileDescriptor call(String callId, String apiName, String method, String argsJson, ISandboxCallback callback);
 
     void cancel(String callId);
+
+    /** App actions the extensions may ask for, such as adding a repository. */
+    void setHost(ISandboxHost host);
 }

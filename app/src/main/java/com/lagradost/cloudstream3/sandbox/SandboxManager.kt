@@ -76,6 +76,7 @@ object SandboxManager {
     private var connection: ServiceConnection? = null
     private val connectLock = Mutex()
     private val network by lazy { SandboxNetwork() }
+    private val host by lazy { SandboxHost() }
     private val reader = Executors.newCachedThreadPool()
 
     /** Extensions running in the sandbox: path to file, so they can be reloaded after a crash */
@@ -150,6 +151,7 @@ object SandboxManager {
                 throw t
             }
             fresh.setNetwork(network)
+            safe { fresh.setHost(host) }
             sandbox = fresh
 
             // Coming back after a crash: start the extensions again

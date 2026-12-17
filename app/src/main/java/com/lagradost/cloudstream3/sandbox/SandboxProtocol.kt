@@ -196,6 +196,13 @@ object SandboxProtocol {
 
     data class LinkMessage(val link: ExtractorLink)
 
+    /** An extension asking the app to add a repository */
+    data class RepositoryMessage(
+        val name: String? = null,
+        val url: String = "",
+        val iconUrl: String? = null,
+    )
+
     data class SubtitleMessage(
         val lang: String,
         val url: String,

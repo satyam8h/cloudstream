@@ -266,6 +266,10 @@ class SandboxService : Service() {
         override fun cancel(callId: String) {
             calls.remove(callId)?.cancel()
         }
+
+        override fun setHost(host: ISandboxHost?) {
+            SandboxHostLink.host = host
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder = binder

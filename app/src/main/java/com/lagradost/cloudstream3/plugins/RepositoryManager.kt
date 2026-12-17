@@ -246,6 +246,12 @@ object RepositoryManager {
     // Don't want to read before we write in another thread
     private val repoLock = Mutex()
     suspend fun addRepository(repository: RepositoryData) {
+        // Inside the extension sandbox there is no app storage: hand the request to the app,
+        // which checks it and adds the repository there (extensions like MegaRepo do this)
+        if (com.lagradost.cloudstream3.sandbox.SandboxProcess.isSandbox) {
+            com.lagradost.cloudstream3.sandbox.SandboxHostLink.addRepository(repository)
+            return
+        }
         repoLock.withLock {
             // No duplicates, but we want the new repository instead of the old one
             var currentRepos = getRepositories()
