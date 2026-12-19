@@ -1,4 +1,5 @@
 name: Sandbox E2E
+# Runs on pushes that touch the sandbox; started first on 19 Dec 2026
 
 # Runs the real MegaProvider extension in the sandbox on an Android emulator and saves the
 # result and device log to the ci-e2e branch, so it can be read without the Actions page.
