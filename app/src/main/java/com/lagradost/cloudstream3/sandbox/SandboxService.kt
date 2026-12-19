@@ -275,7 +275,10 @@ class SandboxService : Service() {
             com.lagradost.cloudstream3.mvvm.logErrorHook = { t ->
                 SandboxHostLink.log("Error inside an extension: ${SandboxHostLink.describe(t)}")
             }
-            SandboxHostLink.log("Sandbox ready (Android ${Build.VERSION.SDK_INT})")
+            SandboxHostLink.log(
+                "Sandbox ready (Android ${Build.VERSION.SDK_INT}, uid ${android.os.Process.myUid()}, " +
+                    "sandbox check ${SandboxProcess.isSandbox})"
+            )
         }
     }
 

@@ -48,12 +48,31 @@ import kotlin.coroutines.resumeWithException
 object SandboxProcess {
     const val SUFFIX = ":ext_sandbox"
 
+    /**
+     * True inside the extension sandbox. The sandbox is an isolated process, and Android gives
+     * every isolated process a user ID in a reserved range (99000 to 99999 within each user),
+     * which is the most reliable sign. Reading the process name, as this used to do, returned
+     * false inside the sandbox on real devices, so sandbox-only code never ran there.
+     */
     val isSandbox: Boolean by lazy {
-        try {
-            File("/proc/self/cmdline").readText().trimEnd('\u0000').endsWith(SUFFIX)
-        } catch (t: Throwable) {
-            false
+        isIsolatedUid(android.os.Process.myUid()) || processNameIsSandbox()
+    }
+
+    /** Android's isolated range: app ID 99000 to 99999 (uid modulo 100000) */
+    fun isIsolatedUid(uid: Int): Boolean {
+        val appId = uid % 100_000
+        return appId in 99_000..99_999
+    }
+
+    private fun processNameIsSandbox(): Boolean = try {
+        val name = if (android.os.Build.VERSION.SDK_INT >= 28) {
+            android.app.Application.getProcessName()
+        } else {
+            File("/proc/self/cmdline").readText().trimEnd('\u0000')
         }
+        name.endsWith(SUFFIX)
+    } catch (t: Throwable) {
+        false
     }
 }
 

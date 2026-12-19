@@ -61,6 +61,10 @@ class SandboxMegaRepoTest {
         val log = SandboxDiagnostics.snapshot()
         log.forEach { Log.i(TAG, "LOG $it") }
         assertTrue(
+            "Sandbox did not recognise itself:\n" + log.take(5).joinToString("\n"),
+            log.any { "sandbox check true" in it }
+        )
+        assertTrue(
             "MegaProvider added no repositories (before $before, after $count). Sandbox log:\n" +
                 log.takeLast(60).joinToString("\n"),
             count > before
