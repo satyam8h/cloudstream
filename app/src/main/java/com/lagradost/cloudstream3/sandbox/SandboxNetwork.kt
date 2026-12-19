@@ -67,6 +67,7 @@ class SandboxNetwork : INetwork.Stub() {
     }
 
     private fun fail(meta: Bundle, message: String, kind: String = "io"): ParcelFileDescriptor? {
+        SandboxDiagnostics.add("net", "Request failed ($kind): $message")
         meta.putString(SandboxProtocol.NET_ERROR, message)
         meta.putString(SandboxProtocol.NET_ERROR_KIND, kind)
         return null

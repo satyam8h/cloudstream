@@ -58,6 +58,12 @@ class SandboxMegaRepoTest {
             delay(3_000)
         }
         Log.i(TAG, "RESULT repositories before=$before after=$count")
-        assertTrue("MegaProvider added no repositories (before $before, after $count)", count > before)
+        val log = SandboxDiagnostics.snapshot()
+        log.forEach { Log.i(TAG, "LOG $it") }
+        assertTrue(
+            "MegaProvider added no repositories (before $before, after $count). Sandbox log:\n" +
+                log.takeLast(60).joinToString("\n"),
+            count > before
+        )
     }
 }

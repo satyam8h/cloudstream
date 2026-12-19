@@ -127,6 +127,7 @@ object SandboxManager {
 
                 override fun onServiceDisconnected(name: ComponentName?) {
                     Log.w(TAG, "Extension sandbox stopped")
+                    SandboxDiagnostics.add("app", "Sandbox stopped or crashed")
                     if (connection === this) dropConnection(context)
                 }
 
@@ -151,7 +152,12 @@ object SandboxManager {
                 throw t
             }
             fresh.setNetwork(network)
-            safe { fresh.setHost(host) }
+            try {
+                fresh.setHost(host)
+            } catch (t: Throwable) {
+                SandboxDiagnostics.add("app", "Could not link the sandbox to the app: $t")
+            }
+            SandboxDiagnostics.add("app", "Sandbox started")
             sandbox = fresh
 
             // Coming back after a crash: start the extensions again

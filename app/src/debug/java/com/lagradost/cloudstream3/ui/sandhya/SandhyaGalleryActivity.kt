@@ -89,6 +89,7 @@ private fun SandhyaGallery() {
                         )
                     }
                 }
+                item { SandboxLogSection() }
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         SectionTitle("New Synka UI")
@@ -373,5 +374,38 @@ private fun TabBarMock() {
                 }
             }
         }
+    }
+}
+
+/** The in-app sandbox log: what the extension sandbox did, newest last, with a copy button. */
+@Composable
+private fun SandboxLogSection() {
+    val c = Sandhya.colors
+    val context = LocalContext.current
+    var lines by remember { mutableStateOf(com.lagradost.cloudstream3.sandbox.SandboxDiagnostics.snapshot()) }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionTitle("Sandbox log")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Chip("Refresh", selected = false) {
+                lines = com.lagradost.cloudstream3.sandbox.SandboxDiagnostics.snapshot()
+            }
+            Chip("Copy all", selected = true) {
+                val text = com.lagradost.cloudstream3.sandbox.SandboxDiagnostics.snapshot().joinToString("\n")
+                val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
+                clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("Synka sandbox log", text))
+                android.widget.Toast.makeText(context, "Sandbox log copied", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+        Text(
+            if (lines.isEmpty()) "Nothing yet. Open Synka, load an extension, then come back and tap Refresh."
+            else lines.takeLast(80).joinToString("\n"),
+            color = c.textQuiet,
+            style = SandhyaType.caption,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(SandhyaShapes.card)
+                .background(c.ink)
+                .padding(12.dp),
+        )
     }
 }

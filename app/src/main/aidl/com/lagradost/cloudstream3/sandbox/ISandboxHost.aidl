@@ -7,4 +7,7 @@ package com.lagradost.cloudstream3.sandbox;
 interface ISandboxHost {
     /** An extension wants a repository added (JSON: {"name","url","iconUrl"}) */
     oneway void addRepository(String json);
+
+    /** One short line for the in-app sandbox log (errors and steps), never shown to extensions */
+    oneway void log(String line);
 }

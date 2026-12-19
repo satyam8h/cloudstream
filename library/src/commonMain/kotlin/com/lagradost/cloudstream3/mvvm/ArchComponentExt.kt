@@ -66,7 +66,15 @@ sealed class Resource<out T> {
     }
 }
 
+/** Set by the extension sandbox, so errors that are otherwise only logged can reach the app */
+@Volatile
+var logErrorHook: ((Throwable) -> Unit)? = null
+
 fun logError(throwable: Throwable) {
+    try {
+        logErrorHook?.invoke(throwable)
+    } catch (_: Throwable) {
+    }
     Log.d("ApiError", "-------------------------------------------------------------------")
     Log.d("ApiError", "safeApiCall: " + throwable.message)
     throwable.printStackTrace()

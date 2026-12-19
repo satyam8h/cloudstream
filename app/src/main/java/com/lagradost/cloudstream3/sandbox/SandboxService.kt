@@ -109,11 +109,13 @@ class SandboxService : Service() {
             InMemoryDexClassLoader(buffers.first(), classLoader)
         }
 
+        SandboxHostLink.log("Loading ${manifest.name} ($className)")
         val instance = loader.loadClass(className).getDeclaredConstructor().newInstance() as BasePlugin
         instance.filename = path
         try {
             if (instance is Plugin) instance.load(this) else instance.load()
         } catch (t: Throwable) {
+            SandboxHostLink.log("${manifest.name} failed while loading: ${SandboxHostLink.describe(t)}")
             // Remove whatever it registered before failing, so no half-loaded provider stays
             safe { unloadProvidersOf(path) }
             val hint = if (manifest.requiresResources) " (it needs its own resources, which the sandbox can't give it yet)" else ""
@@ -123,7 +125,7 @@ class SandboxService : Service() {
 
         val apis = APIHolder.allProviders.filter { it.sourcePlugin == path }
             .map { SandboxProtocol.ApiInfo.from(it) }
-        Log.i(TAG, "Loaded ${manifest.name} with ${apis.size} providers")
+        SandboxHostLink.log("Loaded ${manifest.name} with ${apis.size} providers")
         return SandboxProtocol.LoadPluginResult(apis = apis)
     }
 
@@ -269,7 +271,11 @@ class SandboxService : Service() {
 
         override fun setHost(host: ISandboxHost?) {
             SandboxHostLink.host = host
-            Log.i(TAG, "App link set: ${host != null}")
+            // Errors that extensions swallow (inside ioSafe and similar) go to the app's log too
+            com.lagradost.cloudstream3.mvvm.logErrorHook = { t ->
+                SandboxHostLink.log("Error inside an extension: ${SandboxHostLink.describe(t)}")
+            }
+            SandboxHostLink.log("Sandbox ready (Android ${Build.VERSION.SDK_INT})")
         }
     }
 

@@ -47,6 +47,11 @@ class SandboxHost : ISandboxHost.Stub() {
         return text
     }
 
+    override fun log(line: String?) {
+        if (line.isNullOrBlank()) return
+        SandboxDiagnostics.add("sandbox", line)
+    }
+
     override fun addRepository(json: String?) {
         Log.i(TAG, "Repository request from the sandbox")
         if (json == null || json.length > 8 * 1024) return
@@ -59,6 +64,7 @@ class SandboxHost : ISandboxHost.Stub() {
         }
         val url = safeWebUrl(message.url) ?: run {
             Log.w(TAG, "Refused a repository address from an extension")
+            SandboxDiagnostics.add("app", "Refused repository address: ${message.url.take(120)}")
             return
         }
         val name = message.name
@@ -72,9 +78,13 @@ class SandboxHost : ISandboxHost.Stub() {
 
         ioSafe {
             // Keep what the user already has; only add new ones
-            if (RepositoryManager.getRepositories().any { it.url == url }) return@ioSafe
+            if (RepositoryManager.getRepositories().any { it.url == url }) {
+                SandboxDiagnostics.add("app", "Already have repository $url")
+                return@ioSafe
+            }
             RepositoryManager.addRepository(RepositoryData(icon, name, url))
             Log.i(TAG, "Added repository $name")
+            SandboxDiagnostics.add("app", "Added repository $name")
             added.incrementAndGet()
             scheduleToast()
         }

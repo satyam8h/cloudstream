@@ -734,6 +734,7 @@ object PluginManager {
 
         val result = SandboxManager.loadPlugin(file)
         result.error?.let { error ->
+            com.lagradost.cloudstream3.sandbox.SandboxDiagnostics.add("app", "Could not load $name: $error")
             Log.e(TAG, "Sandbox could not load $name: $error")
             showToast(
                 context.getString(R.string.sandbox_load_fail).format(name, error),
@@ -764,6 +765,7 @@ object PluginManager {
             APIHolder.addPluginMapping(api)
         }
         Log.i(TAG, "Loaded ${data.internalName} in the sandbox with ${result.apis.size} providers")
+        com.lagradost.cloudstream3.sandbox.SandboxDiagnostics.add("app", "Loaded $name in the sandbox, ${result.apis.size} providers")
         return true
     }
 
