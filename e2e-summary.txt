@@ -1,0 +1,322 @@
+commit: d0b91beba1d4fcf16b3417dd1b930905e061822e
+---- test exit ----
+exit 0
+---- gradle ----
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavformat.so, libavutil.so, libconscrypt_jni.so, libgojni.so, libmedia3ext.so, libmediainfo.so, libquickjs.so, libswresample.so, libswscale.so. Run with --info option to learn more.
+
+> Task :app:writePrereleaseDebugAppMetadata
+> Task :app:writePrereleaseDebugSigningConfigVersions
+--
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:177:47 'fun put(key: Pair<ExtractorLink?, ExtractorUri?>, value: Long): PersistentMap<Pair<ExtractorLink?, ExtractorUri?>, Long>' is deprecated. Use putting() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:181:31 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:182:39 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:185:65 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+--
+BUILD SUCCESSFUL in 5m 50s
+111 actionable tasks: 109 executed, 2 from cache
+Configuration cache entry stored.
+---- e2e steps ----
+12-19 09:04:36.712 I/SandboxE2E( 6136): SDK 34, sandbox on: true
+12-19 09:04:36.874 I/SandboxE2E( 6136): Repositories before: 0
+12-19 09:04:37.545 I/SandboxE2E( 6136): Downloaded MegaProvider: 6929 bytes
+12-19 09:04:37.549 I/PluginManager( 6136): Loading plugin: PluginData(internalName=MegaProvider, url=https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/MegaProvider.cs3, isOnline=true, filePath=/data/user/0/com.lagradost.cloudstream3.prerelease.debug/files/e2e/MegaProvider.cs3, version=2)
+12-19 09:04:38.726 I/ExtSandbox( 6243): Sandbox ready (Android 34, uid 99000, sandbox check true)
+12-19 09:04:39.035 I/ExtSandbox( 6243): Loading MegaProvider (com.mega.MegaPlugin)
+12-19 09:04:39.040 I/ExtSandbox( 6243): Loaded MegaProvider with 0 providers
+12-19 09:04:39.873 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json
+12-19 09:04:39.898 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:39.921 I/PluginManager( 6136): Loaded MegaProvider in the sandbox with 0 providers
+12-19 09:04:39.921 I/SandboxE2E( 6136): PluginManager.loadPlugin returned true
+12-19 09:04:39.922 I/SandboxE2E( 6136): Waiting: repositories now 0
+12-19 09:04:39.981 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/repo.json
+12-19 09:04:39.983 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.055 I/SandboxHost( 6136): Added repository Cloudstream providers repository
+12-19 09:04:40.057 I/SandboxHost( 6136): Added repository Mega repository
+12-19 09:04:40.162 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/CranberrySoup/AniyomiCompatExtension/master/repo.json
+12-19 09:04:40.163 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.168 I/SandboxHost( 6136): Added repository Aniyomi Compat
+12-19 09:04:40.263 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/Gian-Fr/ItalianProvider/builds/repo.json
+12-19 09:04:40.264 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.269 I/SandboxHost( 6136): Added repository Italian providers repository
+12-19 09:04:40.331 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/CakesTwix/cloudstream-extensions-uk/master/repo.json
+12-19 09:04:40.332 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.338 I/SandboxHost( 6136): Added repository CakesTwix Providers Repository Codeberg
+12-19 09:04:40.394 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/techtanic/SkillShare-Repo/builds/repo.json
+12-19 09:04:40.395 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.399 I/SandboxHost( 6136): Added repository SkillShare-Repo
+12-19 09:04:40.499 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/CS.json
+12-19 09:04:40.501 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:40.506 I/SandboxHost( 6136): Added repository Megix Repo(Hindi & English)
+12-19 09:04:41.864 I/ExtSandbox( 6243): Error inside an extension: JsonDecodingException: Unexpected JSON token at offset 0: Expected start of the object '{', but had '<' instead at path: $
+12-19 09:04:41.864 I/ExtSandbox( 6243): JSON input: <!doctype html><html lang="en"..... @ JsonExceptionsKt.decodingExceptionOf:48 < AbstractJsonLexer.fail:583 < AbstractJsonLexer.fail$default:582 < AbstractJsonLexer.unexpectedToken:785
+12-19 09:04:41.864 W/System.err( 6243): 	at com.lagradost.cloudstream3.plugins.Repository$$serializer.deserialize(RepositoryManager.kt:33)
+12-19 09:04:41.864 W/System.err( 6243): 	at com.lagradost.cloudstream3.plugins.Repository$$serializer.deserialize(RepositoryManager.kt:33)
+12-19 09:04:41.864 W/System.err( 6243): 	at com.lagradost.cloudstream3.plugins.RepositoryManager$parseRepository$2.invokeSuspend(RepositoryManager.kt:301)
+12-19 09:04:41.866 I/ExtSandbox( 6243): Extension asks to add repository https://git.disroot.org/ayza/FStream/raw/branch/main/repo.json
+12-19 09:04:41.867 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:41.871 I/SandboxHost( 6136): Added repository No name
+12-19 09:04:41.891 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json
+12-19 09:04:41.891 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:41.897 I/SandboxHost( 6136): Added repository Phisher Repo
+12-19 09:04:41.953 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/builds/CNC.json
+12-19 09:04:41.953 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:41.960 I/SandboxHost( 6136): Added repository CNC Repo(All Language)
+12-19 09:04:42.018 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/master/repo.json
+12-19 09:04:42.019 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:42.025 I/SandboxHost( 6136): Added repository Luna712's CloudStream extension repository
+12-19 09:04:42.118 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json
+12-19 09:04:42.119 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:42.124 I/SandboxHost( 6136): Added repository Redowan's BDIX repository
+12-19 09:04:42.185 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/Abodabodd/re-3arabi/refs/heads/main/repo.json
+12-19 09:04:42.186 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:42.193 I/SandboxHost( 6136): Added repository 3rabi عربي
+12-19 09:04:42.248 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/doGior/doGiorsHadEnough/refs/heads/builds/repo.json
+12-19 09:04:42.249 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:42.255 I/SandboxHost( 6136): Added repository doGior's Had Enough
+12-19 09:04:42.315 I/ExtSandbox( 6243): Extension asks to add repository https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json
+12-19 09:04:42.316 I/SandboxHost( 6136): Repository request from the sandbox
+12-19 09:04:42.324 I/SandboxHost( 6136): Added repository DieGon Repository
+12-19 09:04:42.923 I/SandboxE2E( 6136): Waiting: repositories now 15
+12-19 09:04:42.923 I/SandboxE2E( 6136): RESULT repositories before=0 after=15
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:38 [app] Sandbox started
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:38 [sandbox] Sandbox ready (Android 34, uid 99000, sandbox check true)
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:39 [sandbox] Loading MegaProvider (com.mega.MegaPlugin)
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:39 [sandbox] Loaded MegaProvider with 0 providers
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:39 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:39 [app] Loaded MegaProvider in the sandbox, 0 providers
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:39 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository Cloudstream providers repository
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository Mega repository
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/CranberrySoup/AniyomiCompatExtension/master/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository Aniyomi Compat
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/Gian-Fr/ItalianProvider/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository Italian providers repository
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/CakesTwix/cloudstream-extensions-uk/master/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository CakesTwix Providers Repository Codeberg
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/techtanic/SkillShare-Repo/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository SkillShare-Repo
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/CS.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:40 [app] Added repository Megix Repo(Hindi & English)
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [sandbox] Error inside an extension: JsonDecodingException: Unexpected JSON token at offset 0: Expected start of the object '{', but had '<' instead at path: $
+12-19 09:04:42.924 I/SandboxE2E( 6136): JSON input: <!doctype html><html lang="en"..... @ JsonExceptionsKt.decodingExceptionOf:48 < AbstractJsonLexer.fail:583 < AbstractJsonLexer.fail$default:582 < AbstractJsonLexer.unexpectedToken:785
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [sandbox] Extension asks to add repository https://git.disroot.org/ayza/FStream/raw/branch/main/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [app] Added repository No name
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [app] Added repository Phisher Repo
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/builds/CNC.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:41 [app] Added repository CNC Repo(All Language)
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/master/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [app] Added repository Luna712's CloudStream extension repository
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [app] Added repository Redowan's BDIX repository
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/Abodabodd/re-3arabi/refs/heads/main/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [app] Added repository 3rabi عربي
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/doGior/doGiorsHadEnough/refs/heads/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [app] Added repository doGior's Had Enough
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [sandbox] Extension asks to add repository https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json
+12-19 09:04:42.924 I/SandboxE2E( 6136): LOG 09:04:42 [app] Added repository DieGon Repository
+---- errors and crashes ----
+12-19 08:58:53.719 D/StrictMode( 1708): 	at android.os.Parcel.readExceptionCode(Parcel.java:3002)
+12-19 08:58:53.719 D/StrictMode( 1708): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+12-19 08:58:53.910 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:53.910 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:53.933 E/MboOceController(  523): onDataConnectionStateChanged unexpected State: 1
+12-19 08:58:53.933 E/WifiDataStall(  523): onDataConnectionStateChanged unexpected State: 1
+12-19 08:58:53.955 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:53.986 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:53.986 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:54.012 E/MediaBrowser( 1012): onConnectFailed for ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.mediabrowser.PodcastsMediaBrowserService}
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): No service published for: ethernet
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.lambda$new$3(Tethering.java:345)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.$r8$lambda$bts3FsOwVdwDhrwMjvAr9kV3Jgs(Tethering.java:0)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering$$ExternalSyntheticLambda7.accept(R8$$SyntheticClass:0)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.onReceive(VersionedBroadcastListener.java:103)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.Looper.loop(Looper.java:294)
+12-19 08:58:54.049 E/SystemServiceRegistry(  989): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-19 08:58:54.057 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:54.057 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:54.057 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:54.155 E/viceentitlement( 2710): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:58:54.230 E/FrameEvents( 1070): updateAcquireFence: Did not find frame.
+12-19 08:58:54.588 E/AppOps  (  523): attributionTag VCN not declared in manifest of android
+12-19 08:58:54.634 E/AppOps  (  523): attributionTag VCN not declared in manifest of android
+12-19 08:58:54.669 W/Telephony( 1026): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:54.738 W/WPCategoryProvider( 2359): android.content.pm.PackageManager$NameNotFoundException: com.google.pixel.livewallpaper
+12-19 08:58:54.912 E/MendelPackageState( 1708): Failed to fetch after encountering old config
+12-19 08:58:54.912 E/MendelPackageState( 1708): java.lang.IllegalArgumentException
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.base.bb.c(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.account.data.c.apply(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.i.e(PG:2)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.j.run(PG:9)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.j.g(PG:2)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.account.data.g.c(PG:3)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.account.data.ba.c(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.experiments.phenotype.a.a(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.experiments.phenotype.t.b(PG:4)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.experiments.phenotype.eq.apply(PG:3)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.experiments.phenotype.z.a(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.apps.tiktok.tracing.em.a(PG:2)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.android.libraries.i.i.run(PG:2)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at com.google.android.libraries.i.p.run(PG:4)
+12-19 08:58:54.912 E/MendelPackageState( 1708): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:58:55.416 E/IPCThreadState(  523): binder thread pool (31 threads) starved for 361 ms
+12-19 08:58:55.496 E/Netd    (  338): no such netId 101
+12-19 08:58:55.496 I/netd    (  338): networkAddInterface(101, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+12-19 08:58:55.498 W/ConnectivityService(  523): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-19 08:58:55.498 E/Netd    (  338): no such netId 101
+12-19 08:58:55.498 I/netd    (  338): networkAddRouteParcel(101, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-19 08:58:55.499 E/ConnectivityService(  523): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-19 08:58:55.499 E/Netd    (  338): no such netId 101
+12-19 08:58:55.499 I/netd    (  338): networkAddRouteParcel(101, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-19 08:58:55.499 E/ConnectivityService(  523): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-19 08:58:55.517 W/SnapshotHandler( 1612): java.io.FileNotFoundException: /data/user_de/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.performance.primes#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+12-19 08:58:55.517 W/SnapshotHandler( 1612): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-19 08:58:55.530 E/MultiDisplayService( 1624): invalid parameters for add/modify display
+12-19 08:58:55.531 E/BrdcstRcvrMsgr( 1612): SvcConn: binder null, could not send broadcast of action
+12-19 08:58:55.552 E/CellBroadcastConfigService( 1301): fails to setCellBroadcastRanges, result = 2
+12-19 08:58:55.774 E/OpenGLRenderer(  830): Unable to match the desired swap behavior.
+12-19 08:58:55.829 E/SoundTriggerHelper(  523): Module properties not found for existing moduleId -1
+12-19 08:58:55.846 I/ChimeraSrvcProxy( 1392): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 08:58:55.930 E/KeyguardClockSwitch(  830): No clock being shown
+12-19 08:58:56.007 E/gle.android.tts( 2806): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): No service published for: ethernet
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.Looper.loop(Looper.java:294)
+12-19 08:58:56.052 E/SystemServiceRegistry(  989): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-19 08:58:56.189 E/AwarenessClientProvider( 1672): Account associated with identity was null
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): Exception while syncing fences
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at apxf.o(PG:6)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at apxf.get(PG:4)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at aqbe.a(PG:1)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at apzq.q(PG:2)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at mko.run(PG:1)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at snd.run(PG:1)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at smj.run(PG:2)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at snu.run(PG:5)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): Caused by: java.lang.IllegalStateException: Account associated with identity was null
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at mjv.a(PG:3)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at aose.a(PG:3)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at apxh.c(PG:2)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	at apxj.run(PG:9)
+12-19 08:58:56.192 E/AwarenessRouterSyncMgr( 1672): 	... 6 more
+12-19 08:58:56.223 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:56.472 E/MusicRecognitionManagerPerUserService(  523): Bad service name: com.google.android.googlequicksearchbox/com.google.android.apps.search.soundsearch.service.SoundSearchService
+12-19 08:58:56.616 E/.android.chrome( 2862): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:58:56.632 W/Telephony( 1026): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:56.632 W/Telephony( 1026): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:56.796 E/DisplayController( 1070): Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 128 - 0, 0), rotation=0}
+12-19 08:58:56.796 E/DisplayController( 1070): (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+12-19 08:58:56.828 E/KeyguardClockSwitch(  830): No clock being shown
+12-19 08:58:56.875 E/OpenGLRenderer( 1070): Unable to match the desired swap behavior.
+12-19 08:58:56.878 E/FrameEvents( 1070): updateAcquireFence: Did not find frame.
+12-19 08:58:56.881 E/TaskPersister(  523): File error accessing recents directory (directory doesn't exist?).
+12-19 08:58:56.881 E/TaskPersister(  523): File error accessing recents directory (directory doesn't exist?).
+12-19 08:58:56.887 E/OpenGLRenderer( 1070): Unable to match the desired swap behavior.
+12-19 08:58:56.896 W/ModernMediaScanner( 1593): Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+12-19 08:58:56.900 W/ModernMediaScanner( 1593): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-19 08:58:56.902 E/FrameEvents( 1070): updateAcquireFence: Did not find frame.
+12-19 08:58:56.954 E/kuk     ( 1594): Non-success http response code 404 for: https://gstatic.com/webref-ondevice/aiai/19071200_pir/2/en-us/superpacks_manifest.zip
+12-19 08:58:57.021 W/Telephony( 1026): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:57.021 W/Telephony( 1026): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:57.209 E/PeriodStatsTracker( 1392): Reference counting corrupted in usage statistics.
+12-19 08:58:57.815 E/.android.dialer( 3057): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:58:57.956 W/SnapshotHandler( 1708): java.io.FileNotFoundException: /data/user_de/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.performance.primes#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+12-19 08:58:57.956 W/SnapshotHandler( 1708): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-19 08:58:57.983 W/Telephony( 1026): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:58:58.873 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:58:59.144 I/VoiceDataManager( 2806): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+12-19 08:58:59.156 W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 08:58:59.156 W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 08:58:59.228 E/OpenGLRenderer( 1070): Unable to match the desired swap behavior.
+12-19 08:58:59.231 E/FrameEvents( 1070): updateAcquireFence: Did not find frame.
+12-19 08:58:59.503 E/android.traceur( 3134): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): Retrieving snapshot for com.google.android.gm#com.google.android.gm_Hub failed
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at sah.I(PG:7)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at rvc.j(PG:2)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at rvc.k(PG:2)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at rvc.h(Unknown Source:6)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at hxt.run(PG:8)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:58:59.589 E/PhenotypeFlagCommitter( 2387): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:58:59.968 W/Conscrypt( 1434): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:59:00.002 E/KeyguardClockSwitch(  830): No clock being shown
+12-19 08:59:00.083 E/YouTubeMusic( 1672): Trying to detachMediaView when it wasn't the most recent MediaView Setter
+12-19 08:59:00.093 E/Widget.RecentlyPlayed( 1672): Filling bundle but recently played items are EMPTY.
+12-19 08:59:00.100 E/AndroidFutures( 1550): Timeout exceeded waiting on crashApplicationOnFailure future. Waited 6000 MILLISECONDS. Allowing future npd@3a9f898[status=PENDING, delegate=[lmz@6ad58f1[status=PENDING]]] to continue anyway.
+12-19 08:59:00.100 E/AndroidFutures( 1550): ksn: 
+12-19 08:59:00.100 E/AndroidFutures( 1550): 	at tk_trace.handleBroadcast(Unknown Source:0)
+12-19 08:59:00.100 E/AndroidFutures( 1550): 	at tk_trace.Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.LockedBootCompletedCoalescedBroadcast_Receiver android.intent.action.LOCKED_BOOT_COMPLETED(Unknown Source:0)
+12-19 08:59:00.100 E/AndroidFutures( 1550): 	at tk_trace.Application creation(Unknown Source:0)
+12-19 08:59:00.240 W/AiAiAutofill( 1594): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-19 08:59:00.241 W/Conscrypt( 1434): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:59:00.261 W/AiAiFed ( 1594): java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:59:00.686 E/GoogleTagManager( 1672): Invalid macro: _gtm.loadEventEnabled
+12-19 08:59:00.967 E/timeinitializer( 3251): Not starting debugger since process cannot load the jdwp agent.
+12-19 08:59:01.074 E/KeyguardClockSwitch(  830): No clock being shown
+12-19 08:59:01.293 E/bwfc    ( 1392): Phenotype API error. Event # edax@6673ea7, EventCode: 5 [CONTEXT service_id=51 ]
+12-19 08:59:01.293 E/bwfc    ( 1392): bwdx: 29503
+12-19 08:59:01.293 E/bwfc    ( 1392): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:59:01.293 E/bwfc    ( 1392): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:59:01.293 E/bwfc    ( 1392): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:59:01.294 W/AsyncOperation( 1392): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-19 08:59:01.377 E/bwfc    ( 1392): Phenotype API error. Event # edax@cf07428b, EventCode: 5 [CONTEXT service_id=51 ]
+12-19 08:59:01.377 E/bwfc    ( 1392): bwdx: 29503
+12-19 08:59:01.377 E/bwfc    ( 1392): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 08:59:01.377 E/bwfc    ( 1392): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 08:59:01.377 E/bwfc    ( 1392): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 08:59:01.378 W/AsyncOperation( 1392): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-19 08:59:01.382 E/tflite  ( 2806): third_party/tensorflow/lite/core/subgraph.cc:903 tensor.data.raw != nullptr was not true.
+---- sandbox process (all lines) ----
+12-19 09:04:36.695 I/InstrConnection( 6136): Could not send broadcast or register receiver (isolatedProcess?)
+12-19 09:04:37.772 I/ActivityManager(  523): Start proc 6243:com.lagradost.cloudstream3.prerelease.debug:ext_sandbox:com.lagradost.cloudstream3.sandbox.SandboxService/u0ai9000 for service {com.lagradost.cloudstream3.prerelease.debug/com.lagradost.cloudstream3.sandbox.SandboxService}
+12-19 09:04:42.967 I/ActivityManager(  523): Killing 6243:com.lagradost.cloudstream3.prerelease.debug:ext_sandbox:com.lagradost.cloudstream3.sandbox.SandboxService/u0a192i0 (adj 0): isolated not needed
