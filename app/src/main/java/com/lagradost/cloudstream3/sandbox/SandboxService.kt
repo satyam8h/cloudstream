@@ -269,6 +269,7 @@ class SandboxService : Service() {
 
         override fun setHost(host: ISandboxHost?) {
             SandboxHostLink.host = host
+            Log.i(TAG, "App link set: ${host != null}")
         }
     }
 

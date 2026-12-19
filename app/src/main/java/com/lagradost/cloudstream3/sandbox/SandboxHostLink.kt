@@ -14,6 +14,7 @@ object SandboxHostLink {
             Log.w(SandboxService.TAG, "No app link yet, dropped repository ${repository.url}")
             return
         }
+        Log.i(SandboxService.TAG, "Asking the app to add repository ${repository.url}")
         safe {
             link.addRepository(
                 SandboxProtocol.write(

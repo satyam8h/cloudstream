@@ -48,6 +48,7 @@ class SandboxHost : ISandboxHost.Stub() {
     }
 
     override fun addRepository(json: String?) {
+        Log.i(TAG, "Repository request from the sandbox")
         if (json == null || json.length > 8 * 1024) return
         if (requests.incrementAndGet() > MAX_REPOSITORIES) return
         val message = try {
@@ -73,6 +74,7 @@ class SandboxHost : ISandboxHost.Stub() {
             // Keep what the user already has; only add new ones
             if (RepositoryManager.getRepositories().any { it.url == url }) return@ioSafe
             RepositoryManager.addRepository(RepositoryData(icon, name, url))
+            Log.i(TAG, "Added repository $name")
             added.incrementAndGet()
             scheduleToast()
         }
