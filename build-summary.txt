@@ -1,0 +1,66 @@
+status: success
+commit: d0b91beba1d4fcf16b3417dd1b930905e061822e
+branch: feature/synka-sandhya
+---- errors ----
+---- test failures ----
+---- tail ----
+> Task :library:copyAndroidMainJniLibsProjectOnly
+> Task :shared:mergeAndroidMainJniLibFolders
+> Task :shared:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:copyAndroidMainJniLibsProjectOnly
+> Task :app:processPrereleaseDebugResources
+> Task :app:mergePrereleaseDebugNativeLibs
+
+> Task :app:stripPrereleaseDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavformat.so, libavutil.so, libconscrypt_jni.so, libgojni.so, libmedia3ext.so, libmediainfo.so, libquickjs.so, libswresample.so, libswscale.so. Run with --info option to learn more.
+
+> Task :app:writePrereleaseDebugAppMetadata
+> Task :app:writePrereleaseDebugSigningConfigVersions
+> Task :app:prePrereleaseDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompilePrereleaseDebugUnitTest FROM-CACHE
+> Task :app:validateSigningPrereleaseDebug
+> Task :shared:compileAndroidMain
+> Task :shared:processAndroidMainJavaRes
+> Task :shared:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:bundleAndroidMainClassesToCompileJar
+> Task :app:mergeLibDexPrereleaseDebug
+> Task :app:compilePrereleaseDebugKotlin
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:130:74 'fun add(element: SubtitleData): PersistentSet<SubtitleData>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:133:63 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:136:70 'fun add(element: VideoSkipStamp): PersistentList<VideoSkipStamp>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:140:87 'fun addAll(elements: Collection<SubtitleData>): PersistentSet<SubtitleData>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:144:76 'fun addAll(elements: Collection<Pair<ExtractorLink?, ExtractorUri?>>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:148:83 'fun addAll(elements: Collection<VideoSkipStamp>): PersistentList<VideoSkipStamp>' is deprecated. Use addingAll() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:176:31 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:177:47 'fun put(key: Pair<ExtractorLink?, ExtractorUri?>, value: Long): PersistentMap<Pair<ExtractorLink?, ExtractorUri?>, Long>' is deprecated. Use putting() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:181:31 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:182:39 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:185:65 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:189:82 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:31:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsGeneralScreen.kt:151:44 'fun remove(key: String): PersistentMap<String, String>' is deprecated. Use removing() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/settings/SettingsProviders2.kt:7:73 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/settings/extensions/ExtensionsScreen.kt:107:8 'object SettingsProvidersScreen : SearchableSettings' is deprecated. This setting was merged into other places.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/synka/SvaraAudio.kt:289:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :app:processPrereleaseDebugJavaRes
+> Task :app:mergePrereleaseDebugJavaResource
+> Task :app:compilePrereleaseDebugJavaWithJavac
+> Task :app:bundlePrereleaseDebugClassesToRuntimeJar
+> Task :app:bundlePrereleaseDebugClassesToCompileJar
+> Task :app:compilePrereleaseDebugUnitTestKotlin
+> Task :app:compilePrereleaseDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processPrereleaseDebugUnitTestJavaRes
+> Task :app:testPrereleaseDebugUnitTest
+> Task :app:dexBuilderPrereleaseDebug
+> Task :app:mergeProjectDexPrereleaseDebug
+> Task :app:packagePrereleaseDebug
+> Task :app:assemblePrereleaseDebug
+> Task :app:createPrereleaseDebugApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797670787992.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/cloudstream/cloudstream/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 45s
+83 actionable tasks: 82 executed, 1 from cache
+Configuration cache entry stored.
