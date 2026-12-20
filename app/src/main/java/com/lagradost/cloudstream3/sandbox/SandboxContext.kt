@@ -38,10 +38,8 @@ class MemoryPreferences : SharedPreferences {
         java.util.WeakHashMap<SharedPreferences.OnSharedPreferenceChangeListener, Boolean>()
     )
 
-    @Suppress("UNCHECKED_CAST")
-    private fun <T> read(key: String?, default: T): T = synchronized(values) {
-        if (key == null || !values.containsKey(key)) default else (values[key] as? T) ?: default
-    }
+    private inline fun <reified T> read(key: String?, default: T): T =
+        synchronized(values) { values[key] as? T } ?: default
 
     override fun getAll(): MutableMap<String, *> = synchronized(values) { HashMap(values) }
     override fun getString(key: String?, defValue: String?): String? = read(key, defValue)
