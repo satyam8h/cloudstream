@@ -1,0 +1,567 @@
+commit: 84d0eabc8ca3d51c7e573337d607fe2abafb733f
+---- test exit ----
+exit 1
+---- gradle ----
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavformat.so, libavutil.so, libconscrypt_jni.so, libgojni.so, libmedia3ext.so, libmediainfo.so, libquickjs.so, libswresample.so, libswscale.so. Run with --info option to learn more.
+
+> Task :app:validateSigningPrereleaseDebug
+> Task :app:writePrereleaseDebugAppMetadata
+--
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:177:47 'fun put(key: Pair<ExtractorLink?, ExtractorUri?>, value: Long): PersistentMap<Pair<ExtractorLink?, ExtractorUri?>, Long>' is deprecated. Use putting() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:181:31 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:182:39 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+w: file:///home/runner/work/cloudstream/cloudstream/app/src/main/java/com/lagradost/cloudstream3/ui/player/PlayerGeneratorViewModel.kt:185:65 'fun add(element: Pair<ExtractorLink?, ExtractorUri?>): PersistentSet<Pair<ExtractorLink?, ExtractorUri?>>' is deprecated. Use adding() instead. For more details, read the documentation for this function.
+--
+com.lagradost.cloudstream3.sandbox.SandboxLinksTest > sandboxFindsAsManyLinksAsTheApp[emulator-5554 - 14] [31mFAILED [0m
+	java.lang.AssertionError: No links at all in the sandbox for: [MultiMoviesProvider]
+	at org.junit.Assert.fail(Assert.java:89)
+emulator-5554 - 14 Tests 1/1 completed. (0 skipped) (1 failed)
+Tests on emulator-5554 - 14 failed: There was 1 failure(s).
+Finished 1 tests on emulator-5554 - 14
+Execute com.lagradost.cloudstream3.sandbox.SandboxLinksTest.sandboxFindsAsManyLinksAsTheApp: FAILED
+java.lang.AssertionError: java.lang.AssertionError: No links at all in the sandbox for: [MultiMoviesProvider]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.lagradost.cloudstream3.sandbox.SandboxLinksTest$sandboxFindsAsManyLinksAsTheApp$1.invokeSuspend(SandboxLinksTest.kt:195)
+--
+java.lang.AssertionError: No links at all in the sandbox for: [MultiMoviesProvider]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.lagradost.cloudstream3.sandbox.SandboxLinksTest$sandboxFindsAsManyLinksAsTheApp$1.invokeSuspend(SandboxLinksTest.kt:195)
+--
+> Task :app:connectedPrereleaseDebugAndroidTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/tests-1797798529668.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/cloudstream/cloudstream/build/reports/problems/problems-report.html
+--
+* What went wrong:
+Execution failed for task ':app:connectedPrereleaseDebugAndroidTest'.
+> There were failing tests. See the report at: file:///home/runner/work/cloudstream/cloudstream/app/build/reports/androidTests/connected/debug/flavors/prerelease/index.html
+
+--
+BUILD FAILED in 10m 52s
+111 actionable tasks: 109 executed, 2 from cache
+Configuration cache entry stored.
+---- links comparison ----
+12-20 20:36:44.499 I/TestRunner( 6206): started: sandboxFindsAsManyLinksAsTheApp(com.lagradost.cloudstream3.sandbox.SandboxLinksTest)
+12-20 20:36:44.625 I/SandboxLinks( 6206): ==== HDhub4u ====
+12-20 20:36:46.190 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:48.812 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:51.290 I/SandboxLinks( 6206): NET setup GET https://search.pingora.fyi/collections/post/documents/search?q=Jawan&query_by=post_title,category&query_by_weights=4,2&sort_by=sort_by_date: -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:51.517 I/SandboxLinks( 6206):   HDHub4U search 'Jawan': 7 results
+12-20 20:36:52.218 I/SandboxLinks( 6206): NET setup GET https://new18.hdhub4u.cl/hai-jawani-toh-ishq-hona-hai-2026-hindi-webrip-full-movie/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,user-agent]
+12-20 20:36:53.371 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/find/tt30447822?api_key=1865f43a0549ca50d341dd9ab8b29f49&external_source=imdb_id -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:53.407 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/movie/1308553?api_key=1865f43a0549ca50d341dd9ab8b29f49&append_to_response=credits,external_ids -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:53.536 I/SandboxLinks( 6206):   HDHub4U title: Hai Jawani Toh Ishq Hona Hai
+12-20 20:36:54.005 I/SandboxLinks( 6206): NET sandbox GET https://greenmotors.club/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QlBqZzhvKy9aRkZMb2poSExkMkF -> 302 loc=https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.014 I/SandboxLinks( 6206): NET sandbox GET https://greenmotors.club/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QmljVlhCMWhmbmtWRUtoSmhmQWQ -> 302 loc=https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.185 I/SandboxLinks( 6206): NET sandbox GET https://hubdrive.blog/file/2019046122 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.208 I/SandboxLinks( 6206): NET sandbox GET https://hubdrive.blog/file/2531846991 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.234 I/SandboxLinks( 6206): NET sandbox GET https://hubstream.art/api/v1/video?id=pnadh8 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.261 I/SandboxLinks( 6206): NET sandbox GET https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QmljVlhCMWhmbmtWRUtoSmhmQWQyV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.268 I/SandboxLinks( 6206): NET sandbox GET https://hubdrive.blog/file/2965112756 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.298 I/SandboxLinks( 6206): NET sandbox GET https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QlBqZzhvKy9aRkZMb2poSExkMkF1U -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.468 I/SandboxLinks( 6206): NET sandbox GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.590 I/SandboxLinks( 6206): NET sandbox GET https://hblinks.lol/archives/116602 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:36:54.654 I/SandboxLinks( 6206): NET sandbox GET https://hblinks.lol/archives/116601 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:36:54.863 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/p9ebyuobm8kpbbs -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.866 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/uzdvzzqqzuynnpq -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.871 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/gk1tjqxtkxoqlws -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.883 I/SandboxLinks( 6206): NET sandbox GET https://hubdrive.blog/file/1843533380 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.889 I/SandboxLinks( 6206): NET sandbox GET https://hubdrive.blog/file/4160167928 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.896 I/SandboxLinks( 6206): NET sandbox GET https://hubcdn.wiki/file/on4HhTvLZcfzqnnBJkSVgM2Dz -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.902 I/SandboxLinks( 6206): NET sandbox GET https://hdstream4u.com/v/t68d3dvt6o85 -> 302 loc=https://turboembed.com/tedp sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:36:54.913 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/e8h8j5qjvheph1r -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:54.930 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/dl11kj5ueeffslj -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:55.110 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/dl11kj5ueeffslj -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:55.117 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/e8h8j5qjvheph1r -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:55.400 I/SandboxLinks( 6206): NET sandbox GET https://hubcdn.wiki/file/3qvkMsPTuHVObzvgZ5jjwVWv0 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:55.405 I/SandboxLinks( 6206): NET sandbox GET https://hubcdn.wiki/file/VtF1mTs6XH75D5q1aKnbXYxYg -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:55.648 I/SandboxLinks( 6206): NET sandbox GET https://turboembed.com/tedp -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:36:55.750 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=e8h8j5qjvheph1r&token=dWZOQjJ1QTliSisrQnEwUk1FcWJKcEdNSHlTdzY0dGFlL1hNblFqTEwwaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.760 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=uzdvzzqqzuynnpq&token=RHRzQXV2eVU0VmVrRm4wcEg2YWl6c0ZIWm82cTF2V2VUV0ZlakhXUDUvWT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.782 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=e8h8j5qjvheph1r&token=dWZOQjJ1QTliSisrQnEwUk1FcWJKcEdNSHlTdzY0dGFlL1hNblFqTEwwaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.788 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=gk1tjqxtkxoqlws&token=akh6RUNPcXpkZ1JyRlY2RnRwQmZYT1VFZmY2a1NBdGw2ZEtWU3ZiSkwrST0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.789 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=p9ebyuobm8kpbbs&token=VFk3TG9tWHJFa3R6RVFGNExhaGZ4RVFCV0VUVTh2TjJmNWkyR3ZtZ1dWaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.807 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=dl11kj5ueeffslj&token=TldIM3Y3dTN6SDUza0Vpa2JOOFdOL1RKbHlpL21SUTVqM1p5ak05RWo2RT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:55.808 I/SandboxLinks( 6206): NET sandbox GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=dl11kj5ueeffslj&token=TldIM3Y3dTN6SDUza0Vpa2JOOFdOL1RKbHlpL21SUTVqM1p5ak05RWo2RT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:36:58.915 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/zd/7dyDwCANNr7xc9ELoi36WKxlmePsqRNJ3yawdkHpxJcHdXD7U62qsCN4aJrm -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:59.186 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/zd/mKgNX6d4dJvz7pID6_0JB4rrVQzPrKTLYN89CjhqCGA4SpWXv7LUZz2qNR1X -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:36:59.204 I/SandboxLinks( 6206): NET sandbox GET https://hubcloud.mov/drive/zd/7dyDwCANNr7xc9ELoi36WKxlmePsqRNJ3yawdkHpxJcHdXD7U62qsCN4aJrm -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.056 I/SandboxLinks( 6206): NET app GET https://greenmotors.club/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QlBqZzhvKy9aRkZMb2poSExkMkF -> 302 loc=https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.121 I/SandboxLinks( 6206): NET app GET https://hubdrive.blog/file/2531846991 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.131 I/SandboxLinks( 6206): NET app GET https://hubcdn.wiki/file/on4HhTvLZcfzqnnBJkSVgM2Dz -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.138 I/SandboxLinks( 6206): NET app GET https://greenmotors.club/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QmljVlhCMWhmbmtWRUtoSmhmQWQ -> 302 loc=https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.145 I/SandboxLinks( 6206): NET app GET https://hubdrive.blog/file/2019046122 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.146 I/SandboxLinks( 6206): NET app GET https://hubdrive.blog/file/2965112756 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.153 I/SandboxLinks( 6206): NET app GET https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QlBqZzhvKy9aRkZMb2poSExkMkF1U -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.165 I/SandboxLinks( 6206): NET app GET https://greenmotors.cc/?id=cUk4cEpVbFU1NW8yUVR1ZVFUM3phNm5QS2Z3TTdCSkVpS1pqdjdkTHQ5bDlqUGNSMTVIWDk5d05BZDVIa3R2QmljVlhCMWhmbmtWRUtoSmhmQWQyV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.284 I/SandboxLinks( 6206): NET app GET https://hubstream.art/api/v1/video?id=pnadh8 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.366 I/SandboxLinks( 6206): NET app GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 304  sent=[Accept-Encoding,Cache-Control,Connection,Host,If-None-Match,user-agent]
+12-20 20:37:20.373 I/SandboxLinks( 6206): NET app GET https://hblinks.lol/archives/116602 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:37:20.380 I/SandboxLinks( 6206): NET app GET https://hblinks.lol/archives/116601 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:37:20.517 I/SandboxLinks( 6206): NET app GET https://hubdrive.blog/file/4160167928 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.524 I/SandboxLinks( 6206): NET app GET https://hubdrive.blog/file/1843533380 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.551 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/p9ebyuobm8kpbbs -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.613 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/e8h8j5qjvheph1r -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.674 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/gk1tjqxtkxoqlws -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.687 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/dl11kj5ueeffslj -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.693 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/uzdvzzqqzuynnpq -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.700 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/e8h8j5qjvheph1r -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.707 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/dl11kj5ueeffslj -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.707 I/SandboxLinks( 6206): NET app GET https://hubcdn.wiki/file/3qvkMsPTuHVObzvgZ5jjwVWv0 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.714 I/SandboxLinks( 6206): NET app GET https://hubcdn.wiki/file/VtF1mTs6XH75D5q1aKnbXYxYg -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:20.762 I/SandboxLinks( 6206): NET app GET https://hdstream4u.com/v/t68d3dvt6o85 -> 302 loc=https://turboembed.com/tedp sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:37:20.856 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=e8h8j5qjvheph1r&token=dWZOQjJ1QTliSisrQnEwUk1FcWJKcEdNSHlTdzY0dGFlL1hNblFqTEwwaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:20.865 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=gk1tjqxtkxoqlws&token=akh6RUNPcXpkZ1JyRlY2RnRwQmZYT1VFZmY2a1NBdGw2ZEtWU3ZiSkwrST0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:20.868 I/SandboxLinks( 6206): NET app GET https://turboembed.com/tedp -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:37:20.891 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=p9ebyuobm8kpbbs&token=VFk3TG9tWHJFa3R6RVFGNExhaGZ4RVFCV0VUVTh2TjJmNWkyR3ZtZ1dWaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:20.943 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=uzdvzzqqzuynnpq&token=RHRzQXV2eVU0VmVrRm4wcEg2YWl6c0ZIWm82cTF2V2VUV0ZlakhXUDUvWT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:20.995 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=e8h8j5qjvheph1r&token=dWZOQjJ1QTliSisrQnEwUk1FcWJKcEdNSHlTdzY0dGFlL1hNblFqTEwwaz0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:21.039 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=dl11kj5ueeffslj&token=TldIM3Y3dTN6SDUza0Vpa2JOOFdOL1RKbHlpL21SUTVqM1p5ak05RWo2RT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:21.066 I/SandboxLinks( 6206): NET app GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=dl11kj5ueeffslj&token=TldIM3Y3dTN6SDUza0Vpa2JOOFdOL1RKbHlpL21SUTVqM1p5ak05RWo2RT0= -> 200  sent=[Accept-Encoding,Cache-Control,Connection,cookie,Host,referer,user-agent]
+12-20 20:37:21.351 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/zd/mKgNX6d4dJvz7pID6_0JB4rrVQzPrKTLYN89CjhqCGA4SpWXv7LUZz2qNR1X -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:21.846 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/zd/7dyDwCANNr7xc9ELoi36WKxlmePsqRNJ3yawdkHpxJcHdXD7U62qsCN4aJrm -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:21.940 I/SandboxLinks( 6206): NET app GET https://hubcloud.mov/drive/zd/7dyDwCANNr7xc9ELoi36WKxlmePsqRNJ3yawdkHpxJcHdXD7U62qsCN4aJrm -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:21.963 I/SandboxLinks( 6206):   in app: 24 links, 0 subtitles, 2082 ms, error=null
+12-20 20:37:21.963 I/SandboxLinks( 6206):     app     HUBCDN | HUBCDN | VIDEO | https://pub-49bc80d5bfe4414dade93b4212e38c77.r2.dev/8f560e1d
+12-20 20:37:21.963 I/SandboxLinks( 6206):     app     HUBCDN | HUBCDN | VIDEO | https://pub-0be00833ff0b4efbae63822bdf570da8.r2.dev/cca59428
+12-20 20:37:21.963 I/SandboxLinks( 6206):     app     HUBCDN | HUBCDN | VIDEO | https://pub-0be00833ff0b4efbae63822bdf570da8.r2.dev/c8414d92
+12-20 20:37:21.963 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://pixeldrain.dev/api/file/LXXc5Q1N?download
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://pixeldrain.dev/api/file/JuE1v6Nk?download
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [1.22 GB] | VIDEO | https://pixeldrain.dev/api/file/oFnhCNPK?download
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://pixeldrain.dev/api/file/2ZAxkKj7?download
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [1.22 GB] | VIDEO | https://pixeldrain.dev/api/file/oFnhCNPK?download
+12-20 20:37:21.964 I/SandboxLinks( 6206):     app     Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [2.76 GB] | VIDEO | https://pixeldrain.dev/api/file/Qtpqwm7o?download
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [2.76 GB] | VIDEO | https://pixeldrain.dev/api/file/Qtpqwm7o?download
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):     app     Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.965 I/SandboxLinks( 6206):   sandbox: 24 links, 0 subtitles, 6343 ms, error=null
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [2.76 GB] | VIDEO | https://pixeldrain.dev/api/file/Qtpqwm7o?download
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://pixeldrain.dev/api/file/JuE1v6Nk?download
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox HUBCDN | HUBCDN | VIDEO | https://pub-0be00833ff0b4efbae63822bdf570da8.r2.dev/c8414d92
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [2.76 GB] | VIDEO | https://pixeldrain.dev/api/file/Qtpqwm7o?download
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox HUBCDN | HUBCDN | VIDEO | https://pub-49bc80d5bfe4414dade93b4212e38c77.r2.dev/8f560e1d
+12-20 20:37:21.965 I/SandboxLinks( 6206):     sandbox HUBCDN | HUBCDN | VIDEO | https://pub-0be00833ff0b4efbae63822bdf570da8.r2.dev/cca59428
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://pixeldrain.dev/api/file/2ZAxkKj7?download
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [1.22 GB] | VIDEO | https://pixeldrain.dev/api/file/oFnhCNPK?download
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Pixeldrain] | Hblinks HubCloud [Pixeldrain] WEB-DL X264 [1.22 GB] | VIDEO | https://pixeldrain.dev/api/file/oFnhCNPK?download
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Pixeldrain] | HubDrive HubCloud [Pixeldrain] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://pixeldrain.dev/api/file/LXXc5Q1N?download
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [FSL Server (Cloudflare R2)] | HubDrive HubCloud [FSL Server (Cloudflare R2)] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [FSL Server (Cloudflare R2)] | Hblinks HubCloud [FSL Server (Cloudflare R2)] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL 10BIT HEVC X265 DDP5.1 ZEE5 [6.41 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.966 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [1.22 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL HEVC X265 [866.12 MB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206):     sandbox HubDrive HubCloud [Watch Online] | HubDrive HubCloud [Watch Online] WEB-DL HEVC X265 [1.96 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206):     sandbox Hblinks HubCloud [Watch Online] | Hblinks HubCloud [Watch Online] WEB-DL X264 [2.76 GB] | VIDEO | https://161cc26b6ea08e39f2714552ce321481.r2.cloudflarestorag
+12-20 20:37:21.967 I/SandboxLinks( 6206): ==== VegaMovies ====
+12-20 20:37:22.635 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 304  sent=[Accept-Encoding,Cache-Control,Connection,Host,If-None-Match,user-agent]
+12-20 20:37:23.214 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:23.945 I/SandboxLinks( 6206): NET setup GET https://vegamoviez.cv/search.php?q=Jawan&page=1 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.263 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Jawaan&year=2017 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.287 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Marry+My+Husband%3A+Japan -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.298 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=People+Just+Do+Nothing%3A+Big+in+Japan&year=2021 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.316 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Vivant -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.328 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Doraemon%3A+Nobita+and+the+Birth+of+Japan&year=1989 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.331 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=The+Apothecary+Diaries -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.333 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Juwanna+Mann&year=2002 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.342 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Doraemon+the+Movie+New+Nobita+and+the+Castle+of+the+Under -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.346 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Soul+Mate&first_air_date_year=2026 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.350 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Gachiakuta -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.362 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Hands+off%3A+Sawaranaide+Kotesashi-kun -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.367 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Welcome+to+the+Outcast%E2%80%99s+Restaurant%21 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.373 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Dr+Stone -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.375 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=YAIBA%3A+Samurai+Legend -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.380 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Sakamoto+Days -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.392 I/SandboxLinks( 6206):   VegaMovies search 'Jawan': 15 results
+12-20 20:37:24.435 I/SandboxLinks( 6206): NET setup GET https://vegamoviez.cv/download-marry-my-husband-japan-s01-hindi-dubbed-series-720p-1080p/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.547 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/find/tt36838547?api_key=1865f43a0549ca50d341dd9ab8b29f49&external_source=imdb_id -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.595 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/tv/290160?api_key=1865f43a0549ca50d341dd9ab8b29f49&append_to_response=credits,external_ids,videos,images,content_rati -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.602 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/tv/290160/season/1?api_key=1865f43a0549ca50d341dd9ab8b29f49 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.677 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437731/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.713 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437707/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.728 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437735/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.730 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437709/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.742 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437711/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.760 I/SandboxLinks( 6206): NET setup GET https://nexdrive.beer/genxfm784776437733/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:24.949 I/SandboxLinks( 6206):   VegaMovies title: Marry My Husband: Japan
+12-20 20:37:25.153 I/SandboxLinks( 6206): NET sandbox GET https://vcloud.my/dnd14tdmk2e1vsq -> 403  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:25.155 I/SandboxLinks( 6206): NET sandbox GET https://vcloud.my/-z8qr1-jrkxd8hh -> 403  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:26.283 I/SandboxLinks( 6206): NET sandbox GET https://fastdl.beer/embed?download=HnEgwCWbpZ9Qr1y7wR8J2Fgsf -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:26.611 I/SandboxLinks( 6206): NET sandbox GET https://fastdl.beer/embed?download=vLfK6BwAjaABI4ZdlY8A2Ojus -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:46.683 I/SandboxLinks( 6206): NET app GET https://vcloud.my/dnd14tdmk2e1vsq -> 403  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:46.691 I/SandboxLinks( 6206): NET app GET https://vcloud.my/-z8qr1-jrkxd8hh -> 403  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:46.894 I/SandboxLinks( 6206): NET app GET https://fastdl.beer/embed?download=HnEgwCWbpZ9Qr1y7wR8J2Fgsf -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:46.895 I/SandboxLinks( 6206): NET app GET https://fastdl.beer/embed?download=vLfK6BwAjaABI4ZdlY8A2Ojus -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:46.932 I/SandboxLinks( 6206):   in app: 2 links, 0 subtitles, 309 ms, error=null
+12-20 20:37:46.932 I/SandboxLinks( 6206):     app     G-Direct [Instant] | G-Direct [Instant] | VIDEO | https://video-downloads.googleusercontent.com/ADGPM2kI0FSM21
+12-20 20:37:46.932 I/SandboxLinks( 6206):     app     G-Direct [Instant] | G-Direct [Instant] | VIDEO | https://video-downloads.googleusercontent.com/ADGPM2l7bs4DZD
+12-20 20:37:46.932 I/SandboxLinks( 6206):   sandbox: 2 links, 0 subtitles, 1673 ms, error=null
+12-20 20:37:46.932 I/SandboxLinks( 6206):     sandbox G-Direct [Instant] | G-Direct [Instant] | VIDEO | https://video-downloads.googleusercontent.com/ADGPM2kI0FSM21
+12-20 20:37:46.932 I/SandboxLinks( 6206):     sandbox G-Direct [Instant] | G-Direct [Instant] | VIDEO | https://video-downloads.googleusercontent.com/ADGPM2l7bs4DZD
+12-20 20:37:46.933 I/SandboxLinks( 6206): ==== MoviesDrive ====
+12-20 20:37:47.569 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 304  sent=[Accept-Encoding,Cache-Control,Connection,Host,If-None-Match,user-agent]
+12-20 20:37:48.138 I/SandboxLinks( 6206): NET setup GET https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/domains.json -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.091 I/SandboxLinks( 6206): NET setup GET https://new6.moviesdrive.cyou/search.php?q=Jawan&page=1 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.367 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Jawan+%E2%80%93+Netflix&year=2023 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.371 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Kuriyan+Jawan+Bapu+Preshaan&year=2021 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.394 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Kuriyan+Jawan+Baapu+Preshaan+2&year=2025 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.408 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/tv?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Raat+Jawan+Hai&first_air_date_year=2024 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.413 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Hai+Jawani+Toh+Ishq+Hona+Hai&year=2026 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.440 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/search/movie?api_key=1865f43a0549ca50d341dd9ab8b29f49&query=Jawan+%E2%80%93+Netflix -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.446 I/SandboxLinks( 6206):   MoviesDrive search 'Jawan': 5 results
+12-20 20:37:49.575 I/SandboxLinks( 6206): NET setup GET https://new6.moviesdrive.cyou/kuriyan-jawan-baapu-preshaan-2-2025/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.726 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/find/tt37563463?api_key=1865f43a0549ca50d341dd9ab8b29f49&external_source=imdb_id -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:49.763 I/SandboxLinks( 6206): NET setup GET https://api.tmdb.org/3/movie/1522790?api_key=1865f43a0549ca50d341dd9ab8b29f49&append_to_response=credits,external_ids,videos,images,release_ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.012 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=ZNoC8vhkBlIFTqO_urzoZ2eRpZljo06PgIFqNjOPUB1PSig1_LUh&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=ZNoC8vhkBlIFTqO_urzoZ2eRpZljo06PgIFqNjOPUB1PSi sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.017 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=uTTSU3C6RAYTkN7PyyMw-NVKz-fV3NIOV9wnHC1mhX4Ioh3wMQ96&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=uTTSU3C6RAYTkN7PyyMw-NVKz-fV3NIOV9wnHC1mhX4Ioh sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.026 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=6s_3Hty_aOw8XoUBdnbuF_7bAu4BUMc6JOASEdi-pmuqkAHw9lMz&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=6s_3Hty_aOw8XoUBdnbuF_7bAu4BUMc6JOASEdi-pmuqkA sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.034 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=nZKgz_13AxNCHPUusQklPhLVRMM8E1ftSKk-grkBe0T8hnx7z4zD&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=nZKgz_13AxNCHPUusQklPhLVRMM8E1ftSKk-grkBe0T8hn sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.038 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=F5Kpay43hjs3_HTlPlyVLymEznw9FSfnYpG3MCY7UGJUuzZyJnLC&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=F5Kpay43hjs3_HTlPlyVLymEznw9FSfnYpG3MCY7UGJUuz sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.269 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=6s_3Hty_aOw8XoUBdnbuF_7bAu4BUMc6JOASEdi-pmuqkAHw9lMz&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.274 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=uTTSU3C6RAYTkN7PyyMw-NVKz-fV3NIOV9wnHC1mhX4Ioh3wMQ96&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.309 I/SandboxLinks( 6206): NET setup GET https://hubcloud.ist/drive/search-recover.php?from_ac=L9xLwU-yArCXbhHW3dHiVUXzU-KFixkP6a1-foED-WAaAKsHQqnz&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 302 loc=https://hubcloud.mov/drive/search-recover.php?from_ac=L9xLwU-yArCXbhHW3dHiVUXzU-KFixkP6a1-foED-WAaAK sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.360 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=ZNoC8vhkBlIFTqO_urzoZ2eRpZljo06PgIFqNjOPUB1PSig1_LUh&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.365 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=F5Kpay43hjs3_HTlPlyVLymEznw9FSfnYpG3MCY7UGJUuzZyJnLC&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.403 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=nZKgz_13AxNCHPUusQklPhLVRMM8E1ftSKk-grkBe0T8hnx7z4zD&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.446 I/SandboxLinks( 6206): NET setup GET https://hubcloud.mov/drive/search-recover.php?from_ac=L9xLwU-yArCXbhHW3dHiVUXzU-KFixkP6a1-foED-WAaAKsHQqnz&q=S3VyaXlhbiBKYXdhbiBCYWFwdSBQcmV -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:37:50.458 I/SandboxLinks( 6206):   MoviesDrive title: Kuriyan Jawan Baapu Preshaan 2
+12-20 20:38:10.542 I/SandboxLinks( 6206):   in app: 0 links, 0 subtitles, 14 ms, error=null
+12-20 20:38:10.542 I/SandboxLinks( 6206):   sandbox: 0 links, 0 subtitles, 70 ms, error=null
+12-20 20:38:10.542 I/SandboxLinks( 6206): ==== MultiMoviesProvider ====
+12-20 20:38:11.528 I/SandboxLinks( 6206): NET setup GET https://m1.multimovies.bar/search?q=Jawan -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:11.620 I/SandboxLinks( 6206):   MultiMovies search 'Jawan': 5 results
+12-20 20:38:12.082 I/SandboxLinks( 6206): NET setup GET https://m1.multimovies.bar/movie/hai-jawani-toh-ishq-hona-hai-163538 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:12.374 I/SandboxLinks( 6206):   MultiMovies title: Hai Jawani Toh Ishq Hona Hai
+12-20 20:38:12.937 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/movie/hai-jawani-toh-ishq-hona-hai-163538 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:13.375 I/SandboxLinks( 6206): NET sandbox GET https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.464 I/SandboxLinks( 6206): NET sandbox GET https://db.speedracelight.com/3/find/tt30447822?external_source=imdb_id -> 429  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:13.596 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/movie/hai-jawani-toh-ishq-hona-hai-163538 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.623 I/SandboxLinks( 6206): NET sandbox GET https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.772 I/SandboxLinks( 6206): NET sandbox GET https://www.moviesnexus.fun/movie/1308553?sv=multi-audio -> 429  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.789 I/SandboxLinks( 6206): NET sandbox GET https://vidbolt.xyz/movie/1308553 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:13.813 I/SandboxLinks( 6206): NET sandbox GET https://hdplay4u.tv/watch/tt30447822?embed=1 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.892 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/1108119-varun-dhawan -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.907 I/SandboxLinks( 6206): NET sandbox GET https://streams.theneozen.com/embed/movie/tt30447822?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.926 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/1263933-maniesh-paul -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.963 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/35792-jimmy-shergill -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:13.990 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/587753-pooja-hegde -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:14.001 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/81983-chunky-panday -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:14.083 I/SandboxLinks( 6206): NET sandbox GET https://embed.vidrift.net/embed/movie/1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:14.269 I/SandboxLinks( 6206): NET sandbox GET https://m1.multimovies.bar/person/1766034-mrunal-thakur -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:29.243 I/SandboxLinks( 6206): NET sandbox GET https://streams.theneozen.com/embed/movie/tt30447822?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:29.997 I/SandboxLinks( 6206): NET sandbox GET https://streams.theneozen.com/embed/movie/tt30447822?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4 -> 200  sent=[accept,Accept-Encoding,Cache-Control,connection,Host,origin,referer,sec-fetch-dest,sec-fetch-mode,sec-fetch-site,user-agent]
+12-20 20:38:50.587 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/movie/hai-jawani-toh-ishq-hona-hai-163538 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,If-Modified-Since,user-agent]
+12-20 20:38:50.923 I/SandboxLinks( 6206): NET app GET https://db.speedracelight.com/3/find/tt30447822?external_source=imdb_id -> 429  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:50.966 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/1108119-varun-dhawan -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.006 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/81983-chunky-panday -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.064 I/SandboxLinks( 6206): NET app GET https://www.moviesnexus.fun/movie/1308553?sv=multi-audio -> 429  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.138 I/SandboxLinks( 6206): NET app GET https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.192 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/1766034-mrunal-thakur -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.200 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/587753-pooja-hegde -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.213 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/1263933-maniesh-paul -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.279 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/movie/hai-jawani-toh-ishq-hona-hai-163538 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,If-Modified-Since,referer,user-agent]
+12-20 20:38:51.283 I/SandboxLinks( 6206): NET app GET https://m1.multimovies.bar/person/35792-jimmy-shergill -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.385 I/SandboxLinks( 6206): NET app GET https://streams.theneozen.com/embed/movie/tt30447822?key=e11a7debaaa4f5d25b671706ffe4d2acb56efbd4 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.423 I/SandboxLinks( 6206): NET app GET https://embed.vidrift.net/embed/movie/1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.494 I/SandboxLinks( 6206): NET app GET https://hdplay4u.tv/watch/tt30447822?embed=1 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:51.525 I/SandboxLinks( 6206): NET app GET https://rozgarlelo.modiplay.xyz/embed/tmdb/movie?id=1308553 -> 200  sent=[Accept-Encoding,accept-language,Cache-Control,Connection,Host,If-Modified-Since,referer,user-agent]
+12-20 20:38:51.572 I/SandboxLinks( 6206): NET app GET https://vidbolt.xyz/movie/1308553 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:57.125 I/SandboxLinks( 6206): NET app HEAD https://hanerix.com/stream/gFzOIFLdu1EQD_ziZeqD4Q/kjhhiuahiuhgihdf/1797842336/73607742/master.m3u8 -> 200  sent=[accept,Accept-Encoding,Connection,Host,referer,user-agent]
+12-20 20:38:58.140 I/SandboxLinks( 6206): NET app GET https://hanerix.com/stream/gFzOIFLdu1EQD_ziZeqD4Q/kjhhiuahiuhgihdf/1797842336/73607742/master.m3u8 -> 200  sent=[accept,Accept-Encoding,Cache-Control,connection,Host,origin,referer,sec-fetch-dest,sec-fetch-mode,sec-fetch-site,user-agent]
+12-20 20:38:58.158 I/SandboxLinks( 6206):   in app: 3 links, 0 subtitles, 8148 ms, error=null
+12-20 20:38:58.158 I/SandboxLinks( 6206):     app     StreamHLS | StreamHLS | M3U8 | https://hanerix.com/stream/gFzOIFLdu1EQD_ziZeqD4Q/kjhhiuahiu
+12-20 20:38:58.159 I/SandboxLinks( 6206):     app     StreamHLS | StreamHLS | M3U8 | https://hanerix.com/stream/gFzOIFLdu1EQD_ziZeqD4Q/kjhhiuahiu
+12-20 20:38:58.159 I/SandboxLinks( 6206):     app     StreamHLS | StreamHLS | M3U8 | https://hanerix.com/stream/gFzOIFLdu1EQD_ziZeqD4Q/kjhhiuahiu
+12-20 20:38:58.159 I/SandboxLinks( 6206):   sandbox: 0 links, 0 subtitles, 17636 ms, error=null
+12-20 20:38:58.159 I/SandboxLinks( 6206): ==== Hdmovie2 ====
+12-20 20:38:59.118 I/SandboxLinks( 6206): NET setup GET https://hdmovie2a.world/search/Jawan -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:59.191 I/SandboxLinks( 6206):   Hdmovie2 search 'Jawan': 10 results
+12-20 20:38:59.310 I/SandboxLinks( 6206): NET setup GET https://hdmovie2a.world/movies/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:59.440 I/SandboxLinks( 6206):   Hdmovie2 title: Hai Jawani Toh Ishq Hona Hai (2026) Hindi HD
+12-20 20:38:59.567 I/SandboxLinks( 6206): NET sandbox GET https://hdmovie2a.world/movies/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:38:59.843 I/SandboxLinks( 6206): NET sandbox GET https://hdmovie2a.world/hdm2-player/5PO2B -> 302 loc=https://hdm2.biz/play?v=5PO2B&auth=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJoZG1vdmllMmEud29y sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:38:59.997 I/SandboxLinks( 6206): NET sandbox GET https://route7ind.com/player.js?v=124 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:00.365 I/SandboxLinks( 6206): NET sandbox GET https://hdm2.biz/play?v=5PO2B&auth=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJoZG1vdmllMmEud29ybGQiLCJhdWQiOiJoZG0yLmJpeiIsImlhdCI6MTc5 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:00.515 I/SandboxLinks( 6206): NET sandbox GET https://geffe448mik.com/play/ftt30447822 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:00.543 I/SandboxLinks( 6206): NET sandbox GET https://hdmovie2a.world/movies/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:01.614 I/SandboxLinks( 6206): NET sandbox GET https://hdm.im/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:01.764 I/SandboxLinks( 6206): NET sandbox GET https://gdflix.dev/file/KB47AB98lKdANjU -> 302 loc=https://new12.gdflix.io/file/KB47AB98lKdANjU sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:01.771 I/SandboxLinks( 6206): NET sandbox GET https://gdflix.dev/file/lSSKU54RyOvODA8 -> 302 loc=https://new12.gdflix.io/file/lSSKU54RyOvODA8 sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:01.782 I/SandboxLinks( 6206): NET sandbox GET https://gdflix.dev/file/7iDdxNbvTL7uIYO -> 302 loc=https://new12.gdflix.io/file/7iDdxNbvTL7uIYO sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:22.005 I/SandboxLinks( 6206): NET app GET https://hdmovie2a.world/movies/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 304  sent=[Accept-Encoding,Cache-Control,Connection,Host,If-Modified-Since,user-agent]
+12-20 20:39:22.388 I/SandboxLinks( 6206): NET app GET https://hdmovie2a.world/hdm2-player/5PO2B -> 302 loc=https://hdm2.biz/play?v=5PO2B&auth=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJoZG1vdmllMmEud29y sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:22.536 I/SandboxLinks( 6206): NET app GET https://route7ind.com/player.js?v=124 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:22.872 I/SandboxLinks( 6206): NET app GET https://hdm2.biz/play?v=5PO2B&auth=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJoZG1vdmllMmEud29ybGQiLCJhdWQiOiJoZG0yLmJpeiIsImlhdCI6MTc5 -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:23.021 I/SandboxLinks( 6206): NET app GET https://geffe448mik.com/play/ftt30447822 -> 404  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:23.072 I/SandboxLinks( 6206): NET app GET https://hdmovie2a.world/movies/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 304  sent=[Accept-Encoding,Cache-Control,Connection,Host,If-Modified-Since,user-agent]
+12-20 20:39:23.111 I/SandboxLinks( 6206): NET app POST https://hdm2.biz/api/ps.php?r=CS5H6kVuXpk -> 403  sent=[Accept-Encoding,Cache-Control,Connection,Content-Length,Content-Type,Host,referer,user-agent]
+12-20 20:39:23.127 I/SandboxLinks( 6206): NET app GET https://hdm2.biz/assets/js/hp-da85df038c14.js -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,referer,user-agent]
+12-20 20:39:23.724 I/SandboxLinks( 6206): NET app GET https://hdm.im/hai-jawani-toh-ishq-hona-hai-2026-hindi-hd/ -> 200  sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:23.842 I/SandboxLinks( 6206): NET app GET https://gdflix.dev/file/KB47AB98lKdANjU -> 302 loc=https://new12.gdflix.io/file/KB47AB98lKdANjU sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:23.857 I/SandboxLinks( 6206): NET app GET https://gdflix.dev/file/lSSKU54RyOvODA8 -> 302 loc=https://new12.gdflix.io/file/lSSKU54RyOvODA8 sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:23.858 I/SandboxLinks( 6206): NET app GET https://gdflix.dev/file/7iDdxNbvTL7uIYO -> 302 loc=https://new12.gdflix.io/file/7iDdxNbvTL7uIYO sent=[Accept-Encoding,Cache-Control,Connection,Host,user-agent]
+12-20 20:39:23.964 I/SandboxLinks( 6206):   in app: 0 links, 0 subtitles, 2118 ms, error=null
+12-20 20:39:23.964 I/SandboxLinks( 6206):   sandbox: 0 links, 0 subtitles, 2406 ms, error=null
+12-20 20:39:23.964 I/SandboxLinks( 6206): RESULT HDhub4u: app 24 links/0 subs in 2s, sandbox 24 links/0 subs in 6s
+12-20 20:39:23.964 I/SandboxLinks( 6206): RESULT VegaMovies: app 2 links/0 subs in 0s, sandbox 2 links/0 subs in 1s
+12-20 20:39:23.964 I/SandboxLinks( 6206): RESULT MoviesDrive: app 0 links/0 subs in 0s, sandbox 0 links/0 subs in 0s
+12-20 20:39:23.965 I/SandboxLinks( 6206): RESULT MultiMoviesProvider: app 3 links/0 subs in 8s, sandbox 0 links/0 subs in 17s
+12-20 20:39:23.965 I/SandboxLinks( 6206): RESULT Hdmovie2: app 0 links/0 subs in 2s, sandbox 0 links/0 subs in 2s
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:36:47 [app] Sandbox started
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:36:47 [sandbox] Sandbox ready (Android 34, uid 99000, sandbox check true)
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:36:48 [sandbox] Loading HDhub4u (com.hdhub4u.HDhub4uPlugin)
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:36:49 [sandbox] Loaded HDhub4u with 1 providers
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:37:22 [sandbox] Loading VegaMovies (com.phisher98.vegamovies.VegaMovies)
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:37:23 [sandbox] Loaded VegaMovies with 3 providers
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:37:47 [sandbox] Loading MoviesDrive (com.phisher98.moviesdrive.MoviesDrive)
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:37:48 [sandbox] Loaded MoviesDrive with 1 providers
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:38:10 [sandbox] Loading MultiMoviesProvider (com.phisher98.MultiMoviesProviderPlugin)
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:38:10 [sandbox] Loaded MultiMoviesProvider with 1 providers
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:38:13 [sandbox] Error inside an extension: NullPointerException: Attempt to invoke interface method 'boolean android.view.IWindowManager.hasNavigationBar(int)' on a null object reference @ ViewConfiguration.<init>:478 < ViewConfiguration.get:575 < View.<init>:5493 < View.<init>:5638
+12-20 20:39:23.965 I/SandboxLinks( 6206): LOG 20:38:13 [sandbox] Error inside an extension: NullPointerException: null @ ContentX.getUrl$suspendImpl:18 < ContentX$getUrl$1.invokeSuspend:18 < BaseContinuationImpl.resumeWith:34 < DispatchedTask.run:100
+12-20 20:39:23.966 I/SandboxLinks( 6206): LOG 20:38:58 [sandbox] Loading Hdmovie2 (com.Hdmovie2.Hdmovie2Plugin)
+12-20 20:39:23.966 I/SandboxLinks( 6206): LOG 20:38:58 [sandbox] Loaded Hdmovie2 with 1 providers
+12-20 20:39:23.967 E/TestRunner( 6206): failed: sandboxFindsAsManyLinksAsTheApp(com.lagradost.cloudstream3.sandbox.SandboxLinksTest)
+12-20 20:39:23.969 E/TestRunner( 6206): 	at com.lagradost.cloudstream3.sandbox.SandboxLinksTest$sandboxFindsAsManyLinksAsTheApp$1.invokeSuspend(SandboxLinksTest.kt:195)
+12-20 20:39:23.969 E/TestRunner( 6206): 	at com.lagradost.cloudstream3.sandbox.SandboxLinksTest.sandboxFindsAsManyLinksAsTheApp(SandboxLinksTest.kt:124)
+12-20 20:39:23.976 I/TestRunner( 6206): finished: sandboxFindsAsManyLinksAsTheApp(com.lagradost.cloudstream3.sandbox.SandboxLinksTest)
+---- e2e steps ----
+12-20 20:36:47.643 I/ExtSandbox( 6249): Sandbox ready (Android 34, uid 99000, sandbox check true)
+12-20 20:36:48.240 I/ExtSandbox( 6249): Loading HDhub4u (com.hdhub4u.HDhub4uPlugin)
+12-20 20:36:49.010 I/ExtSandbox( 6249): Loaded HDhub4u with 1 providers
+12-20 20:37:22.680 I/ExtSandbox( 6249): Loading VegaMovies (com.phisher98.vegamovies.VegaMovies)
+12-20 20:37:23.236 I/ExtSandbox( 6249): Loaded VegaMovies with 3 providers
+12-20 20:37:47.610 I/ExtSandbox( 6249): Loading MoviesDrive (com.phisher98.moviesdrive.MoviesDrive)
+12-20 20:37:48.158 I/ExtSandbox( 6249): Loaded MoviesDrive with 1 providers
+12-20 20:38:10.728 I/ExtSandbox( 6249): Loading MultiMoviesProvider (com.phisher98.MultiMoviesProviderPlugin)
+12-20 20:38:10.799 I/ExtSandbox( 6249): Loaded MultiMoviesProvider with 1 providers
+12-20 20:38:13.936 I/ExtSandbox( 6249): Error inside an extension: NullPointerException: Attempt to invoke interface method 'boolean android.view.IWindowManager.hasNavigationBar(int)' on a null object reference @ ViewConfiguration.<init>:478 < ViewConfiguration.get:575 < View.<init>:5493 < View.<init>:5638
+12-20 20:38:13.991 I/ExtSandbox( 6249): Error inside an extension: NullPointerException: null @ ContentX.getUrl$suspendImpl:18 < ContentX$getUrl$1.invokeSuspend:18 < BaseContinuationImpl.resumeWith:34 < DispatchedTask.run:100
+12-20 20:38:58.324 I/ExtSandbox( 6249): Loading Hdmovie2 (com.Hdmovie2.Hdmovie2Plugin)
+12-20 20:38:58.435 I/ExtSandbox( 6249): Loaded Hdmovie2 with 1 providers
+---- errors and crashes ----
+12-20 20:28:32.743 E/system_server(  524): No package ID 7f found for resource ID 0x7f0202f5.
+12-20 20:28:32.743 E/system_server(  524): No package ID 7f found for resource ID 0x7f041721.
+12-20 20:28:32.743 E/system_server(  524): No package ID 7f found for resource ID 0x7f0202f4.
+12-20 20:28:32.743 E/system_server(  524): No package ID 7f found for resource ID 0x7f040768.
+12-20 20:28:32.743 E/system_server(  524): No package ID 7f found for resource ID 0x7f0202f3.
+12-20 20:28:32.744 E/system_server(  524): No package ID 7f found for resource ID 0x7f040f6f.
+12-20 20:28:32.747 E/ogle.android.as( 1660): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:32.771 E/dmesgd  ( 1676): /data/misc/dmesgd/sent_reports.txt is empty: No such file or directory
+12-20 20:28:32.774 E/rs.media.module( 1673): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:32.783 E/TaskPersister(  524): restoreTasksForUserLocked: Unable to list files from /data/system_ce/0/recent_tasks
+12-20 20:28:32.799 E/system_server(  524): No package ID 7f found for resource ID 0x7f070091.
+12-20 20:28:32.799 E/system_server(  524): No package ID 7f found for resource ID 0x7f10006f.
+12-20 20:28:32.807 E/system_server(  524): No package ID 7f found for resource ID 0x7f0801ee.
+12-20 20:28:32.811 E/system_server(  524): No package ID 7f found for resource ID 0x7f14038f.
+12-20 20:28:32.811 E/system_server(  524): No package ID 7f found for resource ID 0x7f140390.
+12-20 20:28:32.811 E/system_server(  524): No package ID 7f found for resource ID 0x7f0801ef.
+12-20 20:28:32.811 E/system_server(  524): No package ID 7f found for resource ID 0x7f140391.
+12-20 20:28:32.811 E/system_server(  524): No package ID 7f found for resource ID 0x7f140392.
+12-20 20:28:32.877 E/system_server(  524): No package ID 7f found for resource ID 0x7f0904e0.
+12-20 20:28:32.877 E/system_server(  524): No package ID 7f found for resource ID 0x7f14068d.
+12-20 20:28:32.880 E/system_server(  524): No package ID 7f found for resource ID 0x7f0904df.
+12-20 20:28:32.880 E/system_server(  524): No package ID 7f found for resource ID 0x7f1401ac.
+12-20 20:28:32.880 E/system_server(  524): No package ID 7f found for resource ID 0x7f14068c.
+12-20 20:28:32.880 E/system_server(  524): No package ID 7f found for resource ID 0x7f140454.
+12-20 20:28:32.882 E/ShortcutService(  524): Ignoring excessive intent tag.
+12-20 20:28:32.897 E/system_server(  524): No package ID 7f found for resource ID 0x7f080107.
+12-20 20:28:32.897 E/system_server(  524): No package ID 7f found for resource ID 0x7f150560.
+12-20 20:28:32.904 E/system_server(  524): No package ID 7f found for resource ID 0x7f080577.
+12-20 20:28:32.904 E/system_server(  524): No package ID 7f found for resource ID 0x7f140ba2.
+12-20 20:28:32.905 E/system_server(  524): No package ID 7f found for resource ID 0x7f080606.
+12-20 20:28:32.905 E/system_server(  524): No package ID 7f found for resource ID 0x7f141fd7.
+12-20 20:28:32.914 E/system_server(  524): No package ID 7f found for resource ID 0x7f080305.
+12-20 20:28:32.914 E/system_server(  524): No package ID 7f found for resource ID 0x7f130689.
+12-20 20:28:32.914 E/system_server(  524): No package ID 7f found for resource ID 0x7f130689.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f080301.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f130687.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f130687.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f080303.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f130688.
+12-20 20:28:32.915 E/system_server(  524): No package ID 7f found for resource ID 0x7f130688.
+12-20 20:28:32.915 E/ShortcutService(  524): Ignoring excessive intent tag.
+12-20 20:28:32.935 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:32.982 E/system_server(  524): No package ID 7f found for resource ID 0x7f08016f.
+12-20 20:28:32.982 E/system_server(  524): No package ID 7f found for resource ID 0x7f150336.
+12-20 20:28:32.982 E/system_server(  524): No package ID 7f found for resource ID 0x7f150335.
+12-20 20:28:33.096 E/system_server(  524): No package ID 7f found for resource ID 0x7f08060c.
+12-20 20:28:33.097 E/system_server(  524): No package ID 7f found for resource ID 0x7f15043b.
+12-20 20:28:33.150 E/SingleInstanceRemoteListener(  840): Failed remote call on null listener
+12-20 20:28:33.239 E/ocess.gservices( 1712): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:33.239 E/hbox:interactor( 1726): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:33.289 E/SingleInstanceRemoteListener(  840): Failed remote call on null listener
+12-20 20:28:33.341 E/or.multidisplay( 1759): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:33.429 W/DataFileManager( 1560): java.io.FileNotFoundException: /data/user/0/com.google.android.inputmethod.latin/files/data_file_manager.pb: open failed: ENOENT (No such file or directory)
+12-20 20:28:33.429 W/DataFileManager( 1560): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-20 20:28:33.450 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:33.470 W/Telephony( 1052): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:33.547 E/system_server(  524): No package ID 7f found for resource ID 0x7f08038b.
+12-20 20:28:33.547 E/system_server(  524): No package ID 7f found for resource ID 0x7f150be5.
+12-20 20:28:33.547 E/system_server(  524): No package ID 7f found for resource ID 0x7f150be5.
+12-20 20:28:33.547 E/system_server(  524): No package ID 7f found for resource ID 0x7f150be4.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f0806ce.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f140b31.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f0806cc.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f140af3.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f0806d0.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f140c3f.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f0806ca.
+12-20 20:28:33.576 E/system_server(  524): No package ID 7f found for resource ID 0x7f140422.
+12-20 20:28:33.638 E/AppOps  (  524): attributionTag VCN not declared in manifest of android
+12-20 20:28:33.662 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:33.676 E/gedprovisioning( 1772): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:33.732 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:33.840 W/AppSearchIcing(  524): icing-search-engine.cc:283: Error: 5, Message: Missing file: /data/system_ce/0/appsearch/icing/schema_dir/schema.pb
+12-20 20:28:34.040 W/AppSearchIcing(  524): icing-search-engine.cc:283: Error: 5, Message: Missing file: /data/system_ce/0/appsearch/icing/schema_dir/schema.pb
+12-20 20:28:34.043 W/AppSearchIcing(  524): icing-search-engine.cc:283: Error: 5, Message: Missing file: /data/system_ce/0/appsearch/icing/schema_dir/schema.pb
+12-20 20:28:34.090 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:34.139 W/Telephony( 1052): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:34.205 W/ConfigFileUtils( 1512): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+12-20 20:28:34.213 E/.googlesdksetup( 1781): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.402 E/OpenGLRenderer( 1099): Unable to match the desired swap behavior.
+12-20 20:28:34.622 E/earchbox:search( 1790): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.734 E/android.youtube( 1806): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.734 E/e.process.gapps( 1814): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.933 E/apexd   (    0): Didn't generate uevent for [com.android.apex.cts.shim] removal
+12-20 20:28:34.941 E/apexd   (    0): Didn't generate uevent for [com.android.btservices] removal
+12-20 20:28:34.752 E/rrierdefaultapp( 1850): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.956 E/apexd   (    0): Didn't generate uevent for [com.android.devicelock] removal
+12-20 20:28:34.984 E/apexd   (    0): Didn't generate uevent for [com.android.i18n] removal
+12-20 20:28:34.989 E/apexd   (    0): Didn't generate uevent for [com.android.runtime] removal
+12-20 20:28:35.028 E/apexd   (    0): Didn't generate uevent for [com.android.tzdata] removal
+12-20 20:28:35.047 E/apexd   (    0): Didn't generate uevent for [com.android.virt] removal
+12-20 20:28:35.079 E/apexd   (    0): Didn't generate uevent for [com.android.vndk.v34] removal
+12-20 20:28:35.097 E/apexd   (    0): Didn't generate uevent for [com.google.android.widevine] removal
+12-20 20:28:34.902 W/AppWidgetServiceImpl(  524): Failed to read state: java.io.FileNotFoundException: /data/system/users/0/appwidgets.xml: open failed: ENOENT (No such file or directory)
+12-20 20:28:35.113 E/apexd   (    0): Didn't generate uevent for [com.google.mainline.primary.libs] removal
+12-20 20:28:34.922 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:34.922 W/Telephony( 1052): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:34.982 E/ndroid.keychain( 1897): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:34.987 E/id.printspooler( 1877): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:35.181 E/PhenotypeModule( 1560): PhenotypeModule.handlePhenotypeConfigurationUpdates():268 Get empty configurations.
+12-20 20:28:35.198 E/bwfc    ( 1435): Phenotype API error. Event # edax@362863e0, EventCode: 5 [CONTEXT service_id=51 ]
+12-20 20:28:35.198 E/bwfc    ( 1435): bwdx: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+12-20 20:28:35.198 E/bwfc    ( 1435): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 20:28:35.198 E/bwfc    ( 1435): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 20:28:35.198 E/bwfc    ( 1435): 	at java.lang.Thread.run(Thread.java:1012)
+12-20 20:28:35.198 W/AsyncOperation( 1435): OperationException[Status{statusCode=Empty (package not registered?) or malformed snapshot token for null: , resolution=null}]
+12-20 20:28:35.369 E/id.partnersetup( 2003): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:35.380 E/FrameEvents( 1099): updateAcquireFence: Did not find frame.
+12-20 20:28:35.398 E/WifiConfigManager(  524): Cannot find network with networkId -1 or configKey "AndroidWifi"NONE or upgradable security type check
+12-20 20:28:35.399 E/WifiConfigManager(  524): Cannot find network with networkId -1 or configKey "AndroidWifi"NONE or upgradable security type check
+12-20 20:28:35.418 E/OpenGLRenderer( 1099): Unable to match the desired swap behavior.
+12-20 20:28:35.426 E/FrameEvents( 1099): updateAcquireFence: Did not find frame.
+12-20 20:28:35.432 E/WifiConfigManager(  524): Cannot find network with configKey "AndroidWifi"NONE
+12-20 20:28:35.455 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:35.693 W/MediaProvider( 1673): Exception encountered while reading xattr:user.extdbsessionid0 from path:/data/user/0/com.google.android.providers.media.module/databases/external.db.
+12-20 20:28:35.693 W/MediaProvider( 1673): Exception encountered while reading xattr:user.extdbsessionid0 from path:/data/media/0.
+12-20 20:28:35.693 E/MediaProvider( 1673): Xattr:user.extdbnextrowid0 not found on external storage: android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+12-20 20:28:35.693 E/MediaProvider( 1673): Xattr:user.extdbnextrowid0 not found on external storage: android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+12-20 20:28:36.037 E/SingleInstanceRemoteListener(  840): Failed remote call on null listener
+12-20 20:28:36.117 E/WifiStaIfaceAidlImpl(  524): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-20 20:28:36.125 E/WifiStaIfaceAidlImpl(  524): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-20 20:28:36.135 E/SingleInstanceRemoteListener(  840): Failed remote call on null listener
+12-20 20:28:36.185 E/elockcontroller( 2094): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:36.245 E/.localtransport( 2116): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:36.248 E/d.process.media( 2108): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:36.278 E/AppOps  (  524): attributionTag VCN not declared in manifest of android
+12-20 20:28:36.286 E/AppOps  (  524): attributionTag VCN not declared in manifest of android
+12-20 20:28:36.290 E/AppOps  (  524): attributionTag VCN not declared in manifest of android
+12-20 20:28:36.290 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:36.296 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:36.300 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:36.302 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:37.748 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:37.777 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:37.801 E/OpenGLRenderer(  840): Unable to match the desired swap behavior.
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): No service published for: ethernet
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.lambda$new$3(Tethering.java:345)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering.$r8$lambda$bts3FsOwVdwDhrwMjvAr9kV3Jgs(Tethering.java:0)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.Tethering$$ExternalSyntheticLambda7.accept(R8$$SyntheticClass:0)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.onReceive(VersionedBroadcastListener.java:103)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.Looper.loop(Looper.java:294)
+12-20 20:28:37.820 E/SystemServiceRegistry( 1006): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 20:28:37.839 E/Netd    (  337): no such netId 100
+12-20 20:28:37.839 I/netd    (  337): networkAddInterface(100, wlan0) -> ServiceSpecificException(64, "Machine is not on the network") <0.05ms>
+12-20 20:28:37.839 W/ConnectivityService(  524): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-20 20:28:37.840 E/Netd    (  337): no such netId 100
+12-20 20:28:37.840 I/netd    (  337): networkAddRouteParcel(100, RouteInfoParcel{destination: fe80::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-20 20:28:37.941 E/AggregateFuture( 2094): Got more than one input Future failure. Logging failures after the first
+12-20 20:28:37.941 E/AggregateFuture( 2094): java.lang.IllegalStateException: Setup parameters does not exist!
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler.lambda$retrieveLockModeRestrictions$3(UserRestrictionsPolicyHandler.java:138)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler.$r8$lambda$K4dazaAj4roA8BauvRaHZASMq6E(UserRestrictionsPolicyHandler.java:0)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler$$ExternalSyntheticLambda4.call(R8$$SyntheticClass:0)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.google.common.util.concurrent.CombinedFuture$CallableInterruptibleTask.runInterruptibly(CombinedFuture.java:196)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.google.common.util.concurrent.InterruptibleTask.run(InterruptibleTask.java:74)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at android.os.Looper.loop(Looper.java:294)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at java.lang.reflect.Method.invoke(Native Method)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-20 20:28:37.941 E/AggregateFuture( 2094): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-20 20:28:37.952 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:37.953 E/WifiStaIfaceAidlImpl(  524): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-20 20:28:37.973 E/.android.as.oss( 2300): Not starting debugger since process cannot load the jdwp agent.
+12-20 20:28:38.016 W/Telephony( 1052): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:38.016 W/Telephony( 1052): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 20:28:38.021 W/BestClock(  524): java.time.DateTimeException: Missing network time fix
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): [TextClassifierLibProviderImpl]: Failed to load webref in TcLib, keeping the existing instance
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): knw: No downloadable or bundled packs are available.
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at kns.a(PG:19)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at ims.b(PG:1)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at iob.h(PG:3)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at iob.a(PG:6)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at ilp.g(PG:1)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at ilo.run(PG:57)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at dgq.run(PG:67)
+12-20 20:28:38.076 E/AiAiTextClassifier( 1660): 	at java.lang.Thread.run(Thread.java:1012)
+---- sandbox process (all lines) ----
+12-20 20:36:44.480 I/InstrConnection( 6206): Could not send broadcast or register receiver (isolatedProcess?)
+12-20 20:36:46.567 I/ActivityManager(  524): Start proc 6249:com.lagradost.cloudstream3.prerelease.debug:ext_sandbox:com.lagradost.cloudstream3.sandbox.SandboxService/u0ai9000 for service {com.lagradost.cloudstream3.prerelease.debug/com.lagradost.cloudstream3.sandbox.SandboxService}
+12-20 20:39:23.901 I/ActivityManager(  524): Killing 6651:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 905): isolated not needed
+12-20 20:39:23.995 I/ActivityManager(  524): Killing 6249:com.lagradost.cloudstream3.prerelease.debug:ext_sandbox:com.lagradost.cloudstream3.sandbox.SandboxService/u0a192i0 (adj 0): isolated not needed
