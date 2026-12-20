@@ -50,6 +50,15 @@ object SandboxProtocol {
     const val NET_ERROR = "error"
     const val NET_ERROR_KIND = "errorKind"
 
+    // How the extension asked for the request to be made (its own client settings)
+    const val NET_FOLLOW_REDIRECTS = "followRedirects"
+    const val NET_FOLLOW_SSL_REDIRECTS = "followSslRedirects"
+    const val NET_IGNORE_SSL = "ignoreSsl"
+    const val NET_CONNECT_TIMEOUT_MS = "connectTimeoutMs"
+    const val NET_READ_TIMEOUT_MS = "readTimeoutMs"
+    const val NET_WRITE_TIMEOUT_MS = "writeTimeoutMs"
+    const val NET_CALL_TIMEOUT_MS = "callTimeoutMs"
+
     /** Largest request body an extension may send (form posts, json), 4 MB */
     const val MAX_REQUEST_BODY = 4 * 1024 * 1024
 

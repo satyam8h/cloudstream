@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3
 
+import com.lagradost.cloudstream3.sandbox.SandboxContext
 import com.lagradost.cloudstream3.sandbox.SandboxProcess
 import android.app.Activity
 import android.app.Application
@@ -91,7 +92,13 @@ class CloudStreamApp : Application(), SingletonImageLoader.Factory {
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
-        context = base
+        // In the extension sandbox, settings live in memory (Android can't open settings files
+        // in an isolated process). Kept here too, since the global context is a weak reference.
+        context = if (base != null && SandboxProcess.isSandbox) {
+            SandboxContext(base).also { sandboxContext = it }
+        } else {
+            base
+        }
     }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {
@@ -112,6 +119,9 @@ class CloudStreamApp : Application(), SingletonImageLoader.Factory {
         }
 
         private var _context: WeakReference<Context>? = null
+
+        /** Holds the sandbox's context so the weak reference above never loses it */
+        private var sandboxContext: Context? = null
         var context
             get() = _context?.get()
             private set(value) {

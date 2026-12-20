@@ -37,8 +37,26 @@ jobs:
       id: build
       run: ./gradlew assemblePrereleaseDebug testPrereleaseDebugUnitTest --tests "com.lagradost.cloudstream3.sandbox.*" --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
 
+    # Test builds for one branch go to a pre-release, so they can be downloaded on a phone
+    - name: Publish test APK
+      if: success() && github.ref_name == 'feature/sandbox-links-fix'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        TAG=test-sandbox-links
+        APK=$(ls app/build/outputs/apk/prerelease/debug/*.apk | head -1)
+        cp "$APK" Synka-test-links.apk
+        NOTES="Test build of ${{ github.ref_name }} at ${GITHUB_SHA::7}. Not merged."
+        if gh release view "$TAG" >/dev/null 2>&1; then
+          gh release upload "$TAG" Synka-test-links.apk --clobber
+          gh release edit "$TAG" --notes "$NOTES" --target "$GITHUB_SHA"
+        else
+          gh release create "$TAG" Synka-test-links.apk --prerelease --target "$GITHUB_SHA" --title "Synka test: video links fix" --notes "$NOTES"
+        fi
+
     - name: Upload APK
       if: success()
+      continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
         name: cloudstream-fork-apk

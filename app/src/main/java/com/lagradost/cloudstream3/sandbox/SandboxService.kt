@@ -25,6 +25,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import com.lagradost.nicehttp.ignoreAllSSLErrors
 import okhttp3.OkHttpClient
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
@@ -59,7 +60,9 @@ class SandboxService : Service() {
             .addInterceptor(SandboxNetInterceptor { network })
             .build()
         app.baseClient = client
-        insecureApp.baseClient = client
+        // Certificate checks happen in the app. Extensions that use insecureApp asked for them to
+        // be off; the bridge sees that on this client and tells the app.
+        insecureApp.baseClient = client.newBuilder().ignoreAllSSLErrors().build()
     }
 
     private class PluginFile(val manifest: String?, val dexes: List<ByteArray>)
@@ -113,7 +116,7 @@ class SandboxService : Service() {
         val instance = loader.loadClass(className).getDeclaredConstructor().newInstance() as BasePlugin
         instance.filename = path
         try {
-            if (instance is Plugin) instance.load(this) else instance.load()
+            if (instance is Plugin) instance.load(SandboxContext(this)) else instance.load()
         } catch (t: Throwable) {
             SandboxHostLink.log("${manifest.name} failed while loading: ${SandboxHostLink.describe(t)}")
             // Remove whatever it registered before failing, so no half-loaded provider stays

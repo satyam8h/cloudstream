@@ -307,7 +307,8 @@ class SandboxedAPI(info: SandboxProtocol.ApiInfo) : MainAPI() {
     private val remoteName = info.name
 
     private companion object {
-        const val MAX_TIMEOUT_MS = 120_000L
+        // The same ceiling the app uses for every provider (APIRepository: 4 x 2 minutes)
+        const val MAX_TIMEOUT_MS = 480_000L
     }
 
     override var name = info.name
@@ -326,7 +327,7 @@ class SandboxedAPI(info: SandboxProtocol.ApiInfo) : MainAPI() {
     override var sequentialMainPage = info.sequentialMainPage
     override var sequentialMainPageDelay = info.sequentialMainPageDelay
     override var sequentialMainPageScrollDelay = info.sequentialMainPageScrollDelay
-    // Time limits are the extension's choice, but never more than 2 minutes
+    // Time limits are the extension's choice, but never more than 8 minutes, as without the sandbox
     override val loadLinksTimeoutMs = info.loadLinksTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
     override val getMainPageTimeoutMs = info.getMainPageTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
     override val searchTimeoutMs = info.searchTimeoutMs?.coerceIn(1_000L, MAX_TIMEOUT_MS)
