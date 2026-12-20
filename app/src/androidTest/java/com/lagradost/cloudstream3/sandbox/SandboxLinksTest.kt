@@ -166,10 +166,14 @@ class SandboxLinksTest {
                     continue
                 }
 
-                phase = "app"
-                val a = links(local, data)
+                // Sandbox first, then a pause: some hosts refuse a second quick visit (HTTP 429),
+                // which would otherwise count against whichever run comes second
                 phase = "sandbox"
                 val b = links(boxed, data)
+                phase = "setup"
+                kotlinx.coroutines.delay(20_000)
+                phase = "app"
+                val a = links(local, data)
                 phase = "setup"
                 Log.i(TAG, "  in app: ${a.links.size} links, ${a.subtitles} subtitles, ${a.ms} ms, error=${a.error}")
                 a.links.forEach { Log.i(TAG, "    app     $it") }
