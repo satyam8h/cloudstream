@@ -5,7 +5,7 @@ name: Sandbox E2E
 # result and device log to the ci-e2e branch, so it can be read without the Actions page.
 on:
   push:
-    branches: [ 'feature/synka-sandhya' ]
+    branches: [ 'feature/synka-sandhya', 'feature/sandbox-links-fix' ]
     paths:
       - 'app/src/main/java/com/lagradost/cloudstream3/sandbox/**'
       - 'app/src/main/java/com/lagradost/cloudstream3/plugins/**'
@@ -24,7 +24,7 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@v6
 
@@ -57,7 +57,7 @@ jobs:
         disable-animations: true
         script: |
           adb logcat -c || true
-          ./gradlew connectedPrereleaseDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lagradost.cloudstream3.sandbox.SandboxMegaRepoTest --stacktrace > gradle-test.log 2>&1 ; echo "exit $?" > test-exit.txt
+          ./gradlew connectedPrereleaseDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.lagradost.cloudstream3.sandbox.${{ github.ref_name == 'feature/sandbox-links-fix' && 'SandboxLinksTest' || 'SandboxMegaRepoTest' }} --stacktrace > gradle-test.log 2>&1 ; echo "exit $?" > test-exit.txt
           adb logcat -d -v time > logcat.txt || true
 
     - name: Publish result
@@ -69,6 +69,8 @@ jobs:
           cat test-exit.txt 2>/dev/null || echo "no exit file"
           echo "---- gradle ----"
           grep -E "Tests on|FAILED|BUILD|e: |What went wrong|AssertionError|tests completed" -A3 gradle-test.log | head -80 || true
+          echo "---- links comparison ----"
+          grep -E "SandboxLinks" logcat.txt | head -600 || true
           echo "---- e2e steps ----"
           grep -E "SandboxE2E|ExtSandbox|SandboxHost|SandboxNet|PluginManager|RepositoryManager" logcat.txt | head -300 || true
           echo "---- errors and crashes ----"
@@ -85,4 +87,4 @@ jobs:
         cp /tmp/logcat-full.txt logcat-full.txt
         git add e2e-summary.txt logcat-full.txt
         git commit -q -m "e2e ${{ github.sha }}"
-        git push -f origin HEAD:ci-e2e
+        git push -f origin HEAD:${{ github.ref_name == 'feature/sandbox-links-fix' && 'ci-e2e-links' || 'ci-e2e' }}
