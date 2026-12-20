@@ -117,11 +117,28 @@ class SandboxLinksTest {
         return Found(links.toList(), subs, error, System.currentTimeMillis() - start)
     }
 
+    @Volatile
+    private var phase = "setup"
+
     @Test
     fun sandboxFindsAsManyLinksAsTheApp() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         app.initClient(context, ignoreSSL = false)
         insecureApp.initClient(context, ignoreSSL = true)
+        // Every hop the app makes, tagged with who asked for it, to compare the two runs
+        val hopLogger = okhttp3.Interceptor { chain ->
+            val request = chain.request()
+            val response = chain.proceed(request)
+            Log.i(
+                TAG,
+                "NET $phase ${request.method} ${request.url.toString().take(140)} -> ${response.code}" +
+                    " ${response.header("location")?.let { "loc=" + it.take(100) } ?: ""}" +
+                    " sent=[${request.headers.names().joinToString(",")}]"
+            )
+            response
+        }
+        app.baseClient = app.baseClient.newBuilder().addNetworkInterceptor(hopLogger).build()
+        insecureApp.baseClient = insecureApp.baseClient.newBuilder().addNetworkInterceptor(hopLogger).build()
         val summary = mutableListOf<String>()
         val noneInSandbox = mutableListOf<String>()
 
@@ -149,8 +166,11 @@ class SandboxLinksTest {
                     continue
                 }
 
+                phase = "app"
                 val a = links(local, data)
+                phase = "sandbox"
                 val b = links(boxed, data)
+                phase = "setup"
                 Log.i(TAG, "  in app: ${a.links.size} links, ${a.subtitles} subtitles, ${a.ms} ms, error=${a.error}")
                 a.links.forEach { Log.i(TAG, "    app     $it") }
                 Log.i(TAG, "  sandbox: ${b.links.size} links, ${b.subtitles} subtitles, ${b.ms} ms, error=${b.error}")
